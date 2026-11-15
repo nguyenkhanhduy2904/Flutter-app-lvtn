@@ -1,0 +1,58 @@
+import 'package:dio/dio.dart';
+import 'package:restaurant_app_fe/feature/product/data/dto/request/create_product_request.dart';
+import 'package:restaurant_app_fe/feature/product/data/dto/request/create_tag_request.dart';
+import 'package:restaurant_app_fe/feature/product/data/dto/request/update_product_request.dart';
+import 'package:restaurant_app_fe/feature/product/data/dto/request/update_tag_request.dart';
+import 'package:restaurant_app_fe/feature/product/data/dto/response/product_response.dart';
+import 'package:restaurant_app_fe/feature/product/data/dto/response/product_summary_response.dart';
+import 'package:restaurant_app_fe/feature/product/data/dto/response/tag_response.dart';
+import 'package:restaurant_app_fe/share/api_response.dart';
+import 'package:restaurant_app_fe/share/page_response.dart';
+import 'package:retrofit/error_logger.dart';
+import 'package:retrofit/http.dart';
+
+part 'product_api.g.dart';
+
+@RestApi()
+abstract class ProductApi {
+  factory ProductApi(Dio dio, {String baseUrl}) = _ProductApi;
+
+  @POST("/product/create-tag")
+  Future<ApiResponse<TagResponse>> createTag(@Body() CreateTagRequest request);
+
+  @POST("/product/create-product")
+  Future<ApiResponse<ProductResponse>> createProduct(
+    @Body() CreateProductRequest request,
+  );
+
+  @GET("/product/tag")
+  Future<ApiResponse<PageResponse<TagResponse>>> getAllTags(
+    @Query("name") String? name,
+    @Query("page") int page,
+    @Query("size") int size,
+  );
+
+  @GET("/product")
+  Future<ApiResponse<PageResponse<ProductSummaryResponse>>> getProductList(
+    @Query("name") String? name,
+    @Query("tagIds") List<String>? tagIds,
+    @Query("matchAllTags") bool matchAllTags,
+    @Query("page") int page,
+    @Query("size") int size,
+  );
+
+  @GET("/product/{id}")
+  Future<ApiResponse<ProductResponse>> getProductDetail(@Path("id") String id);
+
+  @PATCH("/product/tag/{id}")
+  Future<ApiResponse<TagResponse>> updateTag(
+    @Path("id") String id,
+    @Body() UpdateTagRequest request,
+  );
+
+  @PATCH("/product/{id}")
+  Future<ApiResponse<ProductResponse>> updateProduct(
+    @Path("id") String id,
+    @Body() UpdateProductRequest request,
+  );
+}

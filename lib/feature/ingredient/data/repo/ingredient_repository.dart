@@ -1,0 +1,41 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:restaurant_app_fe/core/network/plain_dio_provider.dart';
+import 'package:restaurant_app_fe/feature/ingredient/data/api/ingredient_api.dart';
+import 'package:restaurant_app_fe/feature/ingredient/data/dto/request/create_ingredient_request.dart';
+import 'package:restaurant_app_fe/feature/ingredient/data/dto/request/update_ingredient_request.dart';
+import 'package:restaurant_app_fe/feature/ingredient/data/dto/response/create_ingredient_response.dart';
+import 'package:restaurant_app_fe/feature/ingredient/data/dto/response/ingredient_dto.dart';
+import 'package:restaurant_app_fe/feature/ingredient/data/dto/response/update_ingredient_response.dart';
+import 'package:restaurant_app_fe/share/api_response.dart';
+import 'package:restaurant_app_fe/share/page_response.dart';
+
+final ingredientRepositoryProvider = Provider<IngredientRepository>((ref) {
+  return IngredientRepository(IngredientApi(ref.watch(plainDioProvider)));
+});
+
+class IngredientRepository {
+  IngredientRepository(this._ingredientApi);
+
+  final IngredientApi _ingredientApi;
+
+  Future<ApiResponse<CreateIngredientResponse>> createIngredient(
+    CreateIngredientRequest request,
+  ) {
+    return _ingredientApi.createIngredient(request);
+  }
+
+  Future<ApiResponse<PageResponse<IngredientDto>>> getIngredientList(
+    String? name,
+    int page,
+    int size,
+  ) {
+    return _ingredientApi.getIngredientList(name, page, size);
+  }
+
+  Future<ApiResponse<UpdateIngredientResponse>> updateIngredient(
+    String id,
+    UpdateIngredientRequest request,
+  ) {
+    return _ingredientApi.updateIngredient(id, request);
+  }
+}

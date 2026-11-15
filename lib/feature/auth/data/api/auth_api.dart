@@ -1,0 +1,27 @@
+
+import 'package:dio/dio.dart';
+import 'package:restaurant_app_fe/feature/auth/data/dto/request/login_request.dart';
+import 'package:restaurant_app_fe/feature/auth/data/dto/request/refresh_token_request.dart';
+
+import 'package:restaurant_app_fe/share/api_response.dart';
+import 'package:retrofit/retrofit.dart';
+
+import '../dto/request/register_request.dart';
+import '../dto/response/auth_response.dart';
+part 'auth_api.g.dart';
+
+@RestApi()
+abstract class AuthApi {
+  factory AuthApi(Dio dio, {String baseUrl}) = _AuthApi;
+
+  @POST('/auth/register')
+  Future<ApiResponse<AuthResponse>> register(@Body() RegisterRequest request);
+
+  @POST('/auth/refresh')
+  Future<ApiResponse<AuthResponse>> refresh(@Body() RefreshTokenRequest request);
+
+  @POST('/auth/login')
+  Future<ApiResponse<AuthResponse>> login(@Body() LoginRequest request);
+
+
+}

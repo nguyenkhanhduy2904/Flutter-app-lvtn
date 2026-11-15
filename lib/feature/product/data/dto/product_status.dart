@@ -1,0 +1,1 @@
+enum ProductStatus { ACTIVE, INACTIVE }
