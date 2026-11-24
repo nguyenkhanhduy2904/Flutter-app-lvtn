@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:restaurant_app_fe/core/network/plain_dio_provider.dart';
 import 'package:restaurant_app_fe/feature/ingredient/data/api/ingredient_api.dart';
 import 'package:restaurant_app_fe/feature/ingredient/data/dto/request/create_ingredient_request.dart';
+import 'package:restaurant_app_fe/feature/ingredient/data/dto/request/ingredient_list_request.dart';
 import 'package:restaurant_app_fe/feature/ingredient/data/dto/request/update_ingredient_request.dart';
 import 'package:restaurant_app_fe/feature/ingredient/data/dto/response/create_ingredient_response.dart';
 import 'package:restaurant_app_fe/feature/ingredient/data/dto/response/ingredient_dto.dart';
@@ -22,6 +23,12 @@ class IngredientRepository {
     CreateIngredientRequest request,
   ) {
     return _ingredientApi.createIngredient(request);
+  }
+
+  Future<ApiResponse<List<IngredientDto>>> getList(
+    IngredientListRequest request,
+  ) {
+    return _ingredientApi.getIngredients(request);
   }
 
   Future<ApiResponse<PageResponse<IngredientDto>>> getIngredientList(

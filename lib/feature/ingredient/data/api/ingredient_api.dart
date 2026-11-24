@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:restaurant_app_fe/feature/ingredient/data/dto/request/create_ingredient_request.dart';
+import 'package:restaurant_app_fe/feature/ingredient/data/dto/request/ingredient_list_request.dart';
 import 'package:restaurant_app_fe/feature/ingredient/data/dto/request/update_ingredient_request.dart';
 import 'package:restaurant_app_fe/feature/ingredient/data/dto/response/create_ingredient_response.dart';
 import 'package:restaurant_app_fe/feature/ingredient/data/dto/response/ingredient_dto.dart';
@@ -26,6 +27,8 @@ abstract class IngredientApi {
     @Query("page") int page,
     @Query("size") int size,
   );
+  @GET("/ingredient/list")
+  Future<ApiResponse<List<IngredientDto>>> getIngredients(@Body() IngredientListRequest request);
 
   @PATCH("/ingredient/{id}")
   Future<ApiResponse<UpdateIngredientResponse>> updateIngredient(

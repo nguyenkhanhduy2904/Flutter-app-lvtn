@@ -11,6 +11,7 @@ import 'package:restaurant_app_fe/feature/ingredient/new_presentation/view_page/
 import 'package:restaurant_app_fe/feature/ingredient/presentation/view/ingredient_list_page.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/response/product_summary_response.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/customer_homepage.dart';
+import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/product_detail_page.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/product_form_page.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/product_management_page.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/tag_management_page.dart';
@@ -96,6 +97,15 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/profile-edit',
         builder: (context, state) => const ProfileEditPage(),
+      ),
+
+      GoRoute(
+        path: '/product/:id',
+        builder: (context, state) {
+          final id = state.pathParameters['id']!;
+
+          return ProductDetailPage(productId: id);
+        },
       ),
       // GoRoute(
       //   path: '/customer-homepage',

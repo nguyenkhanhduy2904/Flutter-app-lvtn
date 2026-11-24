@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/request/create_product_request.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/request/create_tag_request.dart';
+import 'package:restaurant_app_fe/feature/product/data/dto/request/tag_list_request.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/request/update_product_request.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/request/update_tag_request.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/response/product_response.dart';
@@ -30,6 +31,11 @@ abstract class ProductApi {
     @Query("name") String? name,
     @Query("page") int page,
     @Query("size") int size,
+  );
+
+  @GET("/product/tag/list")
+  Future<ApiResponse<List<TagResponse>>> getTagList(
+    @Body() TagListRequest request,
   );
 
   @GET("/product")

@@ -26,7 +26,6 @@ class _CustomerHomepageState extends ConsumerState<CustomerHomepage> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     Future.microtask(() {
       ref.read(homepageViewModelProvider.notifier).loadPage();
@@ -138,7 +137,9 @@ class _CustomerHomepageState extends ConsumerState<CustomerHomepage> {
           name: product.name,
           price: product.unitPrice.toString(),
           tag: tagWidgets,
-          onPressed: () {},
+          onPressed: () {
+            context.push('/product/${product.id}');
+          },
           image: (product.thumbnailImageUrl?.isNotEmpty ?? false)
               ? NetworkImage(product.thumbnailImageUrl!)
               : null,

@@ -3,6 +3,7 @@ import 'package:restaurant_app_fe/core/network/plain_dio_provider.dart';
 import 'package:restaurant_app_fe/feature/product/data/api/product_api.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/request/create_product_request.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/request/create_tag_request.dart';
+import 'package:restaurant_app_fe/feature/product/data/dto/request/tag_list_request.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/request/update_product_request.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/request/update_tag_request.dart';
 
@@ -39,6 +40,10 @@ class ProductRepository {
     return _productApi.getAllTags(name, page, size);
   }
 
+  Future<ApiResponse<List<TagResponse>>> getTags(TagListRequest request) {
+    return _productApi.getTagList(request);
+  }
+
   Future<ApiResponse<TagResponse>> updateTag(
     String id,
     UpdateTagRequest request,
@@ -63,7 +68,7 @@ class ProductRepository {
     return _productApi.updateProduct(id, request);
   }
 
-  Future<ApiResponse<ProductResponse>> getProductDetail(String id){
+  Future<ApiResponse<ProductResponse>> getProductDetail(String id) {
     return _productApi.getProductDetail(id);
   }
 }
