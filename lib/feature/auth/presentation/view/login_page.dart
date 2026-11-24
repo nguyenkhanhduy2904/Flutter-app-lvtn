@@ -1,8 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:restaurant_app_fe/feature/auth/presentation/state/auth_state.dart';
 import 'package:restaurant_app_fe/feature/auth/presentation/state/login_state.dart';
+import 'package:restaurant_app_fe/feature/auth/presentation/vm/auth_view_model.dart';
 import 'package:restaurant_app_fe/feature/auth/presentation/vm/login_view_model.dart';
 import 'package:go_router/go_router.dart';
+
+import 'package:restaurant_app_fe/share/ui/component/app_toast.dart';
+import 'package:restaurant_app_fe/share/ui/new_component/app_app_bar.dart';
+import 'package:restaurant_app_fe/share/ui/new_component/app_button.dart';
+import 'package:restaurant_app_fe/share/ui/new_component/app_card.dart';
+import 'package:restaurant_app_fe/share/ui/new_component/app_input_field.dart';
+import 'package:restaurant_app_fe/share/ui/new_component/app_separator.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
@@ -16,6 +26,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   final passwordController = TextEditingController();
 
   bool hidePassword = true;
+  // bool loading = false;
 
   @override
   void dispose() {
@@ -29,93 +40,162 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   Widget build(BuildContext context) {
     final state = ref.watch(loginViewModelProvider);
 
-    _listenToLoginState();
+    ref.listen(loginViewModelProvider, (previous, next) {
+      if (next.errorMessage != null &&
+          next.errorMessage != previous?.errorMessage) {
+        AppToast.error(context, next.errorMessage!); // your toast API
+      }
+    });
 
-    return Scaffold(appBar: _buildAppBar(), body: _buildBody(state));
-  }
+    ref.listen(authViewModelProvider, (previous, next) {
+      if (previous?.authStatus != AuthStatus.authenticate &&
+          next.authStatus == AuthStatus.authenticate) {
+        context.go('/customer-home');
+      }
+    });
 
-  AppBar _buildAppBar() {
-    return AppBar(title: const Text("Login Page"));
+    // _listenToLoginState();
+
+    return Scaffold(
+      body: _buildBody(state),
+      backgroundColor: ShadTheme.of(context).colorScheme.background,
+    );
   }
 
   Widget _buildBody(LoginState state) {
     return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          children: [
-            _buildTextField(
-              controller: emailController,
-              label: "Email",
-              keyboardType: TextInputType.emailAddress,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 300, maxHeight: 500),
+        child: AppCard(
+          title: SizedBox(
+            width: double.infinity,
+            child: Text("Login", textAlign: TextAlign.center),
+          ),
+          footer: Center(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text("Don't have an account?"),
+                AppButton(
+                  variant: AppButtonVariant.link,
+
+                  enable: !state.isLoading,
+                  onPressed: () {
+                    // Navigate to register page
+                    context.go("/register");
+                  },
+                  child: const Text(
+                    "Register",
+                    style: TextStyle(
+                      color: Color(0xFF0000EE),
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ],
             ),
-            _buildTextField(
-              controller: passwordController,
-              label: "Password",
-              keyboardType: TextInputType.text,
-              hideText: hidePassword,
-              icon: IconButton(
-                onPressed: () {
-                  setState(() {
-                    hidePassword = !hidePassword;
-                  });
-                },
-                icon: Icon(
-                  hidePassword ? Icons.visibility : Icons.visibility_off,
+          ),
+
+          borderRadius: BorderRadius.circular(12),
+          child: Column(
+            children: [
+              AppInputField(
+                controller: emailController,
+                label: "Email",
+                placeholder: "Enter your email...",
+                enable: !state.isLoading,
+              ),
+              SizedBox(height: 10),
+              AppInputField(
+                controller: passwordController,
+                label: "Password",
+                hideText: hidePassword,
+                placeholder: "Enter your password",
+                enable: !state.isLoading,
+                trailingIcon: SizedBox(
+                  width: 24,
+                  height: 24,
+                  child: IconButton(
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(),
+                    onPressed: () {
+                      setState(() {
+                        hidePassword = !hidePassword;
+                      });
+                    },
+                    iconSize: 18,
+                    icon: Icon(
+                      hidePassword ? Icons.visibility_off : Icons.visibility,
+                    ),
+                  ),
                 ),
               ),
-            ),
+              SizedBox(height: 10),
 
-            ElevatedButton(
-              onPressed: state.isLoading ? null : _login,
-              child: state.isLoading
-                  ? const CircularProgressIndicator()
-                  : const Text("Login"),
-            ),
-          ],
+              Align(
+                alignment: Alignment.centerRight,
+                child: AppButton(
+                  variant: AppButtonVariant.link,
+                  enable: !state.isLoading,
+                  onPressed: () {},
+                  child: Text(
+                    "Forgot password?",
+                    style: TextStyle(
+                      color: const Color(0xFF0000EE),
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ),
+
+              SizedBox(
+                width: 500,
+                child: AppButton(
+                  variant: AppButtonVariant.primary,
+
+                  onPressed: () {
+                    _login();
+                  },
+                  child: state.isLoading
+                      ? SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: ShadTheme.of(
+                              context,
+                            ).colorScheme.primaryForeground,
+                          ),
+                        )
+                      : Text("Login"),
+                ),
+              ),
+              AppSeparator(direction: SeparatorDirection.horizontal),
+              SizedBox(
+                width: 500,
+                child: AppButton(
+                  variant: AppButtonVariant.secondary,
+
+                  onPressed: () {},
+                  child: state.isLoading
+                      ? SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: ShadTheme.of(
+                              context,
+                            ).colorScheme.secondaryForeground,
+                          ),
+                        )
+                      : Text("Login with Google"),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
-  }
-
-  Widget _buildTextField({
-    required TextEditingController controller,
-    required String label,
-    bool hideText = false,
-    TextInputType keyboardType = TextInputType.text,
-    Widget? icon,
-  }) {
-    return TextField(
-      controller: controller,
-      keyboardType: keyboardType,
-      obscureText: hideText,
-      decoration: InputDecoration(
-        labelText: label,
-        border: const OutlineInputBorder(),
-        suffixIcon: icon,
-      ),
-    );
-  }
-
-  void _listenToLoginState() {
-    ref.listen(loginViewModelProvider, (previous, next) {
-      if (next.errorMessage != null &&
-          next.errorMessage != previous?.errorMessage) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(next.errorMessage!)));
-        //use whatever notif UI, or this default snackbar
-      }
-
-      final response = next.response;
-      if (response != null && previous?.response == null) {
-        //TODO: move to another view
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("Welcome ${response.userInfoResponse.displayName}")),
-        );
-        context.go('/home');
-      }
-    });
   }
 
   void _login() {

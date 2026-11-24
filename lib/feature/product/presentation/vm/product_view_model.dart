@@ -43,8 +43,8 @@ class ProductViewModel extends Notifier<ProductState> {
           tagIds: tagIds,
           ingredientMap: ingredientMap,
           images: images,
-          availableAtEveryBranch: availableAtEveryBranch,
-          excludedBranchIds: excludedBranchIds,
+          // availableAtEveryBranch: availableAtEveryBranch,
+          // excludedBranchIds: excludedBranchIds,
         ),
       );
 

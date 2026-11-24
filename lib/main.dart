@@ -27,6 +27,11 @@ class RestaurantAppFE extends ConsumerWidget {
         brightness: Brightness.dark,
         colorScheme: const ShadSlateColorScheme.dark(),
       ),
+      builder: (context, child) {
+        return ShadToaster(
+          child: child!,
+        );
+      },
     );
 
   }

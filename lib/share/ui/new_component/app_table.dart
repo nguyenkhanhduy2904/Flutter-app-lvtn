@@ -10,6 +10,11 @@ class AppTable<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (items.isEmpty) {
+    return const Center(
+      child: Text('No data available'),
+    );
+  }
     return ShadTable.list(
       header: columns.map((column) {
         return ShadTableCell.header(child: Text(column.title));

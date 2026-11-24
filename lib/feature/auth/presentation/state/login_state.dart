@@ -10,7 +10,7 @@ abstract class LoginState with _$LoginState {
   const factory LoginState({
     @Default(false) bool isLoading,
     String? errorMessage,
-    AuthResponse? response,
+    // AuthResponse? response,
   }) = _LoginState;
 
   factory LoginState.fromJson(Map<String, dynamic> json) =>

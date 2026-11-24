@@ -1,0 +1,1 @@
+enum UploadStatus { PENDING, UPLOADED, ATTACHED, EXPIRED, FAILED }

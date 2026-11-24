@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:restaurant_app_fe/core/storage/token_storage.dart';
 import 'package:restaurant_app_fe/feature/auth/data/repo/auth_repository.dart';
 import 'package:restaurant_app_fe/feature/auth/presentation/state/register_state.dart';
+import 'package:restaurant_app_fe/feature/auth/presentation/vm/auth_view_model.dart';
 
 final registerViewModelProvider =
     NotifierProvider<RegisterViewModel, RegisterState>(RegisterViewModel.new);
@@ -22,24 +23,15 @@ class RegisterViewModel extends Notifier<RegisterState> {
   }) async {
     state = state.copyWith(isLoading: true, errorMessage: null);
     try {
-      final repo = ref.read(authRepositoryProvider);
-      final response = await repo.register(
-        email: email,
-        password: password,
-        displayName: displayName,
-        phone: phone,
-        gender: gender,
-      );
+      final response = await ref
+          .read(authRepositoryProvider)
+          .login(email: email, password: password);
 
-      final tokenStorage = ref.read(tokenStorageProvider);
-      await tokenStorage.saveAccessToken(response.data!.accessToken);
-      await tokenStorage.saveRefreshToken(response.data!.refreshToken);
+      await ref
+          .read(authViewModelProvider.notifier)
+          .onAuthenticated(response.data!);
 
-      state = state.copyWith(
-        isLoading: false,
-        errorMessage: null,
-        response: response.data,
-      );
+      state = state.copyWith(isLoading: false);
     } catch (error, stackTrace) {
       state = state.copyWith(isLoading: false, errorMessage: error.toString());
 
@@ -48,6 +40,4 @@ class RegisterViewModel extends Notifier<RegisterState> {
       debugPrintStack(stackTrace: stackTrace);
     }
   }
-
-
 }

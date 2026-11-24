@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CreateProductRequest {
 
- String get name; Decimal get unitPrice; String? get description; Set<String> get tagIds; Map<String, double>? get ingredientMap; Map<int, String>? get images; bool get availableAtEveryBranch; Set<String>? get excludedBranchIds;
+ String get name; Decimal get unitPrice; String? get description; Set<String> get tagIds; Map<String, double>? get ingredientMap; Map<int, String>? get images;
 /// Create a copy of CreateProductRequest
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $CreateProductRequestCopyWith<CreateProductRequest> get copyWith => _$CreateProd
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateProductRequest&&(identical(other.name, name) || other.name == name)&&(identical(other.unitPrice, unitPrice) || other.unitPrice == unitPrice)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.tagIds, tagIds)&&const DeepCollectionEquality().equals(other.ingredientMap, ingredientMap)&&const DeepCollectionEquality().equals(other.images, images)&&(identical(other.availableAtEveryBranch, availableAtEveryBranch) || other.availableAtEveryBranch == availableAtEveryBranch)&&const DeepCollectionEquality().equals(other.excludedBranchIds, excludedBranchIds));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateProductRequest&&(identical(other.name, name) || other.name == name)&&(identical(other.unitPrice, unitPrice) || other.unitPrice == unitPrice)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.tagIds, tagIds)&&const DeepCollectionEquality().equals(other.ingredientMap, ingredientMap)&&const DeepCollectionEquality().equals(other.images, images));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,unitPrice,description,const DeepCollectionEquality().hash(tagIds),const DeepCollectionEquality().hash(ingredientMap),const DeepCollectionEquality().hash(images),availableAtEveryBranch,const DeepCollectionEquality().hash(excludedBranchIds));
+int get hashCode => Object.hash(runtimeType,name,unitPrice,description,const DeepCollectionEquality().hash(tagIds),const DeepCollectionEquality().hash(ingredientMap),const DeepCollectionEquality().hash(images));
 
 @override
 String toString() {
-  return 'CreateProductRequest(name: $name, unitPrice: $unitPrice, description: $description, tagIds: $tagIds, ingredientMap: $ingredientMap, images: $images, availableAtEveryBranch: $availableAtEveryBranch, excludedBranchIds: $excludedBranchIds)';
+  return 'CreateProductRequest(name: $name, unitPrice: $unitPrice, description: $description, tagIds: $tagIds, ingredientMap: $ingredientMap, images: $images)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $CreateProductRequestCopyWith<$Res>  {
   factory $CreateProductRequestCopyWith(CreateProductRequest value, $Res Function(CreateProductRequest) _then) = _$CreateProductRequestCopyWithImpl;
 @useResult
 $Res call({
- String name, Decimal unitPrice, String? description, Set<String> tagIds, Map<String, double>? ingredientMap, Map<int, String>? images, bool availableAtEveryBranch, Set<String>? excludedBranchIds
+ String name, Decimal unitPrice, String? description, Set<String> tagIds, Map<String, double>? ingredientMap, Map<int, String>? images
 });
 
 
@@ -65,7 +65,7 @@ class _$CreateProductRequestCopyWithImpl<$Res>
 
 /// Create a copy of CreateProductRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? unitPrice = null,Object? description = freezed,Object? tagIds = null,Object? ingredientMap = freezed,Object? images = freezed,Object? availableAtEveryBranch = null,Object? excludedBranchIds = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? unitPrice = null,Object? description = freezed,Object? tagIds = null,Object? ingredientMap = freezed,Object? images = freezed,}) {
   return _then(_self.copyWith(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,unitPrice: null == unitPrice ? _self.unitPrice : unitPrice // ignore: cast_nullable_to_non_nullable
@@ -73,9 +73,7 @@ as Decimal,description: freezed == description ? _self.description : description
 as String?,tagIds: null == tagIds ? _self.tagIds : tagIds // ignore: cast_nullable_to_non_nullable
 as Set<String>,ingredientMap: freezed == ingredientMap ? _self.ingredientMap : ingredientMap // ignore: cast_nullable_to_non_nullable
 as Map<String, double>?,images: freezed == images ? _self.images : images // ignore: cast_nullable_to_non_nullable
-as Map<int, String>?,availableAtEveryBranch: null == availableAtEveryBranch ? _self.availableAtEveryBranch : availableAtEveryBranch // ignore: cast_nullable_to_non_nullable
-as bool,excludedBranchIds: freezed == excludedBranchIds ? _self.excludedBranchIds : excludedBranchIds // ignore: cast_nullable_to_non_nullable
-as Set<String>?,
+as Map<int, String>?,
   ));
 }
 
@@ -160,10 +158,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  Decimal unitPrice,  String? description,  Set<String> tagIds,  Map<String, double>? ingredientMap,  Map<int, String>? images,  bool availableAtEveryBranch,  Set<String>? excludedBranchIds)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  Decimal unitPrice,  String? description,  Set<String> tagIds,  Map<String, double>? ingredientMap,  Map<int, String>? images)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CreateProductRequest() when $default != null:
-return $default(_that.name,_that.unitPrice,_that.description,_that.tagIds,_that.ingredientMap,_that.images,_that.availableAtEveryBranch,_that.excludedBranchIds);case _:
+return $default(_that.name,_that.unitPrice,_that.description,_that.tagIds,_that.ingredientMap,_that.images);case _:
   return orElse();
 
 }
@@ -181,10 +179,10 @@ return $default(_that.name,_that.unitPrice,_that.description,_that.tagIds,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  Decimal unitPrice,  String? description,  Set<String> tagIds,  Map<String, double>? ingredientMap,  Map<int, String>? images,  bool availableAtEveryBranch,  Set<String>? excludedBranchIds)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  Decimal unitPrice,  String? description,  Set<String> tagIds,  Map<String, double>? ingredientMap,  Map<int, String>? images)  $default,) {final _that = this;
 switch (_that) {
 case _CreateProductRequest():
-return $default(_that.name,_that.unitPrice,_that.description,_that.tagIds,_that.ingredientMap,_that.images,_that.availableAtEveryBranch,_that.excludedBranchIds);case _:
+return $default(_that.name,_that.unitPrice,_that.description,_that.tagIds,_that.ingredientMap,_that.images);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -201,10 +199,10 @@ return $default(_that.name,_that.unitPrice,_that.description,_that.tagIds,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  Decimal unitPrice,  String? description,  Set<String> tagIds,  Map<String, double>? ingredientMap,  Map<int, String>? images,  bool availableAtEveryBranch,  Set<String>? excludedBranchIds)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  Decimal unitPrice,  String? description,  Set<String> tagIds,  Map<String, double>? ingredientMap,  Map<int, String>? images)?  $default,) {final _that = this;
 switch (_that) {
 case _CreateProductRequest() when $default != null:
-return $default(_that.name,_that.unitPrice,_that.description,_that.tagIds,_that.ingredientMap,_that.images,_that.availableAtEveryBranch,_that.excludedBranchIds);case _:
+return $default(_that.name,_that.unitPrice,_that.description,_that.tagIds,_that.ingredientMap,_that.images);case _:
   return null;
 
 }
@@ -216,7 +214,7 @@ return $default(_that.name,_that.unitPrice,_that.description,_that.tagIds,_that.
 @JsonSerializable()
 
 class _CreateProductRequest implements CreateProductRequest {
-  const _CreateProductRequest({required this.name, required this.unitPrice, this.description, required final  Set<String> tagIds, final  Map<String, double>? ingredientMap, final  Map<int, String>? images, required this.availableAtEveryBranch, final  Set<String>? excludedBranchIds}): _tagIds = tagIds,_ingredientMap = ingredientMap,_images = images,_excludedBranchIds = excludedBranchIds;
+  const _CreateProductRequest({required this.name, required this.unitPrice, this.description, required final  Set<String> tagIds, final  Map<String, double>? ingredientMap, final  Map<int, String>? images}): _tagIds = tagIds,_ingredientMap = ingredientMap,_images = images;
   factory _CreateProductRequest.fromJson(Map<String, dynamic> json) => _$CreateProductRequestFromJson(json);
 
 @override final  String name;
@@ -247,16 +245,6 @@ class _CreateProductRequest implements CreateProductRequest {
   return EqualUnmodifiableMapView(value);
 }
 
-@override final  bool availableAtEveryBranch;
- final  Set<String>? _excludedBranchIds;
-@override Set<String>? get excludedBranchIds {
-  final value = _excludedBranchIds;
-  if (value == null) return null;
-  if (_excludedBranchIds is EqualUnmodifiableSetView) return _excludedBranchIds;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableSetView(value);
-}
-
 
 /// Create a copy of CreateProductRequest
 /// with the given fields replaced by the non-null parameter values.
@@ -271,16 +259,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateProductRequest&&(identical(other.name, name) || other.name == name)&&(identical(other.unitPrice, unitPrice) || other.unitPrice == unitPrice)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other._tagIds, _tagIds)&&const DeepCollectionEquality().equals(other._ingredientMap, _ingredientMap)&&const DeepCollectionEquality().equals(other._images, _images)&&(identical(other.availableAtEveryBranch, availableAtEveryBranch) || other.availableAtEveryBranch == availableAtEveryBranch)&&const DeepCollectionEquality().equals(other._excludedBranchIds, _excludedBranchIds));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateProductRequest&&(identical(other.name, name) || other.name == name)&&(identical(other.unitPrice, unitPrice) || other.unitPrice == unitPrice)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other._tagIds, _tagIds)&&const DeepCollectionEquality().equals(other._ingredientMap, _ingredientMap)&&const DeepCollectionEquality().equals(other._images, _images));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,unitPrice,description,const DeepCollectionEquality().hash(_tagIds),const DeepCollectionEquality().hash(_ingredientMap),const DeepCollectionEquality().hash(_images),availableAtEveryBranch,const DeepCollectionEquality().hash(_excludedBranchIds));
+int get hashCode => Object.hash(runtimeType,name,unitPrice,description,const DeepCollectionEquality().hash(_tagIds),const DeepCollectionEquality().hash(_ingredientMap),const DeepCollectionEquality().hash(_images));
 
 @override
 String toString() {
-  return 'CreateProductRequest(name: $name, unitPrice: $unitPrice, description: $description, tagIds: $tagIds, ingredientMap: $ingredientMap, images: $images, availableAtEveryBranch: $availableAtEveryBranch, excludedBranchIds: $excludedBranchIds)';
+  return 'CreateProductRequest(name: $name, unitPrice: $unitPrice, description: $description, tagIds: $tagIds, ingredientMap: $ingredientMap, images: $images)';
 }
 
 
@@ -291,7 +279,7 @@ abstract mixin class _$CreateProductRequestCopyWith<$Res> implements $CreateProd
   factory _$CreateProductRequestCopyWith(_CreateProductRequest value, $Res Function(_CreateProductRequest) _then) = __$CreateProductRequestCopyWithImpl;
 @override @useResult
 $Res call({
- String name, Decimal unitPrice, String? description, Set<String> tagIds, Map<String, double>? ingredientMap, Map<int, String>? images, bool availableAtEveryBranch, Set<String>? excludedBranchIds
+ String name, Decimal unitPrice, String? description, Set<String> tagIds, Map<String, double>? ingredientMap, Map<int, String>? images
 });
 
 
@@ -308,7 +296,7 @@ class __$CreateProductRequestCopyWithImpl<$Res>
 
 /// Create a copy of CreateProductRequest
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? unitPrice = null,Object? description = freezed,Object? tagIds = null,Object? ingredientMap = freezed,Object? images = freezed,Object? availableAtEveryBranch = null,Object? excludedBranchIds = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? unitPrice = null,Object? description = freezed,Object? tagIds = null,Object? ingredientMap = freezed,Object? images = freezed,}) {
   return _then(_CreateProductRequest(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,unitPrice: null == unitPrice ? _self.unitPrice : unitPrice // ignore: cast_nullable_to_non_nullable
@@ -316,9 +304,7 @@ as Decimal,description: freezed == description ? _self.description : description
 as String?,tagIds: null == tagIds ? _self._tagIds : tagIds // ignore: cast_nullable_to_non_nullable
 as Set<String>,ingredientMap: freezed == ingredientMap ? _self._ingredientMap : ingredientMap // ignore: cast_nullable_to_non_nullable
 as Map<String, double>?,images: freezed == images ? _self._images : images // ignore: cast_nullable_to_non_nullable
-as Map<int, String>?,availableAtEveryBranch: null == availableAtEveryBranch ? _self.availableAtEveryBranch : availableAtEveryBranch // ignore: cast_nullable_to_non_nullable
-as bool,excludedBranchIds: freezed == excludedBranchIds ? _self._excludedBranchIds : excludedBranchIds // ignore: cast_nullable_to_non_nullable
-as Set<String>?,
+as Map<int, String>?,
   ));
 }
 

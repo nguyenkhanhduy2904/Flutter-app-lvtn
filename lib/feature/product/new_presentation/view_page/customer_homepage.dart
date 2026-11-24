@@ -1,0 +1,149 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/src/widgets/framework.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:restaurant_app_fe/feature/auth/presentation/state/auth_state.dart';
+import 'package:restaurant_app_fe/feature/auth/presentation/vm/auth_view_model.dart';
+import 'package:restaurant_app_fe/feature/product/enum/product_enum.dart';
+import 'package:restaurant_app_fe/feature/product/new_presentation/state/homepage_state.dart';
+import 'package:restaurant_app_fe/feature/product/new_presentation/view_model/homepage_view_model.dart';
+import 'package:restaurant_app_fe/share/ui/new_component/app_app_bar.dart';
+import 'package:restaurant_app_fe/share/ui/new_component/app_bottom_nav.dart';
+import 'package:restaurant_app_fe/share/ui/new_component/app_button.dart';
+import 'package:restaurant_app_fe/share/ui/new_component/app_input_field.dart';
+import 'package:restaurant_app_fe/share/ui/new_component/app_loading_overlay.dart';
+import 'package:restaurant_app_fe/share/ui/new_component/specialize/product_card.dart';
+import 'package:restaurant_app_fe/share/ui/new_component/specialize/product_item.dart';
+import 'package:go_router/go_router.dart';
+
+class CustomerHomepage extends ConsumerStatefulWidget {
+  const CustomerHomepage({super.key});
+  @override
+  ConsumerState<CustomerHomepage> createState() => _CustomerHomepageState();
+}
+
+class _CustomerHomepageState extends ConsumerState<CustomerHomepage> {
+  final searchController = TextEditingController();
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    Future.microtask(() {
+      ref.read(homepageViewModelProvider.notifier).loadPage();
+      ref.read(authViewModelProvider.notifier).restoreSession();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final state = ref.watch(homepageViewModelProvider);
+    final authState = ref.watch(authViewModelProvider);
+    final List<Widget> appBarWidget = [];
+    if (authState.authStatus == AuthStatus.authenticate) {
+      appBarWidget.addAll([
+        IconButton(
+          onPressed: () {},
+          icon: const Icon(Icons.shopping_cart_outlined),
+        ),
+        IconButton(
+          onPressed: () {},
+          icon: const Icon(Icons.notifications_outlined),
+        ),
+      ]);
+    } else {
+      appBarWidget.addAll([
+        AppButton(
+          variant: AppButtonVariant.primary,
+          onPressed: () {
+            context.go("/login");
+          },
+          child: const Text("Login"),
+        ),
+        SizedBox(width: 20),
+      ]);
+    }
+
+    return Scaffold(
+      appBar: AppAppBar(title: "HomePage", actions: appBarWidget),
+      body: _buildBody(state),
+      // bottomNavigationBar: AppBottomNav(
+      //   currentIndex: 0,
+      //   onDestinationSelected: (index) {},
+      // ),
+    );
+  }
+
+  Widget _buildBody(HomepageState state) {
+    return AppLoadingOverlay(
+      isLoading:
+          state.productListStatus == ProductListLoadStatus.loading ||
+          state.tagListLoadStatus == TagListLoadStatus.loading,
+      child: SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [_buildSearchBar(state), _buildProductList(state)],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSearchBar(HomepageState state) {
+    return AppInputField(
+      controller: searchController,
+      placeholder: "What you want today?....",
+      trailingIcon: SizedBox(
+        width: 24,
+        height: 24,
+
+        child: IconButton(
+          padding: EdgeInsets.zero,
+          constraints: const BoxConstraints(),
+          onPressed: () {},
+          icon: Icon(Icons.search),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildProductList(HomepageState state) {
+    if (state.productListStatus == ProductListLoadStatus.failure) {
+      return Center(
+        child: Text(state.productsError ?? 'Failed to load products'),
+      );
+    }
+
+    if (state.products.isEmpty) {
+      return const Center(child: Text('No products available'));
+    }
+
+    final tagWidgets = state.tags.map((tag) => Text(tag.name)).toList();
+
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      padding: const EdgeInsets.all(12),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
+        childAspectRatio: 0.6,
+      ),
+      itemCount: state.products.length,
+      itemBuilder: (context, index) {
+        final product = state.products[index];
+
+        return ProductCard(
+          name: product.name,
+          price: product.unitPrice.toString(),
+          tag: tagWidgets,
+          onPressed: () {},
+          image: (product.thumbnailImageUrl?.isNotEmpty ?? false)
+              ? NetworkImage(product.thumbnailImageUrl!)
+              : null,
+        );
+      },
+    );
+  }
+}

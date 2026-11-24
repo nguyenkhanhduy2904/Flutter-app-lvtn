@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:restaurant_app_fe/feature/user/dto/user_info_response.dart';
+import 'package:restaurant_app_fe/feature/user/data/dto/user_info_response.dart';
 
 part 'auth_response.freezed.dart';
 

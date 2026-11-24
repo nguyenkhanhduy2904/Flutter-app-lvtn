@@ -3,13 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:restaurant_app_fe/core/storage/token_storage.dart';
 import 'package:restaurant_app_fe/feature/auth/data/repo/auth_repository.dart';
 import 'package:restaurant_app_fe/feature/auth/presentation/state/login_state.dart';
-
+import 'package:restaurant_app_fe/feature/auth/presentation/vm/auth_view_model.dart';
 
 final loginViewModelProvider = NotifierProvider<LoginViewModel, LoginState>(
-  LoginViewModel.new
+  LoginViewModel.new,
 );
-
-
 
 class LoginViewModel extends Notifier<LoginState> {
   @override
@@ -21,19 +19,15 @@ class LoginViewModel extends Notifier<LoginState> {
     state = state.copyWith(isLoading: true, errorMessage: null);
 
     try {
-      final repo = ref.read(authRepositoryProvider);
+      final response = await ref
+          .read(authRepositoryProvider)
+          .login(email: email, password: password);
 
-      final response = await repo.login(email: email, password: password);
+      await ref
+          .read(authViewModelProvider.notifier)
+          .onAuthenticated(response.data!);
 
-      final tokenStorage = ref.read(tokenStorageProvider);
-      await tokenStorage.saveAccessToken(response.data!.accessToken);
-      await tokenStorage.saveRefreshToken(response.data!.refreshToken);
-
-      state = state.copyWith(
-        isLoading: false,
-        errorMessage: null,
-        response: response.data,
-      );
+      state = state.copyWith(isLoading: false);
     } catch (error, stackTrace) {
       state = state.copyWith(isLoading: false, errorMessage: error.toString());
 

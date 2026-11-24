@@ -25,13 +25,13 @@ class _HomePageState extends ConsumerState<HomePage> {
         children: [
           TextButton(
             onPressed: () {
-              context.go('/register');
+              context.push('/register');
             },
             child: Text("Go to register ->"),
           ),
           TextButton(
             onPressed: () {
-              context.go('/login');
+              context.push('/login');
             },
             child: Text("Go to login ->"),
           ),
@@ -76,6 +76,37 @@ class _HomePageState extends ConsumerState<HomePage> {
               context.go('/branchlist');
             },
             child: Text("Go to branch list ->"),
+          ),
+          TextButton(
+            onPressed: () {
+              context.go('/widget-showcase');
+            },
+            child: Text("Go to widget showcase ->"),
+          ),
+
+          TextButton(
+            onPressed: () {
+              context.push('/tag-manage');
+            },
+            child: Text("Go to tag manage ->"),
+          ),
+          TextButton(
+            onPressed: () {
+              context.push('/ingredient-manage');
+            },
+            child: Text("Go to ingredient manage ->"),
+          ),
+          TextButton(
+            onPressed: () {
+              context.push('/product-form');
+            },
+            child: Text("Go to product form ->"),
+          ),
+          TextButton(
+            onPressed: () {
+              context.push('/product-manage');
+            },
+            child: Text("Go to product manage ->"),
           ),
         ],
       ),

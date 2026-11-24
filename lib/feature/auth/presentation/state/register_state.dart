@@ -9,7 +9,7 @@ abstract class RegisterState with _$RegisterState {
   const factory RegisterState({
     @Default(false) bool isLoading,
     String? errorMessage,
-    AuthResponse? response,
+    // AuthResponse? response,
   }) = _RegisterState;
 
   factory RegisterState.fromJson(Map<String, dynamic> json) =>

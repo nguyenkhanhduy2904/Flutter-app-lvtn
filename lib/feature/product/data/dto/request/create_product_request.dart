@@ -14,8 +14,8 @@ abstract class CreateProductRequest with _$CreateProductRequest {
     required Set<String> tagIds,
     Map<String, double>? ingredientMap,
     Map<int, String>? images,
-    required bool availableAtEveryBranch,
-    Set<String>? excludedBranchIds,
+    // required bool availableAtEveryBranch,
+    // Set<String>? excludedBranchIds,
   }) = _CreateProductRequest;
 
   factory CreateProductRequest.fromJson(Map<String, dynamic> json) =>

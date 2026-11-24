@@ -19,10 +19,6 @@ _CreateProductRequest _$CreateProductRequestFromJson(
   images: (json['images'] as Map<String, dynamic>?)?.map(
     (k, e) => MapEntry(int.parse(k), e as String),
   ),
-  availableAtEveryBranch: json['availableAtEveryBranch'] as bool,
-  excludedBranchIds: (json['excludedBranchIds'] as List<dynamic>?)
-      ?.map((e) => e as String)
-      .toSet(),
 );
 
 Map<String, dynamic> _$CreateProductRequestToJson(
@@ -34,6 +30,4 @@ Map<String, dynamic> _$CreateProductRequestToJson(
   'tagIds': instance.tagIds.toList(),
   'ingredientMap': instance.ingredientMap,
   'images': instance.images?.map((k, e) => MapEntry(k.toString(), e)),
-  'availableAtEveryBranch': instance.availableAtEveryBranch,
-  'excludedBranchIds': instance.excludedBranchIds?.toList(),
 };

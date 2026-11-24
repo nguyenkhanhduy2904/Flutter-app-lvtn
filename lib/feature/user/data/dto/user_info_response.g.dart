@@ -13,7 +13,8 @@ _UserInfoResponse _$UserInfoResponseFromJson(Map<String, dynamic> json) =>
       role: json['role'] as String,
       status: json['status'] as String,
       phone: json['phone'] as String?,
-      gender: json['gender'] as String?,
+      gender: $enumDecodeNullable(_$GenderEnumEnumMap, json['gender']),
+      avatarUrl: json['avatarUrl'] as String?,
     );
 
 Map<String, dynamic> _$UserInfoResponseToJson(_UserInfoResponse instance) =>
@@ -23,5 +24,12 @@ Map<String, dynamic> _$UserInfoResponseToJson(_UserInfoResponse instance) =>
       'role': instance.role,
       'status': instance.status,
       'phone': instance.phone,
-      'gender': instance.gender,
+      'gender': _$GenderEnumEnumMap[instance.gender],
+      'avatarUrl': instance.avatarUrl,
     };
+
+const _$GenderEnumEnumMap = {
+  GenderEnum.MALE: 'MALE',
+  GenderEnum.FEMALE: 'FEMALE',
+  GenderEnum.OTHERS: 'OTHERS',
+};
