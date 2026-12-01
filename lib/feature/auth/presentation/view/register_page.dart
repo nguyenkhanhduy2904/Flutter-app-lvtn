@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:restaurant_app_fe/feature/auth/presentation/state/auth_state.dart';
 import 'package:restaurant_app_fe/feature/auth/presentation/state/register_state.dart';
+import 'package:restaurant_app_fe/feature/auth/presentation/vm/auth_view_model.dart';
 import 'package:restaurant_app_fe/feature/auth/presentation/vm/register_view_model.dart';
 import 'package:go_router/go_router.dart';
-import 'package:restaurant_app_fe/share/ui/component/app_toast.dart';
+
 import 'package:restaurant_app_fe/share/ui/new_component/app_app_bar.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_button.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_card.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_input_field.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_separator.dart';
+import 'package:restaurant_app_fe/share/ui/new_component/app_toast.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class RegisterPage extends ConsumerStatefulWidget {
@@ -28,7 +31,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
   // final emailController =TextEditingController();
 
   bool hidePassword = true;
-  bool loading = false;
+  // bool loading = false;
 
   @override
   void dispose() {
@@ -45,7 +48,22 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
 
     // _listenToRegisterState();
 
-    return Scaffold(body: _buildBody(state));
+    ref.listen(authViewModelProvider, (previous, next) {
+      if (previous?.authStatus != AuthStatus.authenticate &&
+          next.authStatus == AuthStatus.authenticate) {
+        context.go('/customer-home');
+      }
+    });
+    ref.listen(registerViewModelProvider, (previous, next) {
+      if (next.errorMessage != null &&
+          next.errorMessage != previous?.errorMessage) {
+       AppToast.error(context, title: next.errorMessage ?? "Something when wrong"); // your toast API
+      }
+    });
+
+    return Scaffold(
+      body: SafeArea(child: SingleChildScrollView(child: _buildBody(state))),
+    );
   }
 
   Widget _buildBody(RegisterState state) {
@@ -65,7 +83,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                 AppButton(
                   variant: AppButtonVariant.link,
 
-                  enable: !loading,
+                  enable: !state.isLoading,
                   onPressed: () {
                     // Navigate to register page
                     context.go("/login");
@@ -89,7 +107,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                 controller: emailController,
                 label: "Email",
                 placeholder: "Enter your email...",
-                enable: !loading,
+                enable: !state.isLoading,
               ),
               SizedBox(height: 10),
               AppInputField(
@@ -97,7 +115,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                 label: "Password",
                 hideText: hidePassword,
                 placeholder: "Enter your password",
-                enable: !loading,
+                enable: !state.isLoading,
                 trailingIcon: SizedBox(
                   width: 24,
                   height: 24,
@@ -122,7 +140,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                 label: "Confirm Password",
                 hideText: hidePassword,
                 placeholder: "Enter your password again",
-                enable: !loading,
+                enable: !state.isLoading,
                 trailingIcon: SizedBox(
                   width: 24,
                   height: 24,
@@ -146,7 +164,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                 controller: displayNameController,
                 label: "Display name",
                 placeholder: "Enter a name for display...",
-                enable: !loading,
+                enable: !state.isLoading,
               ),
               SizedBox(height: 10),
 
@@ -156,11 +174,9 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                   variant: AppButtonVariant.primary,
 
                   onPressed: () {
-                    setState(() {
-                      loading = !loading;
-                    });
+                    _register();
                   },
-                  child: loading
+                  child: state.isLoading
                       ? SizedBox(
                           width: 20,
                           height: 20,
@@ -181,11 +197,11 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                   variant: AppButtonVariant.secondary,
 
                   onPressed: () {
-                    setState(() {
-                      loading = !loading;
-                    });
+                    // setState(() {
+                    //   loading = !loading;
+                    // });
                   },
-                  child: loading
+                  child: state.isLoading
                       ? SizedBox(
                           width: 20,
                           height: 20,
@@ -206,97 +222,14 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
     );
   }
 
-  // Widget _buildBody(RegisterState state) {
-  //   return Center(
-  //     child: SingleChildScrollView(
-  //       padding: const EdgeInsets.all(20),
-  //       child: Column(
-  //         children: [
-  //           _buildTextField(
-  //             controller: emailController,
-  //             label: "Email",
-  //             keyboardType: TextInputType.emailAddress,
-  //           ),
-  //           _buildTextField(
-  //             controller: passwordController,
-  //             label: "Password",
-  //             keyboardType: TextInputType.text,
-  //             hideText: hidePassword,
-  //             icon: IconButton(
-  //               onPressed: () {
-  //                 setState(() {
-  //                   hidePassword = !hidePassword;
-  //                 });
-  //               },
-  //               icon: Icon(
-  //                 hidePassword ? Icons.visibility : Icons.visibility_off,
-  //               ),
-  //             ),
-  //           ),
-  //           _buildTextField(
-  //             controller: displayNameController,
-  //             label: "Display Name",
-  //             keyboardType: TextInputType.text,
-  //           ),
-
-  //           ElevatedButton(
-  //             onPressed: state.isLoading ? null : _register,
-  //             child: state.isLoading
-  //                 ? const CircularProgressIndicator()
-  //                 : const Text("Register"),
-  //           ),
-  //         ],
-  //       ),
-  //     ),
-  //   );
-  // }
-
-  // Widget _buildTextField({
-  //   required TextEditingController controller,
-  //   required String label,
-  //   bool hideText = false,
-  //   TextInputType keyboardType = TextInputType.text,
-  //   Widget? icon,
-  // }) {
-  //   return TextField(
-  //     controller: controller,
-  //     keyboardType: keyboardType,
-  //     obscureText: hideText,
-  //     decoration: InputDecoration(
-  //       labelText: label,
-  //       border: const OutlineInputBorder(),
-  //       suffixIcon: icon,
-  //     ),
-  //   );
-  // }
-
-  // void _listenToRegisterState() {
-  //   ref.listen(registerViewModelProvider, (previous, next) {
-  //     if (next.errorMessage != null &&
-  //         next.errorMessage != previous?.errorMessage) {
-  //       ScaffoldMessenger.of(
-  //         context,
-  //       ).showSnackBar(SnackBar(content: Text(next.errorMessage!)));
-  //       //use whatever notif UI, or this default snackbar
-  //     }
-
-  //     // final response = next.response;
-  //     // if (response != null && previous?.response == null) {
-  //     //   AppToast.success(
-  //     //     context,
-  //     //     "Welcome ${response.userInfoResponse.displayName} ",
-  //     //   );
-  //     //   //TODO: move to another view
-  //     //   // ScaffoldMessenger.of(context).showSnackBar(
-  //     //   //   SnackBar(content: Text("Welcome ${response.userInfoResponse.displayName}")),
-  //     //   // );
-  //     //   // context.go('/home');
-  //     //   context.pop();
-  //     // }
-  //   });
-  // }
-
   void _register() {
+    if (passwordController.text != confirmPasswordController.text) {
+      AppToast.error(
+        context,
+        title: "Password and Confirmed password are not the same",
+      );
+      return;
+    }
     ref
         .read(registerViewModelProvider.notifier)
         .register(

@@ -1,16 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:restaurant_app_fe/feature/address/presentation/widget/test_widget_page.dart';
 import 'package:restaurant_app_fe/feature/auth/presentation/view/login_page.dart';
 import 'package:restaurant_app_fe/feature/auth/presentation/view/register_page.dart';
 import 'package:restaurant_app_fe/feature/branch/data/dto/response/branch_info_response.dart';
 import 'package:restaurant_app_fe/feature/branch/presentation/view/branch_list_page.dart';
 import 'package:restaurant_app_fe/feature/branch/presentation/view/branch_form_page.dart';
+import 'package:restaurant_app_fe/feature/cart/presentation/view_page/cart_page.dart';
 import 'package:restaurant_app_fe/feature/home_page.dart';
 import 'package:restaurant_app_fe/feature/ingredient/new_presentation/view_page/ingredient_manage_page.dart';
 import 'package:restaurant_app_fe/feature/ingredient/presentation/view/ingredient_list_page.dart';
+import 'package:restaurant_app_fe/feature/order/data/dto/request/order_preview_request.dart';
+import 'package:restaurant_app_fe/feature/order/presentation/view_page/order_preview_page.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/response/product_summary_response.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/customer_homepage.dart';
+import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/product_create_page.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/product_detail_page.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/product_form_page.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/product_management_page.dart';
@@ -27,9 +32,11 @@ import 'package:restaurant_app_fe/share/ui/new_component/specialize/main_shell.d
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     // initialLocation: '/register',
-    // initialLocation: '/customer-homepage',
+    // initialLocation: '/customer-home',
     // initialLocation: '/profile',
-    initialLocation: '/customer-home',
+    // initialLocation: '/product-form',
+    initialLocation: '/test-search-address',
+
     routes: [
       GoRoute(path: '/home', builder: (context, state) => const HomePage()),
       GoRoute(
@@ -88,7 +95,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/product-form',
-        builder: (context, state) => const ProductFormPage(),
+        builder: (context, state) => const ProductCreatePage(),
       ),
       GoRoute(
         path: '/product-manage',
@@ -97,6 +104,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/profile-edit',
         builder: (context, state) => const ProfileEditPage(),
+      ),
+      GoRoute(path: '/cart', builder: (context, state) => const CartPage()),
+
+      GoRoute(
+        path: '/order_preview',
+        builder: (context, state) {
+          final request = state.extra as OrderPreviewRequest;
+
+          return OrderPreviewPage(initialRequest: request);
+        },
       ),
 
       GoRoute(
@@ -107,6 +124,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           return ProductDetailPage(productId: id);
         },
       ),
+      GoRoute(
+        path: '/test-search-address',
+        builder: (context, state) => const TestWidgetPage(),
+      ),
+
       // GoRoute(
       //   path: '/customer-homepage',
       //   builder: (context, state) => const CustomerHomepage(),

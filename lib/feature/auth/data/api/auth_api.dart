@@ -2,12 +2,13 @@
 import 'package:dio/dio.dart';
 import 'package:restaurant_app_fe/feature/auth/data/dto/request/login_request.dart';
 import 'package:restaurant_app_fe/feature/auth/data/dto/request/refresh_token_request.dart';
+import 'package:restaurant_app_fe/feature/auth/data/dto/request/register_request.dart';
+import 'package:restaurant_app_fe/feature/auth/data/dto/response/auth_response.dart';
+
 
 import 'package:restaurant_app_fe/share/api_response.dart';
 import 'package:retrofit/retrofit.dart';
 
-import '../dto/request/register_request.dart';
-import '../dto/response/auth_response.dart';
 part 'auth_api.g.dart';
 
 @RestApi()

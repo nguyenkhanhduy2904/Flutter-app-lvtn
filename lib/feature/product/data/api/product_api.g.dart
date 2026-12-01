@@ -52,7 +52,7 @@ class _ProductApi implements ProductApi {
   }
 
   @override
-  Future<ApiResponse<ProductResponse>> createProduct(
+  Future<ApiResponse<CreateProductResponse>> createProduct(
     CreateProductRequest request,
   ) async {
     final _extra = <String, dynamic>{};
@@ -60,7 +60,7 @@ class _ProductApi implements ProductApi {
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(request.toJson());
-    final _options = _setStreamType<ApiResponse<ProductResponse>>(
+    final _options = _setStreamType<ApiResponse<CreateProductResponse>>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -71,11 +71,11 @@ class _ProductApi implements ProductApi {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late ApiResponse<ProductResponse> _value;
+    late ApiResponse<CreateProductResponse> _value;
     try {
-      _value = ApiResponse<ProductResponse>.fromJson(
+      _value = ApiResponse<CreateProductResponse>.fromJson(
         _result.data!,
-        (json) => ProductResponse.fromJson(json as Map<String, dynamic>),
+        (json) => CreateProductResponse.fromJson(json as Map<String, dynamic>),
       );
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
@@ -216,12 +216,12 @@ class _ProductApi implements ProductApi {
   }
 
   @override
-  Future<ApiResponse<ProductResponse>> getProductDetail(String id) async {
+  Future<ApiResponse<ProductDetailResponse>> getProductDetail(String id) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<ApiResponse<ProductResponse>>(
+    final _options = _setStreamType<ApiResponse<ProductDetailResponse>>(
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -232,11 +232,11 @@ class _ProductApi implements ProductApi {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late ApiResponse<ProductResponse> _value;
+    late ApiResponse<ProductDetailResponse> _value;
     try {
-      _value = ApiResponse<ProductResponse>.fromJson(
+      _value = ApiResponse<ProductDetailResponse>.fromJson(
         _result.data!,
-        (json) => ProductResponse.fromJson(json as Map<String, dynamic>),
+        (json) => ProductDetailResponse.fromJson(json as Map<String, dynamic>),
       );
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);

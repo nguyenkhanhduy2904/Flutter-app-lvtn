@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CreateProductRequest {
 
- String get name; Decimal get unitPrice; String? get description; Set<String> get tagIds; Map<String, double>? get ingredientMap; Map<int, String>? get images;
+ Map<int, String> get uploadIds; String get name; String? get desc; Decimal get unitPrice; Set<String> get tagIds; List<ProductOptionRequest> get options; List<ProductSizeRequest> get sizes;
 /// Create a copy of CreateProductRequest
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $CreateProductRequestCopyWith<CreateProductRequest> get copyWith => _$CreateProd
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateProductRequest&&(identical(other.name, name) || other.name == name)&&(identical(other.unitPrice, unitPrice) || other.unitPrice == unitPrice)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.tagIds, tagIds)&&const DeepCollectionEquality().equals(other.ingredientMap, ingredientMap)&&const DeepCollectionEquality().equals(other.images, images));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateProductRequest&&const DeepCollectionEquality().equals(other.uploadIds, uploadIds)&&(identical(other.name, name) || other.name == name)&&(identical(other.desc, desc) || other.desc == desc)&&(identical(other.unitPrice, unitPrice) || other.unitPrice == unitPrice)&&const DeepCollectionEquality().equals(other.tagIds, tagIds)&&const DeepCollectionEquality().equals(other.options, options)&&const DeepCollectionEquality().equals(other.sizes, sizes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,unitPrice,description,const DeepCollectionEquality().hash(tagIds),const DeepCollectionEquality().hash(ingredientMap),const DeepCollectionEquality().hash(images));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(uploadIds),name,desc,unitPrice,const DeepCollectionEquality().hash(tagIds),const DeepCollectionEquality().hash(options),const DeepCollectionEquality().hash(sizes));
 
 @override
 String toString() {
-  return 'CreateProductRequest(name: $name, unitPrice: $unitPrice, description: $description, tagIds: $tagIds, ingredientMap: $ingredientMap, images: $images)';
+  return 'CreateProductRequest(uploadIds: $uploadIds, name: $name, desc: $desc, unitPrice: $unitPrice, tagIds: $tagIds, options: $options, sizes: $sizes)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $CreateProductRequestCopyWith<$Res>  {
   factory $CreateProductRequestCopyWith(CreateProductRequest value, $Res Function(CreateProductRequest) _then) = _$CreateProductRequestCopyWithImpl;
 @useResult
 $Res call({
- String name, Decimal unitPrice, String? description, Set<String> tagIds, Map<String, double>? ingredientMap, Map<int, String>? images
+ Map<int, String> uploadIds, String name, String? desc, Decimal unitPrice, Set<String> tagIds, List<ProductOptionRequest> options, List<ProductSizeRequest> sizes
 });
 
 
@@ -65,15 +65,16 @@ class _$CreateProductRequestCopyWithImpl<$Res>
 
 /// Create a copy of CreateProductRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? unitPrice = null,Object? description = freezed,Object? tagIds = null,Object? ingredientMap = freezed,Object? images = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? uploadIds = null,Object? name = null,Object? desc = freezed,Object? unitPrice = null,Object? tagIds = null,Object? options = null,Object? sizes = null,}) {
   return _then(_self.copyWith(
-name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,unitPrice: null == unitPrice ? _self.unitPrice : unitPrice // ignore: cast_nullable_to_non_nullable
-as Decimal,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String?,tagIds: null == tagIds ? _self.tagIds : tagIds // ignore: cast_nullable_to_non_nullable
-as Set<String>,ingredientMap: freezed == ingredientMap ? _self.ingredientMap : ingredientMap // ignore: cast_nullable_to_non_nullable
-as Map<String, double>?,images: freezed == images ? _self.images : images // ignore: cast_nullable_to_non_nullable
-as Map<int, String>?,
+uploadIds: null == uploadIds ? _self.uploadIds : uploadIds // ignore: cast_nullable_to_non_nullable
+as Map<int, String>,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,desc: freezed == desc ? _self.desc : desc // ignore: cast_nullable_to_non_nullable
+as String?,unitPrice: null == unitPrice ? _self.unitPrice : unitPrice // ignore: cast_nullable_to_non_nullable
+as Decimal,tagIds: null == tagIds ? _self.tagIds : tagIds // ignore: cast_nullable_to_non_nullable
+as Set<String>,options: null == options ? _self.options : options // ignore: cast_nullable_to_non_nullable
+as List<ProductOptionRequest>,sizes: null == sizes ? _self.sizes : sizes // ignore: cast_nullable_to_non_nullable
+as List<ProductSizeRequest>,
   ));
 }
 
@@ -158,10 +159,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  Decimal unitPrice,  String? description,  Set<String> tagIds,  Map<String, double>? ingredientMap,  Map<int, String>? images)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Map<int, String> uploadIds,  String name,  String? desc,  Decimal unitPrice,  Set<String> tagIds,  List<ProductOptionRequest> options,  List<ProductSizeRequest> sizes)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CreateProductRequest() when $default != null:
-return $default(_that.name,_that.unitPrice,_that.description,_that.tagIds,_that.ingredientMap,_that.images);case _:
+return $default(_that.uploadIds,_that.name,_that.desc,_that.unitPrice,_that.tagIds,_that.options,_that.sizes);case _:
   return orElse();
 
 }
@@ -179,10 +180,10 @@ return $default(_that.name,_that.unitPrice,_that.description,_that.tagIds,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  Decimal unitPrice,  String? description,  Set<String> tagIds,  Map<String, double>? ingredientMap,  Map<int, String>? images)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Map<int, String> uploadIds,  String name,  String? desc,  Decimal unitPrice,  Set<String> tagIds,  List<ProductOptionRequest> options,  List<ProductSizeRequest> sizes)  $default,) {final _that = this;
 switch (_that) {
 case _CreateProductRequest():
-return $default(_that.name,_that.unitPrice,_that.description,_that.tagIds,_that.ingredientMap,_that.images);case _:
+return $default(_that.uploadIds,_that.name,_that.desc,_that.unitPrice,_that.tagIds,_that.options,_that.sizes);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -199,10 +200,10 @@ return $default(_that.name,_that.unitPrice,_that.description,_that.tagIds,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  Decimal unitPrice,  String? description,  Set<String> tagIds,  Map<String, double>? ingredientMap,  Map<int, String>? images)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Map<int, String> uploadIds,  String name,  String? desc,  Decimal unitPrice,  Set<String> tagIds,  List<ProductOptionRequest> options,  List<ProductSizeRequest> sizes)?  $default,) {final _that = this;
 switch (_that) {
 case _CreateProductRequest() when $default != null:
-return $default(_that.name,_that.unitPrice,_that.description,_that.tagIds,_that.ingredientMap,_that.images);case _:
+return $default(_that.uploadIds,_that.name,_that.desc,_that.unitPrice,_that.tagIds,_that.options,_that.sizes);case _:
   return null;
 
 }
@@ -214,12 +215,19 @@ return $default(_that.name,_that.unitPrice,_that.description,_that.tagIds,_that.
 @JsonSerializable()
 
 class _CreateProductRequest implements CreateProductRequest {
-  const _CreateProductRequest({required this.name, required this.unitPrice, this.description, required final  Set<String> tagIds, final  Map<String, double>? ingredientMap, final  Map<int, String>? images}): _tagIds = tagIds,_ingredientMap = ingredientMap,_images = images;
+  const _CreateProductRequest({required final  Map<int, String> uploadIds, required this.name, this.desc, required this.unitPrice, required final  Set<String> tagIds, required final  List<ProductOptionRequest> options, required final  List<ProductSizeRequest> sizes}): _uploadIds = uploadIds,_tagIds = tagIds,_options = options,_sizes = sizes;
   factory _CreateProductRequest.fromJson(Map<String, dynamic> json) => _$CreateProductRequestFromJson(json);
 
+ final  Map<int, String> _uploadIds;
+@override Map<int, String> get uploadIds {
+  if (_uploadIds is EqualUnmodifiableMapView) return _uploadIds;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_uploadIds);
+}
+
 @override final  String name;
+@override final  String? desc;
 @override final  Decimal unitPrice;
-@override final  String? description;
  final  Set<String> _tagIds;
 @override Set<String> get tagIds {
   if (_tagIds is EqualUnmodifiableSetView) return _tagIds;
@@ -227,22 +235,18 @@ class _CreateProductRequest implements CreateProductRequest {
   return EqualUnmodifiableSetView(_tagIds);
 }
 
- final  Map<String, double>? _ingredientMap;
-@override Map<String, double>? get ingredientMap {
-  final value = _ingredientMap;
-  if (value == null) return null;
-  if (_ingredientMap is EqualUnmodifiableMapView) return _ingredientMap;
+ final  List<ProductOptionRequest> _options;
+@override List<ProductOptionRequest> get options {
+  if (_options is EqualUnmodifiableListView) return _options;
   // ignore: implicit_dynamic_type
-  return EqualUnmodifiableMapView(value);
+  return EqualUnmodifiableListView(_options);
 }
 
- final  Map<int, String>? _images;
-@override Map<int, String>? get images {
-  final value = _images;
-  if (value == null) return null;
-  if (_images is EqualUnmodifiableMapView) return _images;
+ final  List<ProductSizeRequest> _sizes;
+@override List<ProductSizeRequest> get sizes {
+  if (_sizes is EqualUnmodifiableListView) return _sizes;
   // ignore: implicit_dynamic_type
-  return EqualUnmodifiableMapView(value);
+  return EqualUnmodifiableListView(_sizes);
 }
 
 
@@ -259,16 +263,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateProductRequest&&(identical(other.name, name) || other.name == name)&&(identical(other.unitPrice, unitPrice) || other.unitPrice == unitPrice)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other._tagIds, _tagIds)&&const DeepCollectionEquality().equals(other._ingredientMap, _ingredientMap)&&const DeepCollectionEquality().equals(other._images, _images));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateProductRequest&&const DeepCollectionEquality().equals(other._uploadIds, _uploadIds)&&(identical(other.name, name) || other.name == name)&&(identical(other.desc, desc) || other.desc == desc)&&(identical(other.unitPrice, unitPrice) || other.unitPrice == unitPrice)&&const DeepCollectionEquality().equals(other._tagIds, _tagIds)&&const DeepCollectionEquality().equals(other._options, _options)&&const DeepCollectionEquality().equals(other._sizes, _sizes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,unitPrice,description,const DeepCollectionEquality().hash(_tagIds),const DeepCollectionEquality().hash(_ingredientMap),const DeepCollectionEquality().hash(_images));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_uploadIds),name,desc,unitPrice,const DeepCollectionEquality().hash(_tagIds),const DeepCollectionEquality().hash(_options),const DeepCollectionEquality().hash(_sizes));
 
 @override
 String toString() {
-  return 'CreateProductRequest(name: $name, unitPrice: $unitPrice, description: $description, tagIds: $tagIds, ingredientMap: $ingredientMap, images: $images)';
+  return 'CreateProductRequest(uploadIds: $uploadIds, name: $name, desc: $desc, unitPrice: $unitPrice, tagIds: $tagIds, options: $options, sizes: $sizes)';
 }
 
 
@@ -279,7 +283,7 @@ abstract mixin class _$CreateProductRequestCopyWith<$Res> implements $CreateProd
   factory _$CreateProductRequestCopyWith(_CreateProductRequest value, $Res Function(_CreateProductRequest) _then) = __$CreateProductRequestCopyWithImpl;
 @override @useResult
 $Res call({
- String name, Decimal unitPrice, String? description, Set<String> tagIds, Map<String, double>? ingredientMap, Map<int, String>? images
+ Map<int, String> uploadIds, String name, String? desc, Decimal unitPrice, Set<String> tagIds, List<ProductOptionRequest> options, List<ProductSizeRequest> sizes
 });
 
 
@@ -296,15 +300,16 @@ class __$CreateProductRequestCopyWithImpl<$Res>
 
 /// Create a copy of CreateProductRequest
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? unitPrice = null,Object? description = freezed,Object? tagIds = null,Object? ingredientMap = freezed,Object? images = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? uploadIds = null,Object? name = null,Object? desc = freezed,Object? unitPrice = null,Object? tagIds = null,Object? options = null,Object? sizes = null,}) {
   return _then(_CreateProductRequest(
-name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,unitPrice: null == unitPrice ? _self.unitPrice : unitPrice // ignore: cast_nullable_to_non_nullable
-as Decimal,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String?,tagIds: null == tagIds ? _self._tagIds : tagIds // ignore: cast_nullable_to_non_nullable
-as Set<String>,ingredientMap: freezed == ingredientMap ? _self._ingredientMap : ingredientMap // ignore: cast_nullable_to_non_nullable
-as Map<String, double>?,images: freezed == images ? _self._images : images // ignore: cast_nullable_to_non_nullable
-as Map<int, String>?,
+uploadIds: null == uploadIds ? _self._uploadIds : uploadIds // ignore: cast_nullable_to_non_nullable
+as Map<int, String>,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,desc: freezed == desc ? _self.desc : desc // ignore: cast_nullable_to_non_nullable
+as String?,unitPrice: null == unitPrice ? _self.unitPrice : unitPrice // ignore: cast_nullable_to_non_nullable
+as Decimal,tagIds: null == tagIds ? _self._tagIds : tagIds // ignore: cast_nullable_to_non_nullable
+as Set<String>,options: null == options ? _self._options : options // ignore: cast_nullable_to_non_nullable
+as List<ProductOptionRequest>,sizes: null == sizes ? _self._sizes : sizes // ignore: cast_nullable_to_non_nullable
+as List<ProductSizeRequest>,
   ));
 }
 

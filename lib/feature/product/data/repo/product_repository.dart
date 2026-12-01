@@ -6,6 +6,8 @@ import 'package:restaurant_app_fe/feature/product/data/dto/request/create_tag_re
 import 'package:restaurant_app_fe/feature/product/data/dto/request/tag_list_request.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/request/update_product_request.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/request/update_tag_request.dart';
+import 'package:restaurant_app_fe/feature/product/data/dto/response/create_product_response.dart';
+import 'package:restaurant_app_fe/feature/product/data/dto/response/product_detail_response.dart';
 
 import 'package:restaurant_app_fe/feature/product/data/dto/response/product_response.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/response/product_summary_response.dart';
@@ -26,7 +28,7 @@ class ProductRepository {
     return _productApi.createTag(CreateTagRequest(name: name));
   }
 
-  Future<ApiResponse<ProductResponse>> createProduct(
+  Future<ApiResponse<CreateProductResponse>> createProduct(
     CreateProductRequest request,
   ) {
     return _productApi.createProduct(request);
@@ -68,7 +70,7 @@ class ProductRepository {
     return _productApi.updateProduct(id, request);
   }
 
-  Future<ApiResponse<ProductResponse>> getProductDetail(String id) {
+  Future<ApiResponse<ProductDetailResponse>> getProductDetail(String id) {
     return _productApi.getProductDetail(id);
   }
 }

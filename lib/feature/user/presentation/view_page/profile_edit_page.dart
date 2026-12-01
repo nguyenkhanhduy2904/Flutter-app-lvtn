@@ -1,8 +1,6 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:image_picker/image_picker.dart';
+import 'package:go_router/go_router.dart';
 import 'package:restaurant_app_fe/feature/auth/presentation/vm/auth_view_model.dart';
 import 'package:restaurant_app_fe/feature/user/data/dto/profile_enum.dart';
 import 'package:restaurant_app_fe/feature/user/data/dto/user_info_response.dart';
@@ -12,116 +10,137 @@ import 'package:restaurant_app_fe/share/ui/new_component/app_app_bar.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_back_button.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_button.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_form.dart';
-import 'package:restaurant_app_fe/share/ui/new_component/app_image_picker.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_input_field.dart';
-import 'package:restaurant_app_fe/share/ui/new_component/app_section.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_select_option.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_single_select.dart';
+import 'package:restaurant_app_fe/share/ui/new_component/app_toast.dart'; // adjust path
 import 'package:shadcn_ui/shadcn_ui.dart';
-import 'package:go_router/go_router.dart';
 
 class ProfileEditPage extends ConsumerStatefulWidget {
   const ProfileEditPage({super.key});
+
   @override
   ConsumerState<ProfileEditPage> createState() => _ProfileEditPageState();
 }
 
 class _ProfileEditPageState extends ConsumerState<ProfileEditPage> {
-  // accessible from any method in this class
   UserInfoResponse? get userInfo => ref.read(authViewModelProvider).userInfo;
+
   final _formKey = GlobalKey<ShadFormState>();
-  final displayNameController = TextEditingController();
-  final phoneController = TextEditingController();
-  List<XFile> _showcaseImages = [];
+  final _displayNameController = TextEditingController();
+  final _phoneController = TextEditingController();
+
+  static const _genderOptions = [
+    AppSelectOption<GenderEnum>(value: GenderEnum.MALE, label: 'Male'),
+    AppSelectOption<GenderEnum>(value: GenderEnum.FEMALE, label: 'Female'),
+    AppSelectOption<GenderEnum>(value: GenderEnum.OTHERS, label: 'Other'),
+  ];
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-    displayNameController.text = userInfo?.displayName ?? "No data";
-    phoneController.text = userInfo?.phone ?? "No data";
+    _displayNameController.text = userInfo?.displayName ?? '';
+    _phoneController.text = userInfo?.phone ?? '';
+  }
+
+  @override
+  void dispose() {
+    _displayNameController.dispose();
+    _phoneController.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(profileEditViewModelProvider);
+
     return Scaffold(
-      appBar: AppAppBar(title: "Edit profile", leading: AppBackButton()),
-      body: Column(children: [_buildForm(state, _formKey)]),
+      appBar: AppAppBar(title: 'Edit profile', leading: AppBackButton()),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: _buildForm(state),
+        ),
+      ),
     );
   }
-  
 
-  Widget _buildForm(ProfileEditState state, GlobalKey<ShadFormState> formKey) {
-    final options = [
-      const AppSelectOption<GenderEnum>(value: GenderEnum.MALE, label: 'Male'),
-      const AppSelectOption<GenderEnum>(
-        value: GenderEnum.FEMALE,
-        label: 'Female',
-      ),
-      const AppSelectOption<GenderEnum>(
-        value: GenderEnum.OTHERS,
-        label: 'Other',
-      ),
-    ];
+  Widget _buildForm(ProfileEditState state) {
+    final isSubmitting = state.status == ProfileSubmitStatus.submitting;
 
     return AppForm(
-      formKey: formKey,
-      child: Column(
-        children: [
-          AppInputField(
-            id: "displayname",
-            controller: displayNameController,
-            label: "Display name",
-            initialValue: userInfo?.displayName,
-            enable: !(state.status == ProfileSubmitStatus.submitting),
+      formKey: _formKey,
+      child: ShadCard(
+        width: double.infinity,
+        title: const Text('Personal info'),
+        description: const Text('This is how others will see you.'),
+        child: Padding(
+          padding: const EdgeInsets.only(top: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              AppInputField(
+                id: 'displayname',
+                controller: _displayNameController,
+                label: 'Display name',
+                enable: !isSubmitting,
+              ),
+              const SizedBox(height: 16),
+              AppInputField(
+                id: 'phone',
+                controller: _phoneController,
+                label: 'Phone',
+                keyboardInputType: TextInputType.phone,
+                enable: !isSubmitting,
+              ),
+              const SizedBox(height: 16),
+              AppSingleSelect(
+                id: 'gender',
+                label: 'Gender',
+                options: _genderOptions,
+                initialValue: userInfo?.gender,
+              ),
+              const SizedBox(height: 24),
+              AppButton(
+                variant: AppButtonVariant.primary,
+                onPressed: _submit,
+                child: isSubmitting
+                    ? SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: ShadTheme.of(
+                            context,
+                          ).colorScheme.primaryForeground,
+                        ),
+                      )
+                    : const Text('Save changes'),
+              ),
+            ],
           ),
-          AppInputField(
-            id: "phone",
-            controller: phoneController,
-            label: "Phone",
-            initialValue: userInfo?.phone,
-            keyboardInputType: TextInputType.phone,
-            enable: !(state.status == ProfileSubmitStatus.submitting),
-          ),
-          AppSingleSelect(
-            id: "gender",
-            label: "Gender",
-            options: options,
-            initialValue: userInfo?.gender,
-          ),
-          AppButton(
-            variant: AppButtonVariant.primary,
-            onPressed: () {
-              _submit();
-            },
-            child: state.status == ProfileSubmitStatus.submitting
-                ? SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: ShadTheme.of(
-                        context,
-                      ).colorScheme.primaryForeground,
-                    ),
-                  )
-                : Text("Save Edit"),
-          ),
-        ],
+        ),
       ),
     );
   }
 
   Future<void> _submit() async {
-    final form = _formKey.currentState!;
+   
+    final current = ref.read(profileEditViewModelProvider);
+    if (current.status == ProfileSubmitStatus.submitting) return;
 
+    final form = _formKey.currentState!;
     if (!form.saveAndValidate()) return;
 
     final values = form.value;
-    final displayName = (values['displayname'] as String).trim();
-    final phone = (values['phone'] as String).trim();
-    final gender = (values['gender'] as GenderEnum);
+    final displayName = (values['displayname'] as String? ?? '').trim();
+    final phone = (values['phone'] as String? ?? '').trim();
+    final gender = values['gender'] as GenderEnum?;
+
+    if (gender == null) {
+      AppToast.error(context, title: 'Please select a gender');
+      return;
+    }
 
     await ref
         .read(profileEditViewModelProvider.notifier)
@@ -129,10 +148,12 @@ class _ProfileEditPageState extends ConsumerState<ProfileEditPage> {
 
     if (!mounted) return;
 
-    final currentState = ref.read(profileEditViewModelProvider);
-
-    if (currentState.status == ProfileSubmitStatus.success) {
+    final result = ref.read(profileEditViewModelProvider);
+    if (result.status == ProfileSubmitStatus.success) {
+      AppToast.success(context, title: 'Profile updated');
       context.pop(true);
+    } else {
+      AppToast.error(context, title: 'Could not save your profile');
     }
   }
 }

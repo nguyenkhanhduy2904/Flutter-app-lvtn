@@ -25,7 +25,7 @@ class RegisterViewModel extends Notifier<RegisterState> {
     try {
       final response = await ref
           .read(authRepositoryProvider)
-          .login(email: email, password: password);
+          .register(email: email, password: password, displayName: displayName);
 
       await ref
           .read(authViewModelProvider.notifier)

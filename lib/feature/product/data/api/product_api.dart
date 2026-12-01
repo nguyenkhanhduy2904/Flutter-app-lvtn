@@ -4,6 +4,8 @@ import 'package:restaurant_app_fe/feature/product/data/dto/request/create_tag_re
 import 'package:restaurant_app_fe/feature/product/data/dto/request/tag_list_request.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/request/update_product_request.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/request/update_tag_request.dart';
+import 'package:restaurant_app_fe/feature/product/data/dto/response/create_product_response.dart';
+import 'package:restaurant_app_fe/feature/product/data/dto/response/product_detail_response.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/response/product_response.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/response/product_summary_response.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/response/tag_response.dart';
@@ -21,10 +23,13 @@ abstract class ProductApi {
   @POST("/product/create-tag")
   Future<ApiResponse<TagResponse>> createTag(@Body() CreateTagRequest request);
 
+  //
   @POST("/product/create-product")
-  Future<ApiResponse<ProductResponse>> createProduct(
+  Future<ApiResponse<CreateProductResponse>> createProduct(
     @Body() CreateProductRequest request,
   );
+
+  //
 
   @GET("/product/tag")
   Future<ApiResponse<PageResponse<TagResponse>>> getAllTags(
@@ -48,7 +53,9 @@ abstract class ProductApi {
   );
 
   @GET("/product/{id}")
-  Future<ApiResponse<ProductResponse>> getProductDetail(@Path("id") String id);
+  Future<ApiResponse<ProductDetailResponse>> getProductDetail(
+    @Path("id") String id,
+  );
 
   @PATCH("/product/tag/{id}")
   Future<ApiResponse<TagResponse>> updateTag(

@@ -42,7 +42,15 @@ class _ProductManagementPageState extends ConsumerState<ProductManagementPage> {
           children: [
             AppButton(
               variant: AppButtonVariant.primary,
-              onPressed: () => {context.push("/product-form")},
+              onPressed: () async {
+                final result = await context.push<bool>("/product-form");
+
+                if (result == true && mounted) {
+                  ref
+                      .read(productListViewModelProvider.notifier)
+                      .getProductList();
+                }
+              },
               child: Text("Create new product"),
             ),
 

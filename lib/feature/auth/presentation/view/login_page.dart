@@ -6,12 +6,12 @@ import 'package:restaurant_app_fe/feature/auth/presentation/vm/auth_view_model.d
 import 'package:restaurant_app_fe/feature/auth/presentation/vm/login_view_model.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:restaurant_app_fe/share/ui/component/app_toast.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_app_bar.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_button.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_card.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_input_field.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_separator.dart';
+import 'package:restaurant_app_fe/share/ui/new_component/app_toast.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
@@ -43,21 +43,36 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     ref.listen(loginViewModelProvider, (previous, next) {
       if (next.errorMessage != null &&
           next.errorMessage != previous?.errorMessage) {
-        AppToast.error(context, next.errorMessage!); // your toast API
+        AppToast.error(
+          context,
+          title: next.errorMessage ?? "Something when wrong",
+        ); // your toast API
       }
     });
 
     ref.listen(authViewModelProvider, (previous, next) {
       if (previous?.authStatus != AuthStatus.authenticate &&
-          next.authStatus == AuthStatus.authenticate) {
+          next.authStatus == AuthStatus.authenticate &&
+          next.userInfo!.role == "CUSTOMER") {
         context.go('/customer-home');
+      }
+       if (previous?.authStatus != AuthStatus.authenticate &&
+          next.authStatus == AuthStatus.authenticate &&
+          next.userInfo!.role == "ADMIN") {
+        context.go('/home');
       }
     });
 
     // _listenToLoginState();
 
     return Scaffold(
-      body: _buildBody(state),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: _buildBody(state),
+        ),
+      ),
+
       backgroundColor: ShadTheme.of(context).colorScheme.background,
     );
   }

@@ -20,95 +20,97 @@ class _HomePageState extends ConsumerState<HomePage> {
   }
 
   Widget _buildBody(BuildContext context) {
-    return Center(
-      child: Column(
-        children: [
-          TextButton(
-            onPressed: () {
-              context.push('/register');
-            },
-            child: Text("Go to register ->"),
-          ),
-          TextButton(
-            onPressed: () {
-              context.push('/login');
-            },
-            child: Text("Go to login ->"),
-          ),
-          TextButton(
-            onPressed: () {
-              context.go('/tag');
-            },
-            child: Text("Go to tag ->"),
-          ),
-          TextButton(
-            onPressed: () {
-              context.go('/branch');
-            },
-            child: Text("Go to branch ->"),
-          ),
-          TextButton(
-            onPressed: () {
-              context.go('/ingredientlist');
-            },
-            child: Text("Go to ingredient ->"),
-          ),
-          TextButton(
-            onPressed: () {
-              context.go('/product');
-            },
-            child: Text("Go to product ->"),
-          ),
-          TextButton(
-            onPressed: () {
-              context.go('/productlist');
-            },
-            child: Text("Go to product list ->"),
-          ),
-          TextButton(
-            onPressed: () {
-              context.go('/taglist');
-            },
-            child: Text("Go to Tag list ->"),
-          ),
-          TextButton(
-            onPressed: () {
-              context.go('/branchlist');
-            },
-            child: Text("Go to branch list ->"),
-          ),
-          TextButton(
-            onPressed: () {
-              context.go('/widget-showcase');
-            },
-            child: Text("Go to widget showcase ->"),
-          ),
+    return SingleChildScrollView(
+      child: Center(
+        child: Column(
+          children: [
+            TextButton(
+              onPressed: () {
+                context.push('/register');
+              },
+              child: Text("Go to register ->"),
+            ),
+            TextButton(
+              onPressed: () {
+                context.push('/login');
+              },
+              child: Text("Go to login ->"),
+            ),
+            TextButton(
+              onPressed: () {
+                context.push('/tag');
+              },
+              child: Text("Go to tag ->"),
+            ),
+            TextButton(
+              onPressed: () {
+                context.push('/branch');
+              },
+              child: Text("Go to branch ->"),
+            ),
+            TextButton(
+              onPressed: () {
+                context.push('/ingredientlist');
+              },
+              child: Text("Go to ingredient ->"),
+            ),
+            TextButton(
+              onPressed: () {
+                context.push('/product');
+              },
+              child: Text("Go to product ->"),
+            ),
+            TextButton(
+              onPressed: () {
+                context.push('/productlist');
+              },
+              child: Text("Go to product list ->"),
+            ),
+            TextButton(
+              onPressed: () {
+                context.push('/taglist');
+              },
+              child: Text("Go to Tag list ->"),
+            ),
+            TextButton(
+              onPressed: () {
+                context.push('/branchlist');
+              },
+              child: Text("Go to branch list ->"),
+            ),
+            TextButton(
+              onPressed: () {
+                context.push('/widget-showcase');
+              },
+              child: Text("Go to widget showcase ->"),
+            ),
 
-          TextButton(
-            onPressed: () {
-              context.push('/tag-manage');
-            },
-            child: Text("Go to tag manage ->"),
-          ),
-          TextButton(
-            onPressed: () {
-              context.push('/ingredient-manage');
-            },
-            child: Text("Go to ingredient manage ->"),
-          ),
-          TextButton(
-            onPressed: () {
-              context.push('/product-form');
-            },
-            child: Text("Go to product form ->"),
-          ),
-          TextButton(
-            onPressed: () {
-              context.push('/product-manage');
-            },
-            child: Text("Go to product manage ->"),
-          ),
-        ],
+            TextButton(
+              onPressed: () {
+                context.push('/tag-manage');
+              },
+              child: Text("Go to tag manage ->"),
+            ),
+            TextButton(
+              onPressed: () {
+                context.push('/ingredient-manage');
+              },
+              child: Text("Go to ingredient manage ->"),
+            ),
+            TextButton(
+              onPressed: () {
+                context.push('/product-form');
+              },
+              child: Text("Go to product form ->"),
+            ),
+            TextButton(
+              onPressed: () {
+                context.push('/product-manage');
+              },
+              child: Text("Go to product manage ->"),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -41,7 +41,9 @@ class _CustomerHomepageState extends ConsumerState<CustomerHomepage> {
     if (authState.authStatus == AuthStatus.authenticate) {
       appBarWidget.addAll([
         IconButton(
-          onPressed: () {},
+          onPressed: () {
+            context.push("/cart");
+          },
           icon: const Icon(Icons.shopping_cart_outlined),
         ),
         IconButton(
@@ -117,7 +119,7 @@ class _CustomerHomepageState extends ConsumerState<CustomerHomepage> {
       return const Center(child: Text('No products available'));
     }
 
-    final tagWidgets = state.tags.map((tag) => Text(tag.name)).toList();
+    // final tagWidgets = state.tags.map((tag) => Text(tag.name)).toList();
 
     return GridView.builder(
       shrinkWrap: true,
@@ -133,10 +135,15 @@ class _CustomerHomepageState extends ConsumerState<CustomerHomepage> {
       itemBuilder: (context, index) {
         final product = state.products[index];
 
+        final productTags = state.tags
+            .where((tag) => product.tagIds.contains(tag.id))
+            .map((tag) => Text(tag.name))
+            .toList();
+
         return ProductCard(
           name: product.name,
           price: product.unitPrice.toString(),
-          tag: tagWidgets,
+          tag: productTags,
           onPressed: () {
             context.push('/product/${product.id}');
           },

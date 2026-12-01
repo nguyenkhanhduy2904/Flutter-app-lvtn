@@ -1,0 +1,148 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:restaurant_app_fe/feature/product/new_presentation/draft/draft.dart';
+import 'package:restaurant_app_fe/feature/product/new_presentation/view_model/product_create_view_model.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
+
+class OptionsStep extends ConsumerWidget {
+  const OptionsStep({super.key, required this.formKey});
+  final GlobalKey<ShadFormState> formKey;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = ShadTheme.of(context);
+    final options = ref.watch(
+      productCreateViewModelProvider.select((s) => s.draft.options),
+    );
+    final vm = ref.read(productCreateViewModelProvider.notifier);
+
+    return ShadForm(
+      key: formKey,
+      autovalidateMode: ShadAutovalidateMode.alwaysAfterFirstValidation,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (options.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 24),
+              child: Text(
+                'No options yet. Options are optional, e.g. "Spice level" '
+                'or "Extra sauce".',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.muted,
+              ),
+            ),
+          for (final option in options) ...[
+            OptionCard(key: ValueKey(option.id), option: option),
+            const SizedBox(height: 12),
+          ],
+          ShadButton.outline(
+            onPressed: vm.addOption,
+            leading: const Icon(LucideIcons.plus, size: 16),
+            child: const Text('Add option'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class OptionCard extends ConsumerWidget {
+  const OptionCard({super.key, required this.option});
+  final OptionDraft option;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = ShadTheme.of(context);
+    final vm = ref.read(productCreateViewModelProvider.notifier);
+
+    return ShadCard(
+      width: double.infinity,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // header: title + delete the whole option
+          Row(
+            children: [
+              Text('Option', style: theme.textTheme.small),
+              const Spacer(),
+              ShadIconButton.ghost(
+                icon: const Icon(LucideIcons.trash2, size: 16),
+                onPressed: () => vm.removeOption(option.id),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+
+          ShadInputFormField(
+            id: 'option-${option.id}-name',
+            label: const Text('Name'),
+            placeholder: const Text('e.g. Spice level'),
+            initialValue: option.name,
+            onChanged: (v) => vm.updateOption(option.id, name: v),
+            validator: (v) =>
+                v.trim().isEmpty ? 'Option name is required' : null,
+          ),
+          const SizedBox(height: 12),
+
+          Row(
+            children: [
+              ShadSwitch(
+                value: option.isRequired,
+                onChanged: (v) => vm.updateOption(option.id, isRequired: v),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Customer must choose one',
+                  style: theme.textTheme.muted,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+
+          Text('Items', style: theme.textTheme.small),
+          for (final item in option.items)
+            Padding(
+              key: ValueKey(item.id),
+              padding: const EdgeInsets.only(top: 8),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: ShadInputFormField(
+                      id: 'item-${item.id}',
+                      placeholder: const Text('e.g. Medium'),
+                      initialValue: item.name,
+                      onChanged: (v) =>
+                          vm.updateOptionItem(option.id, item.id, v),
+                      validator: (v) =>
+                          v.trim().isEmpty ? 'Item name is required' : null,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  ShadIconButton.ghost(
+                    icon: const Icon(LucideIcons.x, size: 16),
+                    // an option always keeps at least one item
+                    onPressed: option.items.length > 1
+                        ? () => vm.removeOptionItem(option.id, item.id)
+                        : null,
+                  ),
+                ],
+              ),
+            ),
+          const SizedBox(height: 8),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: ShadButton.ghost(
+              onPressed: () => vm.addOptionItem(option.id),
+              leading: const Icon(LucideIcons.plus, size: 16),
+              child: const Text('Add item'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

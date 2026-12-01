@@ -15,6 +15,8 @@ class AppInputField extends StatelessWidget {
     this.validator,
     this.initialValue,
     this.enable = true,
+    this.focusNode,
+    this.onChanged
   });
 
   final String? id;
@@ -28,6 +30,8 @@ class AppInputField extends StatelessWidget {
   final Widget? trailingIcon;
   final String? Function(String?)? validator;
   final bool enable;
+  final FocusNode? focusNode;
+  final ValueChanged<String>? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -43,6 +47,10 @@ class AppInputField extends StatelessWidget {
       placeholder: placeholder == null ? null : Text(placeholder!),
       validator: validator,
       enabled: enable,
+      focusNode: focusNode,
+      onChanged: onChanged,
+
+
     );
   }
 }

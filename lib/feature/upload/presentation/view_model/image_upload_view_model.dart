@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
@@ -161,6 +162,11 @@ class ImageUploadViewModel extends Notifier<ImageUploadState> {
             errorMessage: error.toString(),
           ),
         );
+        if (error is DioException) {
+          debugPrint('URL: ${error.requestOptions.uri}');
+          debugPrint('Status: ${error.response?.statusCode}');
+          debugPrint('Body: ${error.response?.data}');
+        }
       }
 
       debugPrint('Error requesting upload URLs: $error');

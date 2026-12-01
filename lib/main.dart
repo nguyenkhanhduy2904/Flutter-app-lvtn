@@ -1,12 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:restaurant_app_fe/share/router/app_router.dart';
+import 'package:restaurant_app_fe/share/shared_pref/shared_preferences_provider.dart';
 
 import 'package:shadcn_ui/shadcn_ui.dart';
-void main() {
+import 'package:shared_preferences/shared_preferences.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final prefs = await SharedPreferences.getInstance();
+
   runApp(
-    const ProviderScope(
-      child: RestaurantAppFE(),
+    ProviderScope(
+      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+      child: const RestaurantAppFE(),
     ),
   );
 }
@@ -16,7 +23,7 @@ class RestaurantAppFE extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final appRouter =ref.watch(appRouterProvider);
+    final appRouter = ref.watch(appRouterProvider);
     return ShadApp.router(
       routerConfig: appRouter, // your existing GoRouter
       theme: ShadThemeData(
@@ -28,11 +35,8 @@ class RestaurantAppFE extends ConsumerWidget {
         colorScheme: const ShadSlateColorScheme.dark(),
       ),
       builder: (context, child) {
-        return ShadToaster(
-          child: child!,
-        );
+        return ShadToaster(child: child!);
       },
     );
-
   }
 }

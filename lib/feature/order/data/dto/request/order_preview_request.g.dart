@@ -1,0 +1,32 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'order_preview_request.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+_OrderPreviewRequest _$OrderPreviewRequestFromJson(Map<String, dynamic> json) =>
+    _OrderPreviewRequest(
+      branchId: json['branchId'] as String?,
+      address: json['address'] as String?,
+      longitude: (json['longitude'] as num?)?.toDouble(),
+      latitude: (json['latitude'] as num?)?.toDouble(),
+      userVoucherId: (json['userVoucherId'] as List<dynamic>)
+          .map((e) => e as String?)
+          .toList(),
+      items: (json['items'] as List<dynamic>)
+          .map((e) => CartItemRequestDto.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$OrderPreviewRequestToJson(
+  _OrderPreviewRequest instance,
+) => <String, dynamic>{
+  'branchId': instance.branchId,
+  'address': instance.address,
+  'longitude': instance.longitude,
+  'latitude': instance.latitude,
+  'userVoucherId': instance.userVoucherId,
+  'items': instance.items,
+};
