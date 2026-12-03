@@ -19,11 +19,11 @@ abstract class BranchApi {
     @Body() CreateBranchRequest request,
   );
 
-  @GET("/branch")
+  @GET('/branch/branches')
   Future<ApiResponse<PageResponse<BranchInfoResponse>>> getBranchList(
-    @Query("status") BranchStatus? status,
-    @Query("page") int page,
-    @Query("size") int size,
+    @Query('status') String? status,
+    @Query('page') int page,
+    @Query('size') int size,
   );
 
   @PATCH("/branch/{id}")

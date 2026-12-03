@@ -8,10 +8,9 @@ import 'package:restaurant_app_fe/feature/branch/data/dto/response/create_branch
 import 'package:restaurant_app_fe/share/api_response.dart';
 import 'package:restaurant_app_fe/share/page_response.dart';
 
-final branchRepositoryProvider = Provider<BranchRepository>((ref){
+final branchRepositoryProvider = Provider<BranchRepository>((ref) {
   return BranchRepository(BranchApi(ref.watch(plainDioProvider)));
 });
-
 
 class BranchRepository {
   BranchRepository(this._branchApi);
@@ -24,12 +23,18 @@ class BranchRepository {
     return _branchApi.createBranch(request);
   }
 
-
-  Future<ApiResponse<PageResponse<BranchInfoResponse>>> getBranchesList(BranchStatus? status, int page, int size){
-    return _branchApi.getBranchList(status, page, size);
+  Future<ApiResponse<PageResponse<BranchInfoResponse>>> getBranchesList(
+    BranchStatus? status,
+    int page,
+    int size,
+  ) {
+    return _branchApi.getBranchList(status?.name, page, size);
   }
 
-  Future<ApiResponse<BranchInfoResponse>> updateBranch(String id, UpdateBranchRequest request){
+  Future<ApiResponse<BranchInfoResponse>> updateBranch(
+    String id,
+    UpdateBranchRequest request,
+  ) {
     return _branchApi.updateBranch(id, request);
   }
 }

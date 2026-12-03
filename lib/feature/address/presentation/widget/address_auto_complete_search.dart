@@ -88,24 +88,33 @@ class _AddressAutoCompleteSearchState
           );
         }
 
-        return ListView(
-          shrinkWrap: true,
-          children: [
-            for (final address in state.addresses)
-              InkWell(
-                onTap: () {
-                  textSearchController.text = address.fullAddress;
-                  // vm.clearSearch();
-                  focusNode.unfocus();
-
-                  widget.onAddressSelected(address);
-                },
-                child: ShadItem(
-                  title: Text(address.name),
-                  description: Text(address.fullAddress),
+        return ConstrainedBox(
+          constraints: const BoxConstraints(maxHeight: 240),
+          child: ListView(
+            shrinkWrap: true,
+            padding: EdgeInsets.zero,
+            children: [
+              for (final address in state.addresses)
+                InkWell(
+                  onTap: () {
+                    textSearchController.text = address.fullAddress;
+                    // vm.clearSearch();
+                    focusNode.unfocus();
+                    widget.onAddressSelected(address);
+                  },
+                  child: ShadItem(
+                    title: Text(address.name),
+                    description: Text(
+                      address.fullAddress,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-          ],
+            ],
+          ),
         );
     }
   }

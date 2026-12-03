@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$OrderPreviewState {
 
- OrderPreviewLoadStatus get loadStatus; OrderPreviewRequest? get request; OrderPreviewResponse? get response; String? get error;
+ OrderPreviewLoadStatus get loadStatus; OrderSubmitStatus get submitStatus; String? get submitError; OrderCreateResponse? get submitResponse; List<BranchInfoResponse> get branchInfos; dynamic get branchListStatus; OrderPreviewRequest? get request; OrderPreviewResponse? get response; String? get error;
 /// Create a copy of OrderPreviewState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $OrderPreviewStateCopyWith<OrderPreviewState> get copyWith => _$OrderPreviewStat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderPreviewState&&(identical(other.loadStatus, loadStatus) || other.loadStatus == loadStatus)&&(identical(other.request, request) || other.request == request)&&(identical(other.response, response) || other.response == response)&&(identical(other.error, error) || other.error == error));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderPreviewState&&(identical(other.loadStatus, loadStatus) || other.loadStatus == loadStatus)&&(identical(other.submitStatus, submitStatus) || other.submitStatus == submitStatus)&&(identical(other.submitError, submitError) || other.submitError == submitError)&&(identical(other.submitResponse, submitResponse) || other.submitResponse == submitResponse)&&const DeepCollectionEquality().equals(other.branchInfos, branchInfos)&&const DeepCollectionEquality().equals(other.branchListStatus, branchListStatus)&&(identical(other.request, request) || other.request == request)&&(identical(other.response, response) || other.response == response)&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,loadStatus,request,response,error);
+int get hashCode => Object.hash(runtimeType,loadStatus,submitStatus,submitError,submitResponse,const DeepCollectionEquality().hash(branchInfos),const DeepCollectionEquality().hash(branchListStatus),request,response,error);
 
 @override
 String toString() {
-  return 'OrderPreviewState(loadStatus: $loadStatus, request: $request, response: $response, error: $error)';
+  return 'OrderPreviewState(loadStatus: $loadStatus, submitStatus: $submitStatus, submitError: $submitError, submitResponse: $submitResponse, branchInfos: $branchInfos, branchListStatus: $branchListStatus, request: $request, response: $response, error: $error)';
 }
 
 
@@ -45,11 +45,11 @@ abstract mixin class $OrderPreviewStateCopyWith<$Res>  {
   factory $OrderPreviewStateCopyWith(OrderPreviewState value, $Res Function(OrderPreviewState) _then) = _$OrderPreviewStateCopyWithImpl;
 @useResult
 $Res call({
- OrderPreviewLoadStatus loadStatus, OrderPreviewRequest? request, OrderPreviewResponse? response, String? error
+ OrderPreviewLoadStatus loadStatus, OrderSubmitStatus submitStatus, String? submitError, OrderCreateResponse? submitResponse, List<BranchInfoResponse> branchInfos, dynamic branchListStatus, OrderPreviewRequest? request, OrderPreviewResponse? response, String? error
 });
 
 
-$OrderPreviewRequestCopyWith<$Res>? get request;$OrderPreviewResponseCopyWith<$Res>? get response;
+$OrderCreateResponseCopyWith<$Res>? get submitResponse;$OrderPreviewRequestCopyWith<$Res>? get request;$OrderPreviewResponseCopyWith<$Res>? get response;
 
 }
 /// @nodoc
@@ -62,16 +62,33 @@ class _$OrderPreviewStateCopyWithImpl<$Res>
 
 /// Create a copy of OrderPreviewState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? loadStatus = null,Object? request = freezed,Object? response = freezed,Object? error = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? loadStatus = null,Object? submitStatus = null,Object? submitError = freezed,Object? submitResponse = freezed,Object? branchInfos = null,Object? branchListStatus = freezed,Object? request = freezed,Object? response = freezed,Object? error = freezed,}) {
   return _then(_self.copyWith(
 loadStatus: null == loadStatus ? _self.loadStatus : loadStatus // ignore: cast_nullable_to_non_nullable
-as OrderPreviewLoadStatus,request: freezed == request ? _self.request : request // ignore: cast_nullable_to_non_nullable
+as OrderPreviewLoadStatus,submitStatus: null == submitStatus ? _self.submitStatus : submitStatus // ignore: cast_nullable_to_non_nullable
+as OrderSubmitStatus,submitError: freezed == submitError ? _self.submitError : submitError // ignore: cast_nullable_to_non_nullable
+as String?,submitResponse: freezed == submitResponse ? _self.submitResponse : submitResponse // ignore: cast_nullable_to_non_nullable
+as OrderCreateResponse?,branchInfos: null == branchInfos ? _self.branchInfos : branchInfos // ignore: cast_nullable_to_non_nullable
+as List<BranchInfoResponse>,branchListStatus: freezed == branchListStatus ? _self.branchListStatus : branchListStatus // ignore: cast_nullable_to_non_nullable
+as dynamic,request: freezed == request ? _self.request : request // ignore: cast_nullable_to_non_nullable
 as OrderPreviewRequest?,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
 as OrderPreviewResponse?,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
 /// Create a copy of OrderPreviewState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OrderCreateResponseCopyWith<$Res>? get submitResponse {
+    if (_self.submitResponse == null) {
+    return null;
+  }
+
+  return $OrderCreateResponseCopyWith<$Res>(_self.submitResponse!, (value) {
+    return _then(_self.copyWith(submitResponse: value));
+  });
+}/// Create a copy of OrderPreviewState
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
@@ -177,10 +194,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( OrderPreviewLoadStatus loadStatus,  OrderPreviewRequest? request,  OrderPreviewResponse? response,  String? error)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( OrderPreviewLoadStatus loadStatus,  OrderSubmitStatus submitStatus,  String? submitError,  OrderCreateResponse? submitResponse,  List<BranchInfoResponse> branchInfos,  dynamic branchListStatus,  OrderPreviewRequest? request,  OrderPreviewResponse? response,  String? error)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OrderPreviewState() when $default != null:
-return $default(_that.loadStatus,_that.request,_that.response,_that.error);case _:
+return $default(_that.loadStatus,_that.submitStatus,_that.submitError,_that.submitResponse,_that.branchInfos,_that.branchListStatus,_that.request,_that.response,_that.error);case _:
   return orElse();
 
 }
@@ -198,10 +215,10 @@ return $default(_that.loadStatus,_that.request,_that.response,_that.error);case 
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( OrderPreviewLoadStatus loadStatus,  OrderPreviewRequest? request,  OrderPreviewResponse? response,  String? error)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( OrderPreviewLoadStatus loadStatus,  OrderSubmitStatus submitStatus,  String? submitError,  OrderCreateResponse? submitResponse,  List<BranchInfoResponse> branchInfos,  dynamic branchListStatus,  OrderPreviewRequest? request,  OrderPreviewResponse? response,  String? error)  $default,) {final _that = this;
 switch (_that) {
 case _OrderPreviewState():
-return $default(_that.loadStatus,_that.request,_that.response,_that.error);case _:
+return $default(_that.loadStatus,_that.submitStatus,_that.submitError,_that.submitResponse,_that.branchInfos,_that.branchListStatus,_that.request,_that.response,_that.error);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -218,10 +235,10 @@ return $default(_that.loadStatus,_that.request,_that.response,_that.error);case 
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( OrderPreviewLoadStatus loadStatus,  OrderPreviewRequest? request,  OrderPreviewResponse? response,  String? error)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( OrderPreviewLoadStatus loadStatus,  OrderSubmitStatus submitStatus,  String? submitError,  OrderCreateResponse? submitResponse,  List<BranchInfoResponse> branchInfos,  dynamic branchListStatus,  OrderPreviewRequest? request,  OrderPreviewResponse? response,  String? error)?  $default,) {final _that = this;
 switch (_that) {
 case _OrderPreviewState() when $default != null:
-return $default(_that.loadStatus,_that.request,_that.response,_that.error);case _:
+return $default(_that.loadStatus,_that.submitStatus,_that.submitError,_that.submitResponse,_that.branchInfos,_that.branchListStatus,_that.request,_that.response,_that.error);case _:
   return null;
 
 }
@@ -233,10 +250,21 @@ return $default(_that.loadStatus,_that.request,_that.response,_that.error);case 
 
 
 class _OrderPreviewState implements OrderPreviewState {
-  const _OrderPreviewState({this.loadStatus = OrderPreviewLoadStatus.initial, this.request, this.response, this.error});
+  const _OrderPreviewState({this.loadStatus = OrderPreviewLoadStatus.initial, this.submitStatus = OrderSubmitStatus.idle, this.submitError, this.submitResponse, final  List<BranchInfoResponse> branchInfos = const [], this.branchListStatus = BranchListLoadStatus.initial, this.request, this.response, this.error}): _branchInfos = branchInfos;
   
 
 @override@JsonKey() final  OrderPreviewLoadStatus loadStatus;
+@override@JsonKey() final  OrderSubmitStatus submitStatus;
+@override final  String? submitError;
+@override final  OrderCreateResponse? submitResponse;
+ final  List<BranchInfoResponse> _branchInfos;
+@override@JsonKey() List<BranchInfoResponse> get branchInfos {
+  if (_branchInfos is EqualUnmodifiableListView) return _branchInfos;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_branchInfos);
+}
+
+@override@JsonKey() final  dynamic branchListStatus;
 @override final  OrderPreviewRequest? request;
 @override final  OrderPreviewResponse? response;
 @override final  String? error;
@@ -251,16 +279,16 @@ _$OrderPreviewStateCopyWith<_OrderPreviewState> get copyWith => __$OrderPreviewS
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderPreviewState&&(identical(other.loadStatus, loadStatus) || other.loadStatus == loadStatus)&&(identical(other.request, request) || other.request == request)&&(identical(other.response, response) || other.response == response)&&(identical(other.error, error) || other.error == error));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderPreviewState&&(identical(other.loadStatus, loadStatus) || other.loadStatus == loadStatus)&&(identical(other.submitStatus, submitStatus) || other.submitStatus == submitStatus)&&(identical(other.submitError, submitError) || other.submitError == submitError)&&(identical(other.submitResponse, submitResponse) || other.submitResponse == submitResponse)&&const DeepCollectionEquality().equals(other._branchInfos, _branchInfos)&&const DeepCollectionEquality().equals(other.branchListStatus, branchListStatus)&&(identical(other.request, request) || other.request == request)&&(identical(other.response, response) || other.response == response)&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,loadStatus,request,response,error);
+int get hashCode => Object.hash(runtimeType,loadStatus,submitStatus,submitError,submitResponse,const DeepCollectionEquality().hash(_branchInfos),const DeepCollectionEquality().hash(branchListStatus),request,response,error);
 
 @override
 String toString() {
-  return 'OrderPreviewState(loadStatus: $loadStatus, request: $request, response: $response, error: $error)';
+  return 'OrderPreviewState(loadStatus: $loadStatus, submitStatus: $submitStatus, submitError: $submitError, submitResponse: $submitResponse, branchInfos: $branchInfos, branchListStatus: $branchListStatus, request: $request, response: $response, error: $error)';
 }
 
 
@@ -271,11 +299,11 @@ abstract mixin class _$OrderPreviewStateCopyWith<$Res> implements $OrderPreviewS
   factory _$OrderPreviewStateCopyWith(_OrderPreviewState value, $Res Function(_OrderPreviewState) _then) = __$OrderPreviewStateCopyWithImpl;
 @override @useResult
 $Res call({
- OrderPreviewLoadStatus loadStatus, OrderPreviewRequest? request, OrderPreviewResponse? response, String? error
+ OrderPreviewLoadStatus loadStatus, OrderSubmitStatus submitStatus, String? submitError, OrderCreateResponse? submitResponse, List<BranchInfoResponse> branchInfos, dynamic branchListStatus, OrderPreviewRequest? request, OrderPreviewResponse? response, String? error
 });
 
 
-@override $OrderPreviewRequestCopyWith<$Res>? get request;@override $OrderPreviewResponseCopyWith<$Res>? get response;
+@override $OrderCreateResponseCopyWith<$Res>? get submitResponse;@override $OrderPreviewRequestCopyWith<$Res>? get request;@override $OrderPreviewResponseCopyWith<$Res>? get response;
 
 }
 /// @nodoc
@@ -288,10 +316,15 @@ class __$OrderPreviewStateCopyWithImpl<$Res>
 
 /// Create a copy of OrderPreviewState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? loadStatus = null,Object? request = freezed,Object? response = freezed,Object? error = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? loadStatus = null,Object? submitStatus = null,Object? submitError = freezed,Object? submitResponse = freezed,Object? branchInfos = null,Object? branchListStatus = freezed,Object? request = freezed,Object? response = freezed,Object? error = freezed,}) {
   return _then(_OrderPreviewState(
 loadStatus: null == loadStatus ? _self.loadStatus : loadStatus // ignore: cast_nullable_to_non_nullable
-as OrderPreviewLoadStatus,request: freezed == request ? _self.request : request // ignore: cast_nullable_to_non_nullable
+as OrderPreviewLoadStatus,submitStatus: null == submitStatus ? _self.submitStatus : submitStatus // ignore: cast_nullable_to_non_nullable
+as OrderSubmitStatus,submitError: freezed == submitError ? _self.submitError : submitError // ignore: cast_nullable_to_non_nullable
+as String?,submitResponse: freezed == submitResponse ? _self.submitResponse : submitResponse // ignore: cast_nullable_to_non_nullable
+as OrderCreateResponse?,branchInfos: null == branchInfos ? _self._branchInfos : branchInfos // ignore: cast_nullable_to_non_nullable
+as List<BranchInfoResponse>,branchListStatus: freezed == branchListStatus ? _self.branchListStatus : branchListStatus // ignore: cast_nullable_to_non_nullable
+as dynamic,request: freezed == request ? _self.request : request // ignore: cast_nullable_to_non_nullable
 as OrderPreviewRequest?,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
 as OrderPreviewResponse?,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
 as String?,
@@ -299,6 +332,18 @@ as String?,
 }
 
 /// Create a copy of OrderPreviewState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$OrderCreateResponseCopyWith<$Res>? get submitResponse {
+    if (_self.submitResponse == null) {
+    return null;
+  }
+
+  return $OrderCreateResponseCopyWith<$Res>(_self.submitResponse!, (value) {
+    return _then(_self.copyWith(submitResponse: value));
+  });
+}/// Create a copy of OrderPreviewState
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')

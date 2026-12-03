@@ -10,6 +10,8 @@ abstract class OrderPreviewRequest with _$OrderPreviewRequest {
   const factory OrderPreviewRequest({
     String? branchId,
     String? address,
+    String? phone,
+    String? contactName,
     double? longitude,
     double? latitude,
     required List<String?> userVoucherId,

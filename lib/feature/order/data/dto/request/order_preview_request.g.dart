@@ -10,6 +10,8 @@ _OrderPreviewRequest _$OrderPreviewRequestFromJson(Map<String, dynamic> json) =>
     _OrderPreviewRequest(
       branchId: json['branchId'] as String?,
       address: json['address'] as String?,
+      phone: json['phone'] as String?,
+      contactName: json['contactName'] as String?,
       longitude: (json['longitude'] as num?)?.toDouble(),
       latitude: (json['latitude'] as num?)?.toDouble(),
       userVoucherId: (json['userVoucherId'] as List<dynamic>)
@@ -25,6 +27,8 @@ Map<String, dynamic> _$OrderPreviewRequestToJson(
 ) => <String, dynamic>{
   'branchId': instance.branchId,
   'address': instance.address,
+  'phone': instance.phone,
+  'contactName': instance.contactName,
   'longitude': instance.longitude,
   'latitude': instance.latitude,
   'userVoucherId': instance.userVoucherId,

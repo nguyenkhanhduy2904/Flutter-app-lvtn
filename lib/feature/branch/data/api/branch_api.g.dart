@@ -55,7 +55,7 @@ class _BranchApi implements BranchApi {
 
   @override
   Future<ApiResponse<PageResponse<BranchInfoResponse>>> getBranchList(
-    BranchStatus? status,
+    String? status,
     int page,
     int size,
   ) async {
@@ -73,7 +73,7 @@ class _BranchApi implements BranchApi {
           Options(method: 'GET', headers: _headers, extra: _extra)
               .compose(
                 _dio.options,
-                '/branch',
+                '/branch/branches',
                 queryParameters: queryParameters,
                 data: _data,
               )

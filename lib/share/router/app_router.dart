@@ -32,11 +32,11 @@ import 'package:restaurant_app_fe/share/ui/new_component/specialize/main_shell.d
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     // initialLocation: '/register',
-    // initialLocation: '/customer-home',
+    initialLocation: '/customer-home',
+
     // initialLocation: '/profile',
     // initialLocation: '/product-form',
-    initialLocation: '/test-search-address',
-
+    // initialLocation: '/test-search-address',
     routes: [
       GoRoute(path: '/home', builder: (context, state) => const HomePage()),
       GoRoute(
