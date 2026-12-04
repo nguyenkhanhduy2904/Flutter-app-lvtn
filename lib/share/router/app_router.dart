@@ -12,6 +12,8 @@ import 'package:restaurant_app_fe/feature/home_page.dart';
 import 'package:restaurant_app_fe/feature/ingredient/new_presentation/view_page/ingredient_manage_page.dart';
 import 'package:restaurant_app_fe/feature/ingredient/presentation/view/ingredient_list_page.dart';
 import 'package:restaurant_app_fe/feature/order/data/dto/request/order_preview_request.dart';
+import 'package:restaurant_app_fe/feature/order/presentation/view_page/order_detail_page.dart';
+import 'package:restaurant_app_fe/feature/order/presentation/view_page/order_history_page.dart';
 import 'package:restaurant_app_fe/feature/order/presentation/view_page/order_preview_page.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/response/product_summary_response.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/customer_homepage.dart';
@@ -115,7 +117,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           return OrderPreviewPage(initialRequest: request);
         },
       ),
-
+      GoRoute(
+        path: '/order/:id',
+        builder: (context, state) {
+          final id = state.pathParameters['id']!;
+          return OrderDetailPage(orderId: id);
+        },
+      ),
       GoRoute(
         path: '/product/:id',
         builder: (context, state) {
@@ -163,8 +171,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/orders',
-                builder: (_, __) =>
-                    const Scaffold(body: Center(child: Text('Order history'))),
+                builder: (_, __) => const OrderHistoryPage(),
               ),
             ],
           ),

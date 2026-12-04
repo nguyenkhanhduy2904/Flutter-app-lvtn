@@ -33,4 +33,5 @@ const _$PreviewErrorCodeEnumMap = {
   PreviewErrorCode.INVALID_QUANTITY: 'INVALID_QUANTITY',
   PreviewErrorCode.SIZE_REQUIRED: 'SIZE_REQUIRED',
   PreviewErrorCode.OPTION_REQUIRED: 'OPTION_REQUIRED',
+  PreviewErrorCode.PHONE_REQUIRED: 'PHONE_REQUIRED',
 };

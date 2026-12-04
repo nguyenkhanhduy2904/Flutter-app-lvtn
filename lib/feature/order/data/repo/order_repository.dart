@@ -5,9 +5,12 @@ import 'package:restaurant_app_fe/feature/order/data/api/order_api.dart';
 import 'package:restaurant_app_fe/feature/order/data/dto/request/order_create_request.dart';
 import 'package:restaurant_app_fe/feature/order/data/dto/request/order_preview_request.dart';
 import 'package:restaurant_app_fe/feature/order/data/dto/response/order_create_response.dart';
+import 'package:restaurant_app_fe/feature/order/data/dto/response/order_detail_response.dart';
 import 'package:restaurant_app_fe/feature/order/data/dto/response/order_preview_response.dart';
+import 'package:restaurant_app_fe/feature/order/data/dto/response/order_summary_response.dart';
 
 import 'package:restaurant_app_fe/share/api_response.dart';
+import 'package:restaurant_app_fe/share/page_response.dart';
 
 final orderRepositoryProvider = Provider<OrderRepository>((ref) {
   return OrderRepository(OrderApi(ref.watch(interceptorDioProvider)));
@@ -28,5 +31,19 @@ class OrderRepository {
     OrderCreateRequest request,
   ) {
     return _orderApi.createOrder(request);
+  }
+
+  Future<ApiResponse<PageResponse<OrderSummaryResponse>>> getOrders(
+    String? status,
+    int size,
+    int page,
+  ) {
+    return _orderApi.getOrders(status, page, size);
+  }
+
+  Future<ApiResponse<OrderDetailResponse>> getOrderDetail({
+    required String id,
+  }) async {
+    return _orderApi.getOrderDetail(id);
   }
 }

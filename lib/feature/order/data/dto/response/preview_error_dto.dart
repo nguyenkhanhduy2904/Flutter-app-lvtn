@@ -16,6 +16,7 @@ enum PreviewErrorCode {
     INVALID_QUANTITY,
     SIZE_REQUIRED,
     OPTION_REQUIRED,
+    PHONE_REQUIRED
 }
 
 @freezed

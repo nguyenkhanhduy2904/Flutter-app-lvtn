@@ -1,0 +1,13 @@
+enum OrderStatus {
+  PENDING,
+  REJECTED,
+  CANCELLED,
+  PREPARING,
+  DELIVERING,
+  COMPLETED,
+  DELIVERY_FAILED,
+}
+
+enum PaymentStatus { PENDING, COMPLETED, CANCELLED }
+
+enum PaymentMethod { COD, VN_PAY }
