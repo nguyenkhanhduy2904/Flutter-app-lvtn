@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:restaurant_app_fe/l10n/app_localizations.dart';
 
 class AppBottomNav extends StatelessWidget {
   const AppBottomNav({
@@ -12,29 +13,30 @@ class AppBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return NavigationBar(
       selectedIndex: currentIndex,
       onDestinationSelected: onDestinationSelected,
-      destinations: const [
+      destinations: [
         NavigationDestination(
           icon: Icon(Icons.home_outlined),
           selectedIcon: Icon(Icons.home),
-          label: 'Home',
+          label: l10n.bot_home,
         ),
         NavigationDestination(
           icon: Icon(Icons.discount_outlined),
           selectedIcon: Icon(Icons.discount),
-          label: 'Your voucher',
+          label: l10n.bot_vouchers,
         ),
         NavigationDestination(
           icon: Icon(Icons.list_alt_outlined),
           selectedIcon: Icon(Icons.list_alt),
-          label: 'Order history',
+          label: l10n.bot_orders,
         ),
         NavigationDestination(
           icon: Icon(Icons.person_outline),
           selectedIcon: Icon(Icons.person),
-          label: 'Account',
+          label: l10n.bot_profile,
         ),
       ],
     );

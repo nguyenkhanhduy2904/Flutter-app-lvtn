@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Order2ItemDto {
 
- String get id; String get name; int get quantity;@DecimalConverter() Decimal get subTotal;@DecimalConverter() Decimal get discounted;@DecimalConverter() Decimal get unitPrice; String get productId; String get note; String get size;@DecimalConverter() Decimal get additionPrice; List<String> get optionItemNames; String? get thumbnailUrl;
+ String get id; String get name; int get quantity;@DecimalConverter() Decimal get subTotal;@DecimalConverter() Decimal get discounted;@DecimalConverter() Decimal get unitPrice; String get productId; String? get note; String get size;@DecimalConverter() Decimal get additionPrice; List<String> get optionItemNames; String? get thumbnailUrl; ItemStock? get itemStock;
 /// Create a copy of Order2ItemDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $Order2ItemDtoCopyWith<Order2ItemDto> get copyWith => _$Order2ItemDtoCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Order2ItemDto&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.subTotal, subTotal) || other.subTotal == subTotal)&&(identical(other.discounted, discounted) || other.discounted == discounted)&&(identical(other.unitPrice, unitPrice) || other.unitPrice == unitPrice)&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.note, note) || other.note == note)&&(identical(other.size, size) || other.size == size)&&(identical(other.additionPrice, additionPrice) || other.additionPrice == additionPrice)&&const DeepCollectionEquality().equals(other.optionItemNames, optionItemNames)&&(identical(other.thumbnailUrl, thumbnailUrl) || other.thumbnailUrl == thumbnailUrl));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Order2ItemDto&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.subTotal, subTotal) || other.subTotal == subTotal)&&(identical(other.discounted, discounted) || other.discounted == discounted)&&(identical(other.unitPrice, unitPrice) || other.unitPrice == unitPrice)&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.note, note) || other.note == note)&&(identical(other.size, size) || other.size == size)&&(identical(other.additionPrice, additionPrice) || other.additionPrice == additionPrice)&&const DeepCollectionEquality().equals(other.optionItemNames, optionItemNames)&&(identical(other.thumbnailUrl, thumbnailUrl) || other.thumbnailUrl == thumbnailUrl)&&(identical(other.itemStock, itemStock) || other.itemStock == itemStock));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,quantity,subTotal,discounted,unitPrice,productId,note,size,additionPrice,const DeepCollectionEquality().hash(optionItemNames),thumbnailUrl);
+int get hashCode => Object.hash(runtimeType,id,name,quantity,subTotal,discounted,unitPrice,productId,note,size,additionPrice,const DeepCollectionEquality().hash(optionItemNames),thumbnailUrl,itemStock);
 
 @override
 String toString() {
-  return 'Order2ItemDto(id: $id, name: $name, quantity: $quantity, subTotal: $subTotal, discounted: $discounted, unitPrice: $unitPrice, productId: $productId, note: $note, size: $size, additionPrice: $additionPrice, optionItemNames: $optionItemNames, thumbnailUrl: $thumbnailUrl)';
+  return 'Order2ItemDto(id: $id, name: $name, quantity: $quantity, subTotal: $subTotal, discounted: $discounted, unitPrice: $unitPrice, productId: $productId, note: $note, size: $size, additionPrice: $additionPrice, optionItemNames: $optionItemNames, thumbnailUrl: $thumbnailUrl, itemStock: $itemStock)';
 }
 
 
@@ -48,11 +48,11 @@ abstract mixin class $Order2ItemDtoCopyWith<$Res>  {
   factory $Order2ItemDtoCopyWith(Order2ItemDto value, $Res Function(Order2ItemDto) _then) = _$Order2ItemDtoCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, int quantity,@DecimalConverter() Decimal subTotal,@DecimalConverter() Decimal discounted,@DecimalConverter() Decimal unitPrice, String productId, String note, String size,@DecimalConverter() Decimal additionPrice, List<String> optionItemNames, String? thumbnailUrl
+ String id, String name, int quantity,@DecimalConverter() Decimal subTotal,@DecimalConverter() Decimal discounted,@DecimalConverter() Decimal unitPrice, String productId, String? note, String size,@DecimalConverter() Decimal additionPrice, List<String> optionItemNames, String? thumbnailUrl, ItemStock? itemStock
 });
 
 
-
+$ItemStockCopyWith<$Res>? get itemStock;
 
 }
 /// @nodoc
@@ -65,7 +65,7 @@ class _$Order2ItemDtoCopyWithImpl<$Res>
 
 /// Create a copy of Order2ItemDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? quantity = null,Object? subTotal = null,Object? discounted = null,Object? unitPrice = null,Object? productId = null,Object? note = null,Object? size = null,Object? additionPrice = null,Object? optionItemNames = null,Object? thumbnailUrl = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? quantity = null,Object? subTotal = null,Object? discounted = null,Object? unitPrice = null,Object? productId = null,Object? note = freezed,Object? size = null,Object? additionPrice = null,Object? optionItemNames = null,Object? thumbnailUrl = freezed,Object? itemStock = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -74,15 +74,28 @@ as int,subTotal: null == subTotal ? _self.subTotal : subTotal // ignore: cast_nu
 as Decimal,discounted: null == discounted ? _self.discounted : discounted // ignore: cast_nullable_to_non_nullable
 as Decimal,unitPrice: null == unitPrice ? _self.unitPrice : unitPrice // ignore: cast_nullable_to_non_nullable
 as Decimal,productId: null == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
-as String,note: null == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
-as String,size: null == size ? _self.size : size // ignore: cast_nullable_to_non_nullable
+as String,note: freezed == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
+as String?,size: null == size ? _self.size : size // ignore: cast_nullable_to_non_nullable
 as String,additionPrice: null == additionPrice ? _self.additionPrice : additionPrice // ignore: cast_nullable_to_non_nullable
 as Decimal,optionItemNames: null == optionItemNames ? _self.optionItemNames : optionItemNames // ignore: cast_nullable_to_non_nullable
 as List<String>,thumbnailUrl: freezed == thumbnailUrl ? _self.thumbnailUrl : thumbnailUrl // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,itemStock: freezed == itemStock ? _self.itemStock : itemStock // ignore: cast_nullable_to_non_nullable
+as ItemStock?,
   ));
 }
+/// Create a copy of Order2ItemDto
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ItemStockCopyWith<$Res>? get itemStock {
+    if (_self.itemStock == null) {
+    return null;
+  }
 
+  return $ItemStockCopyWith<$Res>(_self.itemStock!, (value) {
+    return _then(_self.copyWith(itemStock: value));
+  });
+}
 }
 
 
@@ -164,10 +177,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  int quantity, @DecimalConverter()  Decimal subTotal, @DecimalConverter()  Decimal discounted, @DecimalConverter()  Decimal unitPrice,  String productId,  String note,  String size, @DecimalConverter()  Decimal additionPrice,  List<String> optionItemNames,  String? thumbnailUrl)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  int quantity, @DecimalConverter()  Decimal subTotal, @DecimalConverter()  Decimal discounted, @DecimalConverter()  Decimal unitPrice,  String productId,  String? note,  String size, @DecimalConverter()  Decimal additionPrice,  List<String> optionItemNames,  String? thumbnailUrl,  ItemStock? itemStock)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Order2ItemDto() when $default != null:
-return $default(_that.id,_that.name,_that.quantity,_that.subTotal,_that.discounted,_that.unitPrice,_that.productId,_that.note,_that.size,_that.additionPrice,_that.optionItemNames,_that.thumbnailUrl);case _:
+return $default(_that.id,_that.name,_that.quantity,_that.subTotal,_that.discounted,_that.unitPrice,_that.productId,_that.note,_that.size,_that.additionPrice,_that.optionItemNames,_that.thumbnailUrl,_that.itemStock);case _:
   return orElse();
 
 }
@@ -185,10 +198,10 @@ return $default(_that.id,_that.name,_that.quantity,_that.subTotal,_that.discount
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  int quantity, @DecimalConverter()  Decimal subTotal, @DecimalConverter()  Decimal discounted, @DecimalConverter()  Decimal unitPrice,  String productId,  String note,  String size, @DecimalConverter()  Decimal additionPrice,  List<String> optionItemNames,  String? thumbnailUrl)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  int quantity, @DecimalConverter()  Decimal subTotal, @DecimalConverter()  Decimal discounted, @DecimalConverter()  Decimal unitPrice,  String productId,  String? note,  String size, @DecimalConverter()  Decimal additionPrice,  List<String> optionItemNames,  String? thumbnailUrl,  ItemStock? itemStock)  $default,) {final _that = this;
 switch (_that) {
 case _Order2ItemDto():
-return $default(_that.id,_that.name,_that.quantity,_that.subTotal,_that.discounted,_that.unitPrice,_that.productId,_that.note,_that.size,_that.additionPrice,_that.optionItemNames,_that.thumbnailUrl);case _:
+return $default(_that.id,_that.name,_that.quantity,_that.subTotal,_that.discounted,_that.unitPrice,_that.productId,_that.note,_that.size,_that.additionPrice,_that.optionItemNames,_that.thumbnailUrl,_that.itemStock);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -205,10 +218,10 @@ return $default(_that.id,_that.name,_that.quantity,_that.subTotal,_that.discount
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  int quantity, @DecimalConverter()  Decimal subTotal, @DecimalConverter()  Decimal discounted, @DecimalConverter()  Decimal unitPrice,  String productId,  String note,  String size, @DecimalConverter()  Decimal additionPrice,  List<String> optionItemNames,  String? thumbnailUrl)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  int quantity, @DecimalConverter()  Decimal subTotal, @DecimalConverter()  Decimal discounted, @DecimalConverter()  Decimal unitPrice,  String productId,  String? note,  String size, @DecimalConverter()  Decimal additionPrice,  List<String> optionItemNames,  String? thumbnailUrl,  ItemStock? itemStock)?  $default,) {final _that = this;
 switch (_that) {
 case _Order2ItemDto() when $default != null:
-return $default(_that.id,_that.name,_that.quantity,_that.subTotal,_that.discounted,_that.unitPrice,_that.productId,_that.note,_that.size,_that.additionPrice,_that.optionItemNames,_that.thumbnailUrl);case _:
+return $default(_that.id,_that.name,_that.quantity,_that.subTotal,_that.discounted,_that.unitPrice,_that.productId,_that.note,_that.size,_that.additionPrice,_that.optionItemNames,_that.thumbnailUrl,_that.itemStock);case _:
   return null;
 
 }
@@ -220,7 +233,7 @@ return $default(_that.id,_that.name,_that.quantity,_that.subTotal,_that.discount
 @JsonSerializable()
 
 class _Order2ItemDto implements Order2ItemDto {
-  const _Order2ItemDto({required this.id, required this.name, required this.quantity, @DecimalConverter() required this.subTotal, @DecimalConverter() required this.discounted, @DecimalConverter() required this.unitPrice, required this.productId, required this.note, required this.size, @DecimalConverter() required this.additionPrice, final  List<String> optionItemNames = const [], this.thumbnailUrl}): _optionItemNames = optionItemNames;
+  const _Order2ItemDto({required this.id, required this.name, required this.quantity, @DecimalConverter() required this.subTotal, @DecimalConverter() required this.discounted, @DecimalConverter() required this.unitPrice, required this.productId, this.note, required this.size, @DecimalConverter() required this.additionPrice, final  List<String> optionItemNames = const [], this.thumbnailUrl, this.itemStock}): _optionItemNames = optionItemNames;
   factory _Order2ItemDto.fromJson(Map<String, dynamic> json) => _$Order2ItemDtoFromJson(json);
 
 @override final  String id;
@@ -230,7 +243,7 @@ class _Order2ItemDto implements Order2ItemDto {
 @override@DecimalConverter() final  Decimal discounted;
 @override@DecimalConverter() final  Decimal unitPrice;
 @override final  String productId;
-@override final  String note;
+@override final  String? note;
 @override final  String size;
 @override@DecimalConverter() final  Decimal additionPrice;
  final  List<String> _optionItemNames;
@@ -241,6 +254,7 @@ class _Order2ItemDto implements Order2ItemDto {
 }
 
 @override final  String? thumbnailUrl;
+@override final  ItemStock? itemStock;
 
 /// Create a copy of Order2ItemDto
 /// with the given fields replaced by the non-null parameter values.
@@ -255,16 +269,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Order2ItemDto&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.subTotal, subTotal) || other.subTotal == subTotal)&&(identical(other.discounted, discounted) || other.discounted == discounted)&&(identical(other.unitPrice, unitPrice) || other.unitPrice == unitPrice)&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.note, note) || other.note == note)&&(identical(other.size, size) || other.size == size)&&(identical(other.additionPrice, additionPrice) || other.additionPrice == additionPrice)&&const DeepCollectionEquality().equals(other._optionItemNames, _optionItemNames)&&(identical(other.thumbnailUrl, thumbnailUrl) || other.thumbnailUrl == thumbnailUrl));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Order2ItemDto&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.subTotal, subTotal) || other.subTotal == subTotal)&&(identical(other.discounted, discounted) || other.discounted == discounted)&&(identical(other.unitPrice, unitPrice) || other.unitPrice == unitPrice)&&(identical(other.productId, productId) || other.productId == productId)&&(identical(other.note, note) || other.note == note)&&(identical(other.size, size) || other.size == size)&&(identical(other.additionPrice, additionPrice) || other.additionPrice == additionPrice)&&const DeepCollectionEquality().equals(other._optionItemNames, _optionItemNames)&&(identical(other.thumbnailUrl, thumbnailUrl) || other.thumbnailUrl == thumbnailUrl)&&(identical(other.itemStock, itemStock) || other.itemStock == itemStock));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,quantity,subTotal,discounted,unitPrice,productId,note,size,additionPrice,const DeepCollectionEquality().hash(_optionItemNames),thumbnailUrl);
+int get hashCode => Object.hash(runtimeType,id,name,quantity,subTotal,discounted,unitPrice,productId,note,size,additionPrice,const DeepCollectionEquality().hash(_optionItemNames),thumbnailUrl,itemStock);
 
 @override
 String toString() {
-  return 'Order2ItemDto(id: $id, name: $name, quantity: $quantity, subTotal: $subTotal, discounted: $discounted, unitPrice: $unitPrice, productId: $productId, note: $note, size: $size, additionPrice: $additionPrice, optionItemNames: $optionItemNames, thumbnailUrl: $thumbnailUrl)';
+  return 'Order2ItemDto(id: $id, name: $name, quantity: $quantity, subTotal: $subTotal, discounted: $discounted, unitPrice: $unitPrice, productId: $productId, note: $note, size: $size, additionPrice: $additionPrice, optionItemNames: $optionItemNames, thumbnailUrl: $thumbnailUrl, itemStock: $itemStock)';
 }
 
 
@@ -275,11 +289,11 @@ abstract mixin class _$Order2ItemDtoCopyWith<$Res> implements $Order2ItemDtoCopy
   factory _$Order2ItemDtoCopyWith(_Order2ItemDto value, $Res Function(_Order2ItemDto) _then) = __$Order2ItemDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name, int quantity,@DecimalConverter() Decimal subTotal,@DecimalConverter() Decimal discounted,@DecimalConverter() Decimal unitPrice, String productId, String note, String size,@DecimalConverter() Decimal additionPrice, List<String> optionItemNames, String? thumbnailUrl
+ String id, String name, int quantity,@DecimalConverter() Decimal subTotal,@DecimalConverter() Decimal discounted,@DecimalConverter() Decimal unitPrice, String productId, String? note, String size,@DecimalConverter() Decimal additionPrice, List<String> optionItemNames, String? thumbnailUrl, ItemStock? itemStock
 });
 
 
-
+@override $ItemStockCopyWith<$Res>? get itemStock;
 
 }
 /// @nodoc
@@ -292,7 +306,7 @@ class __$Order2ItemDtoCopyWithImpl<$Res>
 
 /// Create a copy of Order2ItemDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? quantity = null,Object? subTotal = null,Object? discounted = null,Object? unitPrice = null,Object? productId = null,Object? note = null,Object? size = null,Object? additionPrice = null,Object? optionItemNames = null,Object? thumbnailUrl = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? quantity = null,Object? subTotal = null,Object? discounted = null,Object? unitPrice = null,Object? productId = null,Object? note = freezed,Object? size = null,Object? additionPrice = null,Object? optionItemNames = null,Object? thumbnailUrl = freezed,Object? itemStock = freezed,}) {
   return _then(_Order2ItemDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -301,16 +315,29 @@ as int,subTotal: null == subTotal ? _self.subTotal : subTotal // ignore: cast_nu
 as Decimal,discounted: null == discounted ? _self.discounted : discounted // ignore: cast_nullable_to_non_nullable
 as Decimal,unitPrice: null == unitPrice ? _self.unitPrice : unitPrice // ignore: cast_nullable_to_non_nullable
 as Decimal,productId: null == productId ? _self.productId : productId // ignore: cast_nullable_to_non_nullable
-as String,note: null == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
-as String,size: null == size ? _self.size : size // ignore: cast_nullable_to_non_nullable
+as String,note: freezed == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
+as String?,size: null == size ? _self.size : size // ignore: cast_nullable_to_non_nullable
 as String,additionPrice: null == additionPrice ? _self.additionPrice : additionPrice // ignore: cast_nullable_to_non_nullable
 as Decimal,optionItemNames: null == optionItemNames ? _self._optionItemNames : optionItemNames // ignore: cast_nullable_to_non_nullable
 as List<String>,thumbnailUrl: freezed == thumbnailUrl ? _self.thumbnailUrl : thumbnailUrl // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,itemStock: freezed == itemStock ? _self.itemStock : itemStock // ignore: cast_nullable_to_non_nullable
+as ItemStock?,
   ));
 }
 
+/// Create a copy of Order2ItemDto
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ItemStockCopyWith<$Res>? get itemStock {
+    if (_self.itemStock == null) {
+    return null;
+  }
 
+  return $ItemStockCopyWith<$Res>(_self.itemStock!, (value) {
+    return _then(_self.copyWith(itemStock: value));
+  });
+}
 }
 
 // dart format on

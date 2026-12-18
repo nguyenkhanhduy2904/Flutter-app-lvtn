@@ -1,23 +1,23 @@
 import 'package:decimal/decimal.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:restaurant_app_fe/feature/voucher/data/dto/enum/voucher_enum.dart';
 import 'package:restaurant_app_fe/share/converter/decimal_converter.dart';
 import 'package:restaurant_app_fe/share/converter/decimal_map_converter.dart';
 
 part 'preview_voucher_dto.freezed.dart';
 part 'preview_voucher_dto.g.dart';
 
-enum VoucherType {
-  FIXED_OFF_ORDER,
-  //    FIXED_OF_TAGS,
-  //    FIXED_OF_PRODUCTS,
-  PERCENTAGE_OFF_ORDER,
-  //    PERCENTAGE_OF_TAGS,
-  //    PERCENTAGE_OF_PRODUCTS
+enum VoucherApplyStatus { APPLICABLE, REJECTED }
+
+enum VoucherRejectReason {
+  EXPIRED,
+  ALREADY_USED,
+  NOT_OWNED,
+  CONFLICT,
+  INACTIVE,
+  NOT_STARTED,
+  WRONG_TARGET,
 }
-
-enum VoucherApplyStatus { APPLIED, REJECTED }
-
-enum VoucherRejectReason { EXPIRED, ALREADY_USED, NOT_OWNED, CONFLICT }
 
 @freezed
 abstract class PreviewVoucherDto with _$PreviewVoucherDto {
@@ -28,10 +28,8 @@ abstract class PreviewVoucherDto with _$PreviewVoucherDto {
     required VoucherType type, // temp, might change later
     required VoucherApplyStatus status,
     @DecimalConverter() required Decimal totalDiscountAmount,
-    @DecimalMapConverter()
-    required Map<String, Decimal>
-    discountAmountByLineId, // lineId -> discountAmount
-    required VoucherRejectReason rejectReason,
+
+    VoucherRejectReason? rejectReason,
     String? message,
   }) = _PreviewVoucherDto;
 

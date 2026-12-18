@@ -4,7 +4,8 @@ import 'package:restaurant_app_fe/feature/product/data/repo/product_repository.d
 import 'package:restaurant_app_fe/feature/product/enum/product_enum.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/state/tag_list_state.dart';
 
-final tagListViewModelProvider = NotifierProvider<TagListViewModel, TagListState>(TagListViewModel.new);
+final tagListViewModelProvider =
+    NotifierProvider<TagListViewModel, TagListState>(TagListViewModel.new);
 
 class TagListViewModel extends Notifier<TagListState> {
   @override
@@ -12,27 +13,31 @@ class TagListViewModel extends Notifier<TagListState> {
     return TagListState();
   }
 
-
   Future<void> getTagList({String? searchName, int? size, int page = 1}) async {
     int pageSize = size ?? state.pageSize;
 
-    state = state.copyWith(status: TagListLoadStatus.loading, errorMessage: null);
+    state = state.copyWith(
+      status: TagListLoadStatus.loading,
+      errorMessage: null,
+    );
 
-    try{
-
+    try {
       final repo = ref.read(productRepositoryProvider);
-      final response = await repo.getTagList(searchName, page -1, pageSize);
-      state = state.copyWith(status: TagListLoadStatus.success, tags: response.data?.content ?? [], totalItems: response.data!.totalElements);
-
-    }
-    catch(error, stackTrace){
-      state = state.copyWith(status: TagListLoadStatus.failure, errorMessage: error.toString());
+      final response = await repo.getTagList(searchName, page - 1, pageSize);
+      state = state.copyWith(
+        status: TagListLoadStatus.success,
+        tags: response.data?.content ?? [],
+        totalItems: response.data!.totalElements,
+        page: page,
+        totalPage: response.data!.totalPages,
+      );
+    } catch (error, stackTrace) {
+      state = state.copyWith(
+        status: TagListLoadStatus.failure,
+        errorMessage: error.toString(),
+      );
       debugPrint('Error: $error');
       debugPrintStack(stackTrace: stackTrace);
     }
-
-
-
-
   }
 }

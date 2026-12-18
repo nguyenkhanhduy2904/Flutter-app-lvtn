@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AuthState {
 
- AuthStatus get authStatus; UserInfoResponse? get userInfo;
+ AuthStatus get authStatus; UserInfoResponse? get userInfo; StaffInfo? get staffInfo;
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $AuthStateCopyWith<AuthState> get copyWith => _$AuthStateCopyWithImpl<AuthState>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthState&&(identical(other.authStatus, authStatus) || other.authStatus == authStatus)&&(identical(other.userInfo, userInfo) || other.userInfo == userInfo));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthState&&(identical(other.authStatus, authStatus) || other.authStatus == authStatus)&&(identical(other.userInfo, userInfo) || other.userInfo == userInfo)&&(identical(other.staffInfo, staffInfo) || other.staffInfo == staffInfo));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,authStatus,userInfo);
+int get hashCode => Object.hash(runtimeType,authStatus,userInfo,staffInfo);
 
 @override
 String toString() {
-  return 'AuthState(authStatus: $authStatus, userInfo: $userInfo)';
+  return 'AuthState(authStatus: $authStatus, userInfo: $userInfo, staffInfo: $staffInfo)';
 }
 
 
@@ -45,11 +45,11 @@ abstract mixin class $AuthStateCopyWith<$Res>  {
   factory $AuthStateCopyWith(AuthState value, $Res Function(AuthState) _then) = _$AuthStateCopyWithImpl;
 @useResult
 $Res call({
- AuthStatus authStatus, UserInfoResponse? userInfo
+ AuthStatus authStatus, UserInfoResponse? userInfo, StaffInfo? staffInfo
 });
 
 
-$UserInfoResponseCopyWith<$Res>? get userInfo;
+$UserInfoResponseCopyWith<$Res>? get userInfo;$StaffInfoCopyWith<$Res>? get staffInfo;
 
 }
 /// @nodoc
@@ -62,11 +62,12 @@ class _$AuthStateCopyWithImpl<$Res>
 
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? authStatus = null,Object? userInfo = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? authStatus = null,Object? userInfo = freezed,Object? staffInfo = freezed,}) {
   return _then(_self.copyWith(
 authStatus: null == authStatus ? _self.authStatus : authStatus // ignore: cast_nullable_to_non_nullable
 as AuthStatus,userInfo: freezed == userInfo ? _self.userInfo : userInfo // ignore: cast_nullable_to_non_nullable
-as UserInfoResponse?,
+as UserInfoResponse?,staffInfo: freezed == staffInfo ? _self.staffInfo : staffInfo // ignore: cast_nullable_to_non_nullable
+as StaffInfo?,
   ));
 }
 /// Create a copy of AuthState
@@ -80,6 +81,18 @@ $UserInfoResponseCopyWith<$Res>? get userInfo {
 
   return $UserInfoResponseCopyWith<$Res>(_self.userInfo!, (value) {
     return _then(_self.copyWith(userInfo: value));
+  });
+}/// Create a copy of AuthState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$StaffInfoCopyWith<$Res>? get staffInfo {
+    if (_self.staffInfo == null) {
+    return null;
+  }
+
+  return $StaffInfoCopyWith<$Res>(_self.staffInfo!, (value) {
+    return _then(_self.copyWith(staffInfo: value));
   });
 }
 }
@@ -163,10 +176,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AuthStatus authStatus,  UserInfoResponse? userInfo)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AuthStatus authStatus,  UserInfoResponse? userInfo,  StaffInfo? staffInfo)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AuthState() when $default != null:
-return $default(_that.authStatus,_that.userInfo);case _:
+return $default(_that.authStatus,_that.userInfo,_that.staffInfo);case _:
   return orElse();
 
 }
@@ -184,10 +197,10 @@ return $default(_that.authStatus,_that.userInfo);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AuthStatus authStatus,  UserInfoResponse? userInfo)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AuthStatus authStatus,  UserInfoResponse? userInfo,  StaffInfo? staffInfo)  $default,) {final _that = this;
 switch (_that) {
 case _AuthState():
-return $default(_that.authStatus,_that.userInfo);case _:
+return $default(_that.authStatus,_that.userInfo,_that.staffInfo);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -204,10 +217,10 @@ return $default(_that.authStatus,_that.userInfo);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AuthStatus authStatus,  UserInfoResponse? userInfo)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AuthStatus authStatus,  UserInfoResponse? userInfo,  StaffInfo? staffInfo)?  $default,) {final _that = this;
 switch (_that) {
 case _AuthState() when $default != null:
-return $default(_that.authStatus,_that.userInfo);case _:
+return $default(_that.authStatus,_that.userInfo,_that.staffInfo);case _:
   return null;
 
 }
@@ -219,11 +232,12 @@ return $default(_that.authStatus,_that.userInfo);case _:
 
 
 class _AuthState implements AuthState {
-  const _AuthState({this.authStatus = AuthStatus.unauthenticate, this.userInfo});
+  const _AuthState({this.authStatus = AuthStatus.loading, this.userInfo, this.staffInfo});
   
 
 @override@JsonKey() final  AuthStatus authStatus;
 @override final  UserInfoResponse? userInfo;
+@override final  StaffInfo? staffInfo;
 
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
@@ -235,16 +249,16 @@ _$AuthStateCopyWith<_AuthState> get copyWith => __$AuthStateCopyWithImpl<_AuthSt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthState&&(identical(other.authStatus, authStatus) || other.authStatus == authStatus)&&(identical(other.userInfo, userInfo) || other.userInfo == userInfo));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthState&&(identical(other.authStatus, authStatus) || other.authStatus == authStatus)&&(identical(other.userInfo, userInfo) || other.userInfo == userInfo)&&(identical(other.staffInfo, staffInfo) || other.staffInfo == staffInfo));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,authStatus,userInfo);
+int get hashCode => Object.hash(runtimeType,authStatus,userInfo,staffInfo);
 
 @override
 String toString() {
-  return 'AuthState(authStatus: $authStatus, userInfo: $userInfo)';
+  return 'AuthState(authStatus: $authStatus, userInfo: $userInfo, staffInfo: $staffInfo)';
 }
 
 
@@ -255,11 +269,11 @@ abstract mixin class _$AuthStateCopyWith<$Res> implements $AuthStateCopyWith<$Re
   factory _$AuthStateCopyWith(_AuthState value, $Res Function(_AuthState) _then) = __$AuthStateCopyWithImpl;
 @override @useResult
 $Res call({
- AuthStatus authStatus, UserInfoResponse? userInfo
+ AuthStatus authStatus, UserInfoResponse? userInfo, StaffInfo? staffInfo
 });
 
 
-@override $UserInfoResponseCopyWith<$Res>? get userInfo;
+@override $UserInfoResponseCopyWith<$Res>? get userInfo;@override $StaffInfoCopyWith<$Res>? get staffInfo;
 
 }
 /// @nodoc
@@ -272,11 +286,12 @@ class __$AuthStateCopyWithImpl<$Res>
 
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? authStatus = null,Object? userInfo = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? authStatus = null,Object? userInfo = freezed,Object? staffInfo = freezed,}) {
   return _then(_AuthState(
 authStatus: null == authStatus ? _self.authStatus : authStatus // ignore: cast_nullable_to_non_nullable
 as AuthStatus,userInfo: freezed == userInfo ? _self.userInfo : userInfo // ignore: cast_nullable_to_non_nullable
-as UserInfoResponse?,
+as UserInfoResponse?,staffInfo: freezed == staffInfo ? _self.staffInfo : staffInfo // ignore: cast_nullable_to_non_nullable
+as StaffInfo?,
   ));
 }
 
@@ -291,6 +306,18 @@ $UserInfoResponseCopyWith<$Res>? get userInfo {
 
   return $UserInfoResponseCopyWith<$Res>(_self.userInfo!, (value) {
     return _then(_self.copyWith(userInfo: value));
+  });
+}/// Create a copy of AuthState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$StaffInfoCopyWith<$Res>? get staffInfo {
+    if (_self.staffInfo == null) {
+    return null;
+  }
+
+  return $StaffInfoCopyWith<$Res>(_self.staffInfo!, (value) {
+    return _then(_self.copyWith(staffInfo: value));
   });
 }
 }

@@ -1,5 +1,6 @@
 import 'package:decimal/decimal.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:restaurant_app_fe/feature/order/data/dto/response/item_stock.dart';
 import 'package:restaurant_app_fe/share/converter/decimal_converter.dart';
 
 part 'order2_item_dto.freezed.dart';
@@ -15,11 +16,12 @@ abstract class Order2ItemDto with _$Order2ItemDto {
     @DecimalConverter() required Decimal discounted,
     @DecimalConverter() required Decimal unitPrice,
     required String productId,
-    required String note,
+    String? note,
     required String size,
     @DecimalConverter() required Decimal additionPrice,
     @Default([]) List<String> optionItemNames,
     String? thumbnailUrl,
+    ItemStock? itemStock
   }) = _Order2ItemDto;
 
   factory Order2ItemDto.fromJson(Map<String, dynamic> json) =>

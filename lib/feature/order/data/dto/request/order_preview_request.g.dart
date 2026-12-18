@@ -14,9 +14,8 @@ _OrderPreviewRequest _$OrderPreviewRequestFromJson(Map<String, dynamic> json) =>
       contactName: json['contactName'] as String?,
       longitude: (json['longitude'] as num?)?.toDouble(),
       latitude: (json['latitude'] as num?)?.toDouble(),
-      userVoucherId: (json['userVoucherId'] as List<dynamic>)
-          .map((e) => e as String?)
-          .toList(),
+      userOrderVoucherId: json['userOrderVoucherId'] as String?,
+      userDeliveryVoucherId: json['userDeliveryVoucherId'] as String?,
       items: (json['items'] as List<dynamic>)
           .map((e) => CartItemRequestDto.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -31,6 +30,7 @@ Map<String, dynamic> _$OrderPreviewRequestToJson(
   'contactName': instance.contactName,
   'longitude': instance.longitude,
   'latitude': instance.latitude,
-  'userVoucherId': instance.userVoucherId,
+  'userOrderVoucherId': instance.userOrderVoucherId,
+  'userDeliveryVoucherId': instance.userDeliveryVoucherId,
   'items': instance.items,
 };

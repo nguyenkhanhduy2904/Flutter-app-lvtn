@@ -13,6 +13,7 @@ abstract class IngredientListState with _$IngredientListState {
     @Default([]) List<IngredientDto> ingredients,
     @Default(1) int page,
     @Default(20) int pageSize,
+    @Default(1) int totalPage,
     @Default(0) int totalItems,
     String? searchName,
   }) = _IngredientListState;

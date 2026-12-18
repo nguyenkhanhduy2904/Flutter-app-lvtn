@@ -6,8 +6,12 @@ import 'package:restaurant_app_fe/feature/address/presentation/widget/address_au
 import 'package:restaurant_app_fe/feature/branch/data/dto/response/branch_info_response.dart';
 import 'package:restaurant_app_fe/feature/order/data/dto/request/order_create_request.dart';
 import 'package:restaurant_app_fe/feature/order/data/dto/request/order_preview_request.dart';
+import 'package:restaurant_app_fe/feature/order/data/dto/response/preview_voucher_dto.dart';
 import 'package:restaurant_app_fe/feature/order/presentation/state/order_preview_state.dart';
 import 'package:restaurant_app_fe/feature/order/presentation/view_model/order_preview_view_model.dart';
+import 'package:restaurant_app_fe/feature/voucher/data/dto/response/voucher_response.dart';
+import 'package:restaurant_app_fe/feature/voucher/presentation/state/choose_voucher_list_state.dart';
+import 'package:restaurant_app_fe/share/converter/currency_formatter.dart';
 import 'package:restaurant_app_fe/share/model/address.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_app_bar.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_back_button.dart';
@@ -30,9 +34,9 @@ class OrderPreviewPage extends ConsumerStatefulWidget {
 }
 
 class _OrderPreviewPageState extends ConsumerState<OrderPreviewPage> {
-  String _vnd(Decimal? v) => v == null
-      ? '—'
-      : '${NumberFormat.decimalPattern('vi').format(v.toDouble())}đ';
+  // String _vnd(Decimal? v) => v == null
+  //     ? '—'
+  //     : '${NumberFormat.decimalPattern('vi').format(v.toDouble())}đ';
 
   final phoneController = TextEditingController();
   PaymentMethod _paymentMethod = PaymentMethod.COD;
@@ -84,6 +88,8 @@ class _OrderPreviewPageState extends ConsumerState<OrderPreviewPage> {
               const SizedBox(height: 10),
               _buildBody(state, vm, isLoading),
               const SizedBox(height: 10),
+              _buildVoucherSection(state, vm),
+              const SizedBox(height: 10),
               _buildPaymentSection(),
             ],
           ),
@@ -114,6 +120,51 @@ class _OrderPreviewPageState extends ConsumerState<OrderPreviewPage> {
     );
   }
 
+  Widget _buildVoucherSection(
+    OrderPreviewState state,
+    OrderPreviewViewModel vm,
+  ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _buildVoucherSlot(
+          state.response?.orderVoucher,
+          Icons.shopping_bag_outlined,
+          "No order voucher",
+        ),
+        _buildVoucherSlot(
+          state.response?.deliveryVoucher,
+          Icons.local_shipping_outlined,
+          "No delivery voucher",
+        ),
+        const SizedBox(height: 12),
+        AppButton(
+          variant: AppButtonVariant.secondary,
+          onPressed: _openVoucherPicker,
+          child: const Text("Choose vouchers"),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildVoucherSlot(
+    PreviewVoucherDto? voucher,
+    IconData icon,
+    String emptyText,
+  ) {
+    if (voucher == null) {
+      return ShadItem.muted(media: Icon(icon), title: Text(emptyText));
+    }
+    final applicable = voucher.status == VoucherApplyStatus.APPLICABLE;
+    return ShadItem.outline(
+      media: Icon(icon),
+      title: Text(voucher.name),
+      decoration: applicable
+          ? null
+          : ShadDecoration(border: ShadBorder.all(color: Colors.red)),
+    );
+  }
+
   Widget _placeOrderBar(
     bool isReady,
     Decimal? total,
@@ -139,7 +190,7 @@ class _OrderPreviewPageState extends ConsumerState<OrderPreviewPage> {
                     style: theme.textTheme.bodySmall,
                   ),
                   Text(
-                    _vnd(total),
+                    CurrencyFormatter.format(total),
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -266,7 +317,7 @@ class _OrderPreviewPageState extends ConsumerState<OrderPreviewPage> {
                   Text(line.sizeName),
                 ],
               ),
-              actions: Text(_vnd(response.total)),
+              actions: Text(CurrencyFormatter.format(response.total)),
             )
           else
             ShadItem.muted(
@@ -287,5 +338,18 @@ class _OrderPreviewPageState extends ConsumerState<OrderPreviewPage> {
             ),
       ],
     );
+  }
+
+  Future<void> _openVoucherPicker() async {
+    final result = await context
+        .push<({VoucherResponse? order, VoucherResponse? delivery})>(
+          "/voucher-picker",
+        );
+
+    if (!mounted || result == null) return; // backed out: change nothing
+
+    ref
+        .read(orderPreviewViewModelProvider.notifier)
+        .updateVouchers(result.order, result.delivery);
   }
 }

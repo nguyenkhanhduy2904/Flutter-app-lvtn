@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$IngredientListState {
 
- IngredientListLoadStatus get status; String? get errorMessage; List<IngredientDto> get ingredients; int get page; int get pageSize; int get totalItems; String? get searchName;
+ IngredientListLoadStatus get status; String? get errorMessage; List<IngredientDto> get ingredients; int get page; int get pageSize; int get totalPage; int get totalItems; String? get searchName;
 /// Create a copy of IngredientListState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $IngredientListStateCopyWith<IngredientListState> get copyWith => _$IngredientLi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is IngredientListState&&(identical(other.status, status) || other.status == status)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&const DeepCollectionEquality().equals(other.ingredients, ingredients)&&(identical(other.page, page) || other.page == page)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.totalItems, totalItems) || other.totalItems == totalItems)&&(identical(other.searchName, searchName) || other.searchName == searchName));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is IngredientListState&&(identical(other.status, status) || other.status == status)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&const DeepCollectionEquality().equals(other.ingredients, ingredients)&&(identical(other.page, page) || other.page == page)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.totalPage, totalPage) || other.totalPage == totalPage)&&(identical(other.totalItems, totalItems) || other.totalItems == totalItems)&&(identical(other.searchName, searchName) || other.searchName == searchName));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,errorMessage,const DeepCollectionEquality().hash(ingredients),page,pageSize,totalItems,searchName);
+int get hashCode => Object.hash(runtimeType,status,errorMessage,const DeepCollectionEquality().hash(ingredients),page,pageSize,totalPage,totalItems,searchName);
 
 @override
 String toString() {
-  return 'IngredientListState(status: $status, errorMessage: $errorMessage, ingredients: $ingredients, page: $page, pageSize: $pageSize, totalItems: $totalItems, searchName: $searchName)';
+  return 'IngredientListState(status: $status, errorMessage: $errorMessage, ingredients: $ingredients, page: $page, pageSize: $pageSize, totalPage: $totalPage, totalItems: $totalItems, searchName: $searchName)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $IngredientListStateCopyWith<$Res>  {
   factory $IngredientListStateCopyWith(IngredientListState value, $Res Function(IngredientListState) _then) = _$IngredientListStateCopyWithImpl;
 @useResult
 $Res call({
- IngredientListLoadStatus status, String? errorMessage, List<IngredientDto> ingredients, int page, int pageSize, int totalItems, String? searchName
+ IngredientListLoadStatus status, String? errorMessage, List<IngredientDto> ingredients, int page, int pageSize, int totalPage, int totalItems, String? searchName
 });
 
 
@@ -62,13 +62,14 @@ class _$IngredientListStateCopyWithImpl<$Res>
 
 /// Create a copy of IngredientListState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? errorMessage = freezed,Object? ingredients = null,Object? page = null,Object? pageSize = null,Object? totalItems = null,Object? searchName = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? errorMessage = freezed,Object? ingredients = null,Object? page = null,Object? pageSize = null,Object? totalPage = null,Object? totalItems = null,Object? searchName = freezed,}) {
   return _then(_self.copyWith(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as IngredientListLoadStatus,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,ingredients: null == ingredients ? _self.ingredients : ingredients // ignore: cast_nullable_to_non_nullable
 as List<IngredientDto>,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
 as int,pageSize: null == pageSize ? _self.pageSize : pageSize // ignore: cast_nullable_to_non_nullable
+as int,totalPage: null == totalPage ? _self.totalPage : totalPage // ignore: cast_nullable_to_non_nullable
 as int,totalItems: null == totalItems ? _self.totalItems : totalItems // ignore: cast_nullable_to_non_nullable
 as int,searchName: freezed == searchName ? _self.searchName : searchName // ignore: cast_nullable_to_non_nullable
 as String?,
@@ -156,10 +157,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( IngredientListLoadStatus status,  String? errorMessage,  List<IngredientDto> ingredients,  int page,  int pageSize,  int totalItems,  String? searchName)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( IngredientListLoadStatus status,  String? errorMessage,  List<IngredientDto> ingredients,  int page,  int pageSize,  int totalPage,  int totalItems,  String? searchName)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _IngredientListState() when $default != null:
-return $default(_that.status,_that.errorMessage,_that.ingredients,_that.page,_that.pageSize,_that.totalItems,_that.searchName);case _:
+return $default(_that.status,_that.errorMessage,_that.ingredients,_that.page,_that.pageSize,_that.totalPage,_that.totalItems,_that.searchName);case _:
   return orElse();
 
 }
@@ -177,10 +178,10 @@ return $default(_that.status,_that.errorMessage,_that.ingredients,_that.page,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( IngredientListLoadStatus status,  String? errorMessage,  List<IngredientDto> ingredients,  int page,  int pageSize,  int totalItems,  String? searchName)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( IngredientListLoadStatus status,  String? errorMessage,  List<IngredientDto> ingredients,  int page,  int pageSize,  int totalPage,  int totalItems,  String? searchName)  $default,) {final _that = this;
 switch (_that) {
 case _IngredientListState():
-return $default(_that.status,_that.errorMessage,_that.ingredients,_that.page,_that.pageSize,_that.totalItems,_that.searchName);case _:
+return $default(_that.status,_that.errorMessage,_that.ingredients,_that.page,_that.pageSize,_that.totalPage,_that.totalItems,_that.searchName);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -197,10 +198,10 @@ return $default(_that.status,_that.errorMessage,_that.ingredients,_that.page,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( IngredientListLoadStatus status,  String? errorMessage,  List<IngredientDto> ingredients,  int page,  int pageSize,  int totalItems,  String? searchName)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( IngredientListLoadStatus status,  String? errorMessage,  List<IngredientDto> ingredients,  int page,  int pageSize,  int totalPage,  int totalItems,  String? searchName)?  $default,) {final _that = this;
 switch (_that) {
 case _IngredientListState() when $default != null:
-return $default(_that.status,_that.errorMessage,_that.ingredients,_that.page,_that.pageSize,_that.totalItems,_that.searchName);case _:
+return $default(_that.status,_that.errorMessage,_that.ingredients,_that.page,_that.pageSize,_that.totalPage,_that.totalItems,_that.searchName);case _:
   return null;
 
 }
@@ -212,7 +213,7 @@ return $default(_that.status,_that.errorMessage,_that.ingredients,_that.page,_th
 
 
 class _IngredientListState implements IngredientListState {
-  const _IngredientListState({this.status = IngredientListLoadStatus.initial, this.errorMessage, final  List<IngredientDto> ingredients = const [], this.page = 1, this.pageSize = 20, this.totalItems = 0, this.searchName}): _ingredients = ingredients;
+  const _IngredientListState({this.status = IngredientListLoadStatus.initial, this.errorMessage, final  List<IngredientDto> ingredients = const [], this.page = 1, this.pageSize = 20, this.totalPage = 1, this.totalItems = 0, this.searchName}): _ingredients = ingredients;
   
 
 @override@JsonKey() final  IngredientListLoadStatus status;
@@ -226,6 +227,7 @@ class _IngredientListState implements IngredientListState {
 
 @override@JsonKey() final  int page;
 @override@JsonKey() final  int pageSize;
+@override@JsonKey() final  int totalPage;
 @override@JsonKey() final  int totalItems;
 @override final  String? searchName;
 
@@ -239,16 +241,16 @@ _$IngredientListStateCopyWith<_IngredientListState> get copyWith => __$Ingredien
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _IngredientListState&&(identical(other.status, status) || other.status == status)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&const DeepCollectionEquality().equals(other._ingredients, _ingredients)&&(identical(other.page, page) || other.page == page)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.totalItems, totalItems) || other.totalItems == totalItems)&&(identical(other.searchName, searchName) || other.searchName == searchName));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _IngredientListState&&(identical(other.status, status) || other.status == status)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&const DeepCollectionEquality().equals(other._ingredients, _ingredients)&&(identical(other.page, page) || other.page == page)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.totalPage, totalPage) || other.totalPage == totalPage)&&(identical(other.totalItems, totalItems) || other.totalItems == totalItems)&&(identical(other.searchName, searchName) || other.searchName == searchName));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,errorMessage,const DeepCollectionEquality().hash(_ingredients),page,pageSize,totalItems,searchName);
+int get hashCode => Object.hash(runtimeType,status,errorMessage,const DeepCollectionEquality().hash(_ingredients),page,pageSize,totalPage,totalItems,searchName);
 
 @override
 String toString() {
-  return 'IngredientListState(status: $status, errorMessage: $errorMessage, ingredients: $ingredients, page: $page, pageSize: $pageSize, totalItems: $totalItems, searchName: $searchName)';
+  return 'IngredientListState(status: $status, errorMessage: $errorMessage, ingredients: $ingredients, page: $page, pageSize: $pageSize, totalPage: $totalPage, totalItems: $totalItems, searchName: $searchName)';
 }
 
 
@@ -259,7 +261,7 @@ abstract mixin class _$IngredientListStateCopyWith<$Res> implements $IngredientL
   factory _$IngredientListStateCopyWith(_IngredientListState value, $Res Function(_IngredientListState) _then) = __$IngredientListStateCopyWithImpl;
 @override @useResult
 $Res call({
- IngredientListLoadStatus status, String? errorMessage, List<IngredientDto> ingredients, int page, int pageSize, int totalItems, String? searchName
+ IngredientListLoadStatus status, String? errorMessage, List<IngredientDto> ingredients, int page, int pageSize, int totalPage, int totalItems, String? searchName
 });
 
 
@@ -276,13 +278,14 @@ class __$IngredientListStateCopyWithImpl<$Res>
 
 /// Create a copy of IngredientListState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? errorMessage = freezed,Object? ingredients = null,Object? page = null,Object? pageSize = null,Object? totalItems = null,Object? searchName = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? errorMessage = freezed,Object? ingredients = null,Object? page = null,Object? pageSize = null,Object? totalPage = null,Object? totalItems = null,Object? searchName = freezed,}) {
   return _then(_IngredientListState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as IngredientListLoadStatus,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,ingredients: null == ingredients ? _self._ingredients : ingredients // ignore: cast_nullable_to_non_nullable
 as List<IngredientDto>,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
 as int,pageSize: null == pageSize ? _self.pageSize : pageSize // ignore: cast_nullable_to_non_nullable
+as int,totalPage: null == totalPage ? _self.totalPage : totalPage // ignore: cast_nullable_to_non_nullable
 as int,totalItems: null == totalItems ? _self.totalItems : totalItems // ignore: cast_nullable_to_non_nullable
 as int,searchName: freezed == searchName ? _self.searchName : searchName // ignore: cast_nullable_to_non_nullable
 as String?,

@@ -8,6 +8,7 @@ import 'package:restaurant_app_fe/feature/order/data/dto/response/order_create_r
 import 'package:restaurant_app_fe/feature/order/data/dto/response/order_detail_response.dart';
 import 'package:restaurant_app_fe/feature/order/data/dto/response/order_preview_response.dart';
 import 'package:restaurant_app_fe/feature/order/data/dto/response/order_summary_response.dart';
+import 'package:restaurant_app_fe/feature/order/data/order_enum.dart';
 
 import 'package:restaurant_app_fe/share/api_response.dart';
 import 'package:restaurant_app_fe/share/page_response.dart';
@@ -41,9 +42,35 @@ class OrderRepository {
     return _orderApi.getOrders(status, page, size);
   }
 
-  Future<ApiResponse<OrderDetailResponse>> getOrderDetail({
+  Future<ApiResponse<OrderDetailResponse>> getMyOrderDetail({
     required String id,
-  }) async {
-    return _orderApi.getOrderDetail(id);
+  }) {
+    return _orderApi.getMyOrderDetail(id);
+  }
+
+  Future<ApiResponse<OrderDetailResponse>> getStaffOrderDetail({
+    required String id,
+  }) {
+    return _orderApi.getStaffOrderDetail(id);
+  }
+
+  Future<ApiResponse<OrderDetailResponse>> cancelOrder({required String id}) {
+    return _orderApi.cancelOrder(id);
+  }
+
+  Future<ApiResponse<PageResponse<OrderSummaryResponse>>> getBranchOrders(
+    List<String>? status,
+    int size,
+    int page,
+    String id,
+  ) {
+    return _orderApi.getBranchOrders(status, id, page, size);
+  }
+
+  Future<ApiResponse<OrderDetailResponse>> changeOrderStatus({
+    required String id,
+    required OrderStatus orderStatus,
+  }) {
+    return _orderApi.changeOrderStatus(id, orderStatus.name);
   }
 }

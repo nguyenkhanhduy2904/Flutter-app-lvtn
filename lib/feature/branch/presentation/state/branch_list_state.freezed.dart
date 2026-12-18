@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$BranchListState {
 
- BranchListLoadStatus get status; List<BranchInfoResponse> get branches; int get page; int get pageSize; int get totalItems; BranchStatus? get searchStatus; String? get errorMessage;
+ BranchListLoadStatus get status; List<BranchInfoResponse> get branches; int get page; int get pageSize; int get totalItems; int get totalPage; BranchStatus? get searchStatus; String? get errorMessage;
 /// Create a copy of BranchListState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $BranchListStateCopyWith<BranchListState> get copyWith => _$BranchListStateCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BranchListState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.branches, branches)&&(identical(other.page, page) || other.page == page)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.totalItems, totalItems) || other.totalItems == totalItems)&&(identical(other.searchStatus, searchStatus) || other.searchStatus == searchStatus)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BranchListState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.branches, branches)&&(identical(other.page, page) || other.page == page)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.totalItems, totalItems) || other.totalItems == totalItems)&&(identical(other.totalPage, totalPage) || other.totalPage == totalPage)&&(identical(other.searchStatus, searchStatus) || other.searchStatus == searchStatus)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,status,const DeepCollectionEquality().hash(branches),page,pageSize,totalItems,searchStatus,errorMessage);
+int get hashCode => Object.hash(runtimeType,status,const DeepCollectionEquality().hash(branches),page,pageSize,totalItems,totalPage,searchStatus,errorMessage);
 
 @override
 String toString() {
-  return 'BranchListState(status: $status, branches: $branches, page: $page, pageSize: $pageSize, totalItems: $totalItems, searchStatus: $searchStatus, errorMessage: $errorMessage)';
+  return 'BranchListState(status: $status, branches: $branches, page: $page, pageSize: $pageSize, totalItems: $totalItems, totalPage: $totalPage, searchStatus: $searchStatus, errorMessage: $errorMessage)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $BranchListStateCopyWith<$Res>  {
   factory $BranchListStateCopyWith(BranchListState value, $Res Function(BranchListState) _then) = _$BranchListStateCopyWithImpl;
 @useResult
 $Res call({
- BranchListLoadStatus status, List<BranchInfoResponse> branches, int page, int pageSize, int totalItems, BranchStatus? searchStatus, String? errorMessage
+ BranchListLoadStatus status, List<BranchInfoResponse> branches, int page, int pageSize, int totalItems, int totalPage, BranchStatus? searchStatus, String? errorMessage
 });
 
 
@@ -65,13 +65,14 @@ class _$BranchListStateCopyWithImpl<$Res>
 
 /// Create a copy of BranchListState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? branches = null,Object? page = null,Object? pageSize = null,Object? totalItems = null,Object? searchStatus = freezed,Object? errorMessage = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? branches = null,Object? page = null,Object? pageSize = null,Object? totalItems = null,Object? totalPage = null,Object? searchStatus = freezed,Object? errorMessage = freezed,}) {
   return _then(_self.copyWith(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as BranchListLoadStatus,branches: null == branches ? _self.branches : branches // ignore: cast_nullable_to_non_nullable
 as List<BranchInfoResponse>,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
 as int,pageSize: null == pageSize ? _self.pageSize : pageSize // ignore: cast_nullable_to_non_nullable
 as int,totalItems: null == totalItems ? _self.totalItems : totalItems // ignore: cast_nullable_to_non_nullable
+as int,totalPage: null == totalPage ? _self.totalPage : totalPage // ignore: cast_nullable_to_non_nullable
 as int,searchStatus: freezed == searchStatus ? _self.searchStatus : searchStatus // ignore: cast_nullable_to_non_nullable
 as BranchStatus?,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,
@@ -159,10 +160,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( BranchListLoadStatus status,  List<BranchInfoResponse> branches,  int page,  int pageSize,  int totalItems,  BranchStatus? searchStatus,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( BranchListLoadStatus status,  List<BranchInfoResponse> branches,  int page,  int pageSize,  int totalItems,  int totalPage,  BranchStatus? searchStatus,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _BranchListState() when $default != null:
-return $default(_that.status,_that.branches,_that.page,_that.pageSize,_that.totalItems,_that.searchStatus,_that.errorMessage);case _:
+return $default(_that.status,_that.branches,_that.page,_that.pageSize,_that.totalItems,_that.totalPage,_that.searchStatus,_that.errorMessage);case _:
   return orElse();
 
 }
@@ -180,10 +181,10 @@ return $default(_that.status,_that.branches,_that.page,_that.pageSize,_that.tota
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( BranchListLoadStatus status,  List<BranchInfoResponse> branches,  int page,  int pageSize,  int totalItems,  BranchStatus? searchStatus,  String? errorMessage)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( BranchListLoadStatus status,  List<BranchInfoResponse> branches,  int page,  int pageSize,  int totalItems,  int totalPage,  BranchStatus? searchStatus,  String? errorMessage)  $default,) {final _that = this;
 switch (_that) {
 case _BranchListState():
-return $default(_that.status,_that.branches,_that.page,_that.pageSize,_that.totalItems,_that.searchStatus,_that.errorMessage);case _:
+return $default(_that.status,_that.branches,_that.page,_that.pageSize,_that.totalItems,_that.totalPage,_that.searchStatus,_that.errorMessage);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -200,10 +201,10 @@ return $default(_that.status,_that.branches,_that.page,_that.pageSize,_that.tota
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( BranchListLoadStatus status,  List<BranchInfoResponse> branches,  int page,  int pageSize,  int totalItems,  BranchStatus? searchStatus,  String? errorMessage)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( BranchListLoadStatus status,  List<BranchInfoResponse> branches,  int page,  int pageSize,  int totalItems,  int totalPage,  BranchStatus? searchStatus,  String? errorMessage)?  $default,) {final _that = this;
 switch (_that) {
 case _BranchListState() when $default != null:
-return $default(_that.status,_that.branches,_that.page,_that.pageSize,_that.totalItems,_that.searchStatus,_that.errorMessage);case _:
+return $default(_that.status,_that.branches,_that.page,_that.pageSize,_that.totalItems,_that.totalPage,_that.searchStatus,_that.errorMessage);case _:
   return null;
 
 }
@@ -215,7 +216,7 @@ return $default(_that.status,_that.branches,_that.page,_that.pageSize,_that.tota
 @JsonSerializable()
 
 class _BranchListState implements BranchListState {
-  const _BranchListState({this.status = BranchListLoadStatus.initial, final  List<BranchInfoResponse> branches = const [], this.page = 1, this.pageSize = 20, this.totalItems = 0, this.searchStatus, this.errorMessage}): _branches = branches;
+  const _BranchListState({this.status = BranchListLoadStatus.initial, final  List<BranchInfoResponse> branches = const [], this.page = 1, this.pageSize = 20, this.totalItems = 0, this.totalPage = 1, this.searchStatus, this.errorMessage}): _branches = branches;
   factory _BranchListState.fromJson(Map<String, dynamic> json) => _$BranchListStateFromJson(json);
 
 @override@JsonKey() final  BranchListLoadStatus status;
@@ -229,6 +230,7 @@ class _BranchListState implements BranchListState {
 @override@JsonKey() final  int page;
 @override@JsonKey() final  int pageSize;
 @override@JsonKey() final  int totalItems;
+@override@JsonKey() final  int totalPage;
 @override final  BranchStatus? searchStatus;
 @override final  String? errorMessage;
 
@@ -245,16 +247,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BranchListState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other._branches, _branches)&&(identical(other.page, page) || other.page == page)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.totalItems, totalItems) || other.totalItems == totalItems)&&(identical(other.searchStatus, searchStatus) || other.searchStatus == searchStatus)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BranchListState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other._branches, _branches)&&(identical(other.page, page) || other.page == page)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.totalItems, totalItems) || other.totalItems == totalItems)&&(identical(other.totalPage, totalPage) || other.totalPage == totalPage)&&(identical(other.searchStatus, searchStatus) || other.searchStatus == searchStatus)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,status,const DeepCollectionEquality().hash(_branches),page,pageSize,totalItems,searchStatus,errorMessage);
+int get hashCode => Object.hash(runtimeType,status,const DeepCollectionEquality().hash(_branches),page,pageSize,totalItems,totalPage,searchStatus,errorMessage);
 
 @override
 String toString() {
-  return 'BranchListState(status: $status, branches: $branches, page: $page, pageSize: $pageSize, totalItems: $totalItems, searchStatus: $searchStatus, errorMessage: $errorMessage)';
+  return 'BranchListState(status: $status, branches: $branches, page: $page, pageSize: $pageSize, totalItems: $totalItems, totalPage: $totalPage, searchStatus: $searchStatus, errorMessage: $errorMessage)';
 }
 
 
@@ -265,7 +267,7 @@ abstract mixin class _$BranchListStateCopyWith<$Res> implements $BranchListState
   factory _$BranchListStateCopyWith(_BranchListState value, $Res Function(_BranchListState) _then) = __$BranchListStateCopyWithImpl;
 @override @useResult
 $Res call({
- BranchListLoadStatus status, List<BranchInfoResponse> branches, int page, int pageSize, int totalItems, BranchStatus? searchStatus, String? errorMessage
+ BranchListLoadStatus status, List<BranchInfoResponse> branches, int page, int pageSize, int totalItems, int totalPage, BranchStatus? searchStatus, String? errorMessage
 });
 
 
@@ -282,13 +284,14 @@ class __$BranchListStateCopyWithImpl<$Res>
 
 /// Create a copy of BranchListState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? branches = null,Object? page = null,Object? pageSize = null,Object? totalItems = null,Object? searchStatus = freezed,Object? errorMessage = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? branches = null,Object? page = null,Object? pageSize = null,Object? totalItems = null,Object? totalPage = null,Object? searchStatus = freezed,Object? errorMessage = freezed,}) {
   return _then(_BranchListState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as BranchListLoadStatus,branches: null == branches ? _self._branches : branches // ignore: cast_nullable_to_non_nullable
 as List<BranchInfoResponse>,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
 as int,pageSize: null == pageSize ? _self.pageSize : pageSize // ignore: cast_nullable_to_non_nullable
 as int,totalItems: null == totalItems ? _self.totalItems : totalItems // ignore: cast_nullable_to_non_nullable
+as int,totalPage: null == totalPage ? _self.totalPage : totalPage // ignore: cast_nullable_to_non_nullable
 as int,searchStatus: freezed == searchStatus ? _self.searchStatus : searchStatus // ignore: cast_nullable_to_non_nullable
 as BranchStatus?,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,

@@ -1,7 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:restaurant_app_fe/feature/ingredient/data/dto/request/create_ingredient_request.dart';
+import 'package:restaurant_app_fe/feature/ingredient/data/dto/request/import_ingredient_request.dart';
 import 'package:restaurant_app_fe/feature/ingredient/data/dto/request/ingredient_list_request.dart';
 import 'package:restaurant_app_fe/feature/ingredient/data/dto/request/update_ingredient_request.dart';
+import 'package:restaurant_app_fe/feature/ingredient/data/dto/response/branch_ingredient_dto.dart';
 import 'package:restaurant_app_fe/feature/ingredient/data/dto/response/create_ingredient_response.dart';
 import 'package:restaurant_app_fe/feature/ingredient/data/dto/response/ingredient_dto.dart';
 import 'package:restaurant_app_fe/feature/ingredient/data/dto/response/update_ingredient_response.dart';
@@ -28,11 +30,25 @@ abstract class IngredientApi {
     @Query("size") int size,
   );
   @GET("/ingredient/list")
-  Future<ApiResponse<List<IngredientDto>>> getIngredients(@Body() IngredientListRequest request);
+  Future<ApiResponse<List<IngredientDto>>> getIngredients(
+    @Body() IngredientListRequest request,
+  );
 
   @PATCH("/ingredient/{id}")
   Future<ApiResponse<UpdateIngredientResponse>> updateIngredient(
     @Path("id") String id,
     @Body() UpdateIngredientRequest request,
+  );
+
+  @GET("/ingredient/{branchId}/ingredients")
+  Future<ApiResponse<PageResponse<BranchIngredientDto>>> getBranchIngredients(
+    @Path("branchId") String branchId,
+    @Query("page") int page,
+    @Query("size") int size,
+  );
+
+  @PATCH("/ingredient/import")
+  Future<ApiResponse<IngredientDto>> importIngredient(
+    @Body() ImportIngredientRequest request,
   );
 }

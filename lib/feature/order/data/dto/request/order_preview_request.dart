@@ -14,7 +14,8 @@ abstract class OrderPreviewRequest with _$OrderPreviewRequest {
     String? contactName,
     double? longitude,
     double? latitude,
-    required List<String?> userVoucherId,
+    required String? userOrderVoucherId,
+    required String? userDeliveryVoucherId,
     required List<CartItemRequestDto> items,
   }) = _OrderPreviewRequest;
 

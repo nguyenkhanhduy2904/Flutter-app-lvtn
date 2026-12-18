@@ -80,7 +80,8 @@ class _CartPageState extends ConsumerState<CartPage> {
     // Convert cart items into OrderPreviewRequest here
 
     OrderPreviewRequest request = OrderPreviewRequest(
-      userVoucherId: [],
+      userOrderVoucherId: null,
+      userDeliveryVoucherId: null,
       items: [
         for (final item in items)
           CartItemRequestDto(

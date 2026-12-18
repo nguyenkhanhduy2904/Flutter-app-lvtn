@@ -1,0 +1,9 @@
+enum VoucherType {
+  FIXED_OFF_ORDER,
+
+  PERCENTAGE_OFF_ORDER,
+
+  DELIVERY_FLAT_DISCOUNT_UNDER_KM,
+}
+
+enum VoucherTarget { ORDER, DELIVERY }

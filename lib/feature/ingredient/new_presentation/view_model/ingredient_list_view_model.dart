@@ -38,6 +38,8 @@ class IngredientListViewModel extends Notifier<IngredientListState> {
         status: IngredientListLoadStatus.success,
         ingredients: response.data?.content ?? [],
         totalItems: response.data!.totalElements,
+        page: page,
+        totalPage: response.data!.totalPages,
       );
     } catch (error, stackTrace) {
       state = state.copyWith(

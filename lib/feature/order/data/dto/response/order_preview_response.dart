@@ -18,7 +18,8 @@ abstract class OrderPreviewResponse with _$OrderPreviewResponse {
     @DecimalConverter() required Decimal subtotal,
     @DecimalConverter() Decimal? deliveryFee,
     @DecimalConverter() Decimal? total,
-    List<PreviewVoucherDto?>? previewVouchers,
+    PreviewVoucherDto? orderVoucher,
+     PreviewVoucherDto? deliveryVoucher,
     List<PreviewErrorDto?>? errors,
     required bool readyToPlaceOrder,
   }) = _OrderPreviewResponse;

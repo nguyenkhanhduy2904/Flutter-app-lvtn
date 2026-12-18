@@ -17,6 +17,7 @@ abstract class ProductListState with _$ProductListState {
 
     @Default(1) int page, // 1-based, as the UI shows it
     @Default(20) int pageSize,
+    @Default(1) int totalPage,
     @Default(0) int totalItems,
 
     // the active filters, kept so paging doesn't drop them

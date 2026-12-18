@@ -16,10 +16,7 @@ _PreviewVoucherDto _$PreviewVoucherDtoFromJson(Map<String, dynamic> json) =>
       totalDiscountAmount: const DecimalConverter().fromJson(
         json['totalDiscountAmount'] as num,
       ),
-      discountAmountByLineId: const DecimalMapConverter().fromJson(
-        json['discountAmountByLineId'] as Map<String, dynamic>,
-      ),
-      rejectReason: $enumDecode(
+      rejectReason: $enumDecodeNullable(
         _$VoucherRejectReasonEnumMap,
         json['rejectReason'],
       ),
@@ -36,20 +33,19 @@ Map<String, dynamic> _$PreviewVoucherDtoToJson(_PreviewVoucherDto instance) =>
       'totalDiscountAmount': const DecimalConverter().toJson(
         instance.totalDiscountAmount,
       ),
-      'discountAmountByLineId': const DecimalMapConverter().toJson(
-        instance.discountAmountByLineId,
-      ),
-      'rejectReason': _$VoucherRejectReasonEnumMap[instance.rejectReason]!,
+      'rejectReason': _$VoucherRejectReasonEnumMap[instance.rejectReason],
       'message': instance.message,
     };
 
 const _$VoucherTypeEnumMap = {
   VoucherType.FIXED_OFF_ORDER: 'FIXED_OFF_ORDER',
   VoucherType.PERCENTAGE_OFF_ORDER: 'PERCENTAGE_OFF_ORDER',
+  VoucherType.DELIVERY_FLAT_DISCOUNT_UNDER_KM:
+      'DELIVERY_FLAT_DISCOUNT_UNDER_KM',
 };
 
 const _$VoucherApplyStatusEnumMap = {
-  VoucherApplyStatus.APPLIED: 'APPLIED',
+  VoucherApplyStatus.APPLICABLE: 'APPLICABLE',
   VoucherApplyStatus.REJECTED: 'REJECTED',
 };
 
@@ -58,4 +54,7 @@ const _$VoucherRejectReasonEnumMap = {
   VoucherRejectReason.ALREADY_USED: 'ALREADY_USED',
   VoucherRejectReason.NOT_OWNED: 'NOT_OWNED',
   VoucherRejectReason.CONFLICT: 'CONFLICT',
+  VoucherRejectReason.INACTIVE: 'INACTIVE',
+  VoucherRejectReason.NOT_STARTED: 'NOT_STARTED',
+  VoucherRejectReason.WRONG_TARGET: 'WRONG_TARGET',
 };

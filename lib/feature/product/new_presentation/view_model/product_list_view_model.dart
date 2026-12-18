@@ -40,6 +40,8 @@ class ProductListViewModel extends Notifier<ProductListState> {
         status: ProductListLoadStatus.success,
         productList: response.data?.content ?? [],
         totalItems: response.data!.totalElements,
+        page: page,
+        totalPage: response.data!.totalPages,
       );
     } catch (error, stackTrace) {
       state = state.copyWith(

@@ -15,7 +15,7 @@ _Order2ItemDto _$Order2ItemDtoFromJson(Map<String, dynamic> json) =>
       discounted: const DecimalConverter().fromJson(json['discounted'] as num),
       unitPrice: const DecimalConverter().fromJson(json['unitPrice'] as num),
       productId: json['productId'] as String,
-      note: json['note'] as String,
+      note: json['note'] as String?,
       size: json['size'] as String,
       additionPrice: const DecimalConverter().fromJson(
         json['additionPrice'] as num,
@@ -26,6 +26,9 @@ _Order2ItemDto _$Order2ItemDtoFromJson(Map<String, dynamic> json) =>
               .toList() ??
           const [],
       thumbnailUrl: json['thumbnailUrl'] as String?,
+      itemStock: json['itemStock'] == null
+          ? null
+          : ItemStock.fromJson(json['itemStock'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$Order2ItemDtoToJson(_Order2ItemDto instance) =>
@@ -42,4 +45,5 @@ Map<String, dynamic> _$Order2ItemDtoToJson(_Order2ItemDto instance) =>
       'additionPrice': const DecimalConverter().toJson(instance.additionPrice),
       'optionItemNames': instance.optionItemNames,
       'thumbnailUrl': instance.thumbnailUrl,
+      'itemStock': instance.itemStock,
     };

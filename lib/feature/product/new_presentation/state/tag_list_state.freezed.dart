@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TagListState {
 
- TagListLoadStatus get status; List<TagResponse> get tags; int get page; int get pageSize; int get totalItems; String? get searchName; String? get errorMessage;
+ TagListLoadStatus get status; List<TagResponse> get tags; int get page; int get pageSize; int get totalItems; int get totalPage; String? get searchName; String? get errorMessage;
 /// Create a copy of TagListState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $TagListStateCopyWith<TagListState> get copyWith => _$TagListStateCopyWithImpl<T
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TagListState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.tags, tags)&&(identical(other.page, page) || other.page == page)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.totalItems, totalItems) || other.totalItems == totalItems)&&(identical(other.searchName, searchName) || other.searchName == searchName)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TagListState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.tags, tags)&&(identical(other.page, page) || other.page == page)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.totalItems, totalItems) || other.totalItems == totalItems)&&(identical(other.totalPage, totalPage) || other.totalPage == totalPage)&&(identical(other.searchName, searchName) || other.searchName == searchName)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,const DeepCollectionEquality().hash(tags),page,pageSize,totalItems,searchName,errorMessage);
+int get hashCode => Object.hash(runtimeType,status,const DeepCollectionEquality().hash(tags),page,pageSize,totalItems,totalPage,searchName,errorMessage);
 
 @override
 String toString() {
-  return 'TagListState(status: $status, tags: $tags, page: $page, pageSize: $pageSize, totalItems: $totalItems, searchName: $searchName, errorMessage: $errorMessage)';
+  return 'TagListState(status: $status, tags: $tags, page: $page, pageSize: $pageSize, totalItems: $totalItems, totalPage: $totalPage, searchName: $searchName, errorMessage: $errorMessage)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $TagListStateCopyWith<$Res>  {
   factory $TagListStateCopyWith(TagListState value, $Res Function(TagListState) _then) = _$TagListStateCopyWithImpl;
 @useResult
 $Res call({
- TagListLoadStatus status, List<TagResponse> tags, int page, int pageSize, int totalItems, String? searchName, String? errorMessage
+ TagListLoadStatus status, List<TagResponse> tags, int page, int pageSize, int totalItems, int totalPage, String? searchName, String? errorMessage
 });
 
 
@@ -62,13 +62,14 @@ class _$TagListStateCopyWithImpl<$Res>
 
 /// Create a copy of TagListState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? tags = null,Object? page = null,Object? pageSize = null,Object? totalItems = null,Object? searchName = freezed,Object? errorMessage = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? tags = null,Object? page = null,Object? pageSize = null,Object? totalItems = null,Object? totalPage = null,Object? searchName = freezed,Object? errorMessage = freezed,}) {
   return _then(_self.copyWith(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as TagListLoadStatus,tags: null == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
 as List<TagResponse>,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
 as int,pageSize: null == pageSize ? _self.pageSize : pageSize // ignore: cast_nullable_to_non_nullable
 as int,totalItems: null == totalItems ? _self.totalItems : totalItems // ignore: cast_nullable_to_non_nullable
+as int,totalPage: null == totalPage ? _self.totalPage : totalPage // ignore: cast_nullable_to_non_nullable
 as int,searchName: freezed == searchName ? _self.searchName : searchName // ignore: cast_nullable_to_non_nullable
 as String?,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,
@@ -156,10 +157,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( TagListLoadStatus status,  List<TagResponse> tags,  int page,  int pageSize,  int totalItems,  String? searchName,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( TagListLoadStatus status,  List<TagResponse> tags,  int page,  int pageSize,  int totalItems,  int totalPage,  String? searchName,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TagListState() when $default != null:
-return $default(_that.status,_that.tags,_that.page,_that.pageSize,_that.totalItems,_that.searchName,_that.errorMessage);case _:
+return $default(_that.status,_that.tags,_that.page,_that.pageSize,_that.totalItems,_that.totalPage,_that.searchName,_that.errorMessage);case _:
   return orElse();
 
 }
@@ -177,10 +178,10 @@ return $default(_that.status,_that.tags,_that.page,_that.pageSize,_that.totalIte
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( TagListLoadStatus status,  List<TagResponse> tags,  int page,  int pageSize,  int totalItems,  String? searchName,  String? errorMessage)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( TagListLoadStatus status,  List<TagResponse> tags,  int page,  int pageSize,  int totalItems,  int totalPage,  String? searchName,  String? errorMessage)  $default,) {final _that = this;
 switch (_that) {
 case _TagListState():
-return $default(_that.status,_that.tags,_that.page,_that.pageSize,_that.totalItems,_that.searchName,_that.errorMessage);case _:
+return $default(_that.status,_that.tags,_that.page,_that.pageSize,_that.totalItems,_that.totalPage,_that.searchName,_that.errorMessage);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -197,10 +198,10 @@ return $default(_that.status,_that.tags,_that.page,_that.pageSize,_that.totalIte
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( TagListLoadStatus status,  List<TagResponse> tags,  int page,  int pageSize,  int totalItems,  String? searchName,  String? errorMessage)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( TagListLoadStatus status,  List<TagResponse> tags,  int page,  int pageSize,  int totalItems,  int totalPage,  String? searchName,  String? errorMessage)?  $default,) {final _that = this;
 switch (_that) {
 case _TagListState() when $default != null:
-return $default(_that.status,_that.tags,_that.page,_that.pageSize,_that.totalItems,_that.searchName,_that.errorMessage);case _:
+return $default(_that.status,_that.tags,_that.page,_that.pageSize,_that.totalItems,_that.totalPage,_that.searchName,_that.errorMessage);case _:
   return null;
 
 }
@@ -212,7 +213,7 @@ return $default(_that.status,_that.tags,_that.page,_that.pageSize,_that.totalIte
 
 
 class _TagListState implements TagListState {
-  const _TagListState({this.status = TagListLoadStatus.initial, final  List<TagResponse> tags = const [], this.page = 1, this.pageSize = 20, this.totalItems = 0, this.searchName, this.errorMessage}): _tags = tags;
+  const _TagListState({this.status = TagListLoadStatus.initial, final  List<TagResponse> tags = const [], this.page = 1, this.pageSize = 20, this.totalItems = 0, this.totalPage = 1, this.searchName, this.errorMessage}): _tags = tags;
   
 
 @override@JsonKey() final  TagListLoadStatus status;
@@ -226,6 +227,7 @@ class _TagListState implements TagListState {
 @override@JsonKey() final  int page;
 @override@JsonKey() final  int pageSize;
 @override@JsonKey() final  int totalItems;
+@override@JsonKey() final  int totalPage;
 @override final  String? searchName;
 @override final  String? errorMessage;
 
@@ -239,16 +241,16 @@ _$TagListStateCopyWith<_TagListState> get copyWith => __$TagListStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TagListState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other._tags, _tags)&&(identical(other.page, page) || other.page == page)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.totalItems, totalItems) || other.totalItems == totalItems)&&(identical(other.searchName, searchName) || other.searchName == searchName)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TagListState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other._tags, _tags)&&(identical(other.page, page) || other.page == page)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.totalItems, totalItems) || other.totalItems == totalItems)&&(identical(other.totalPage, totalPage) || other.totalPage == totalPage)&&(identical(other.searchName, searchName) || other.searchName == searchName)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,const DeepCollectionEquality().hash(_tags),page,pageSize,totalItems,searchName,errorMessage);
+int get hashCode => Object.hash(runtimeType,status,const DeepCollectionEquality().hash(_tags),page,pageSize,totalItems,totalPage,searchName,errorMessage);
 
 @override
 String toString() {
-  return 'TagListState(status: $status, tags: $tags, page: $page, pageSize: $pageSize, totalItems: $totalItems, searchName: $searchName, errorMessage: $errorMessage)';
+  return 'TagListState(status: $status, tags: $tags, page: $page, pageSize: $pageSize, totalItems: $totalItems, totalPage: $totalPage, searchName: $searchName, errorMessage: $errorMessage)';
 }
 
 
@@ -259,7 +261,7 @@ abstract mixin class _$TagListStateCopyWith<$Res> implements $TagListStateCopyWi
   factory _$TagListStateCopyWith(_TagListState value, $Res Function(_TagListState) _then) = __$TagListStateCopyWithImpl;
 @override @useResult
 $Res call({
- TagListLoadStatus status, List<TagResponse> tags, int page, int pageSize, int totalItems, String? searchName, String? errorMessage
+ TagListLoadStatus status, List<TagResponse> tags, int page, int pageSize, int totalItems, int totalPage, String? searchName, String? errorMessage
 });
 
 
@@ -276,13 +278,14 @@ class __$TagListStateCopyWithImpl<$Res>
 
 /// Create a copy of TagListState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? tags = null,Object? page = null,Object? pageSize = null,Object? totalItems = null,Object? searchName = freezed,Object? errorMessage = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? tags = null,Object? page = null,Object? pageSize = null,Object? totalItems = null,Object? totalPage = null,Object? searchName = freezed,Object? errorMessage = freezed,}) {
   return _then(_TagListState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as TagListLoadStatus,tags: null == tags ? _self._tags : tags // ignore: cast_nullable_to_non_nullable
 as List<TagResponse>,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
 as int,pageSize: null == pageSize ? _self.pageSize : pageSize // ignore: cast_nullable_to_non_nullable
 as int,totalItems: null == totalItems ? _self.totalItems : totalItems // ignore: cast_nullable_to_non_nullable
+as int,totalPage: null == totalPage ? _self.totalPage : totalPage // ignore: cast_nullable_to_non_nullable
 as int,searchName: freezed == searchName ? _self.searchName : searchName // ignore: cast_nullable_to_non_nullable
 as String?,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,

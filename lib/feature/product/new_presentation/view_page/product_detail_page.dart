@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
@@ -13,9 +15,12 @@ import 'package:restaurant_app_fe/feature/product/data/dto/response/tag_response
 import 'package:restaurant_app_fe/feature/product/enum/product_enum.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/state/product_detail_state.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_model/product_detail_view_model.dart';
+import 'package:restaurant_app_fe/feature/review/presentation/view/view_review_widget.dart';
+import 'package:restaurant_app_fe/l10n/app_localizations.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_app_bar.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_back_button.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_loading_overlay.dart';
+import 'package:restaurant_app_fe/share/ui/new_component/app_section.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_toast.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/specialize/product_image_carousel.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -29,6 +34,8 @@ class ProductDetailPage extends ConsumerStatefulWidget {
 }
 
 class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
+  AppLocalizations get l10n => AppLocalizations.of(context)!;
+
   String _formatPrice(Decimal value) => _currency.format(value.toDouble());
   final noteController = TextEditingController();
   final _currency = NumberFormat.currency(
@@ -87,7 +94,7 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
     final product = state.product;
 
     return Scaffold(
-      appBar: AppAppBar(title: "Product Detail", leading: AppBackButton()),
+      appBar: AppAppBar(title: l10n.product_detail, leading: AppBackButton()),
       body: AppLoadingOverlay(
         isLoading: state.status == ProductInfoLoadStatus.loading,
         child: _buildBody(state),
@@ -108,7 +115,7 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
     }
     final product = state.product;
     if (product == null) {
-      return const Center(child: Text('Product not found'));
+      return Center(child: Text(l10n.product_not_found));
     }
 
     // One scroll view only (you had two nested ones before)
@@ -130,6 +137,7 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
           const SizedBox(height: 24),
           _buildNoteSection(),
           const SizedBox(height: 24),
+          _buildReviewSection(state),
         ],
       ),
     );
@@ -184,11 +192,11 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Note for the kitchen', style: theme.textTheme.small),
+        Text(l10n.product_note_for_kitchen, style: theme.textTheme.small),
         const SizedBox(height: 8),
         ShadTextarea(
           controller: noteController,
-          placeholder: const Text('e.g. no onions, extra spicy'),
+          placeholder: Text(l10n.product_no_onion_placeholder),
           minHeight: 80,
         ),
       ],
@@ -236,7 +244,7 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
                     setState(() => _tryToAdd = true);
                     AppToast.error(
                       context,
-                      title: 'Please choose: ${missing.join(', ')}',
+                      title: l10n.product_please_choose({missing.join(', ')}),
                     );
                     return;
                   }
@@ -248,14 +256,20 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
                   if (ok) {
                     AppToast.success(
                       context,
-                      title: 'Added $_quantity ${product.name} to your cart!',
+                      title: l10n.product_add_to_your_cart(
+                        product.name,
+                        _quantity,
+                      ),
                     );
                     context.pop();
                   } else {
-                    AppToast.error(context, title: 'Please login first!');
+                    AppToast.error(
+                      context,
+                      title: l10n.product_pls_login_first,
+                    );
                   }
                 },
-                child: Text('Add to cart · ${_formatPrice(total)}'),
+                child: Text(l10n.product_add_to_cart(_formatPrice(total))),
               ),
             ),
           ],
@@ -276,7 +290,7 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
         const SizedBox(height: 8),
         ShadSelect<String>(
           initialValue: _selectedSize(product)!.id,
-          placeholder: const Text('Select size'),
+          placeholder: Text('Select size'),
           options: [
             for (final s in sizes)
               ShadOption(
@@ -321,7 +335,9 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
             // lets the user clear an optional option
             allowDeselection: !option.isRequired,
             initialValue: _optionChoices[option.id],
-            placeholder: Text(option.isRequired ? 'Choose one' : 'None'),
+            placeholder: Text(
+              option.isRequired ? l10n.product_choose_one : l10n.product_none,
+            ),
             options: [
               for (final item in option.items)
                 ShadOption(value: item.id, child: Text(item.name)),
@@ -342,7 +358,7 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
             Padding(
               padding: const EdgeInsets.only(top: 4),
               child: Text(
-                'Please choose one',
+                l10n.product_pls_choose_one,
                 style: TextStyle(
                   color: theme.colorScheme.destructive,
                   fontSize: 12,
@@ -393,6 +409,18 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
   //     ],
   //   );
   // }
+
+  Widget _buildReviewSection(ProductDetailState state) {
+    final ready =
+        state.status == ProductInfoLoadStatus.success && state.product != null;
+
+    return ready
+        ? AppSection(
+            title: l10n.product_review,
+            child: ViewReviewWidget(productId: widget.productId),
+          )
+        : const SizedBox.shrink();
+  }
 
   CartItem buildCartItem(ProductDetailResponse product) {
     final note = noteController.text.trim();

@@ -2,9 +2,11 @@ import 'package:dio/dio.dart';
 import 'package:restaurant_app_fe/feature/user/data/dto/avatar_change_response.dart';
 import 'package:restaurant_app_fe/feature/user/data/dto/request/avatar_change_request.dart';
 import 'package:restaurant_app_fe/feature/user/data/dto/request/update_profile_request.dart';
+import 'package:restaurant_app_fe/feature/user/data/dto/staff_info.dart';
 import 'package:restaurant_app_fe/feature/user/data/dto/user_info_response.dart';
 import 'package:restaurant_app_fe/feature/user/data/repo/user_repository.dart';
 import 'package:restaurant_app_fe/share/api_response.dart';
+import 'package:restaurant_app_fe/share/page_response.dart';
 import 'package:retrofit/retrofit.dart';
 
 part 'user_api.g.dart';
@@ -14,14 +16,32 @@ abstract class UserApi {
   factory UserApi(Dio dio, {String baseUrl}) = _UserApi;
 
   @GET("/user/me")
-  Future<ApiResponse<UserInfoResponse>> getMe ();
+  Future<ApiResponse<UserInfoResponse>> getMe();
 
   @PATCH("/user/me")
-  Future<ApiResponse<UserInfoResponse>> editProfile(@Body() UpdateProfileRequest request );
+  Future<ApiResponse<UserInfoResponse>> editProfile(
+    @Body() UpdateProfileRequest request,
+  );
 
   @PATCH("/user/change-avatar")
-  Future<ApiResponse<AvatarChangeResponse>> changeAvatar(@Body() AvatarChangeRequest request);
+  Future<ApiResponse<AvatarChangeResponse>> changeAvatar(
+    @Body() AvatarChangeRequest request,
+  );
 
-  
+  @GET("/user/staff")
+  Future<ApiResponse<PageResponse<StaffInfo>>> getStaff(
+    @QUERY("status") String? status,
+    @Query("page") int page,
+    @Query("size") int size,
+  );
 
+  @PATCH("/user/staff/{id}")
+  Future<ApiResponse<StaffInfo>> updateStaff(
+    @Path("id") String id,
+    @Query("status") String? status,
+    @Query("branchId") String? branchId,
+  );
+
+  @GET("/user/staff/me")
+  Future<ApiResponse<StaffInfo>> getMyStaffInfo();
 }

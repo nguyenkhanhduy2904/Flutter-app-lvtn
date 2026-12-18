@@ -7,7 +7,7 @@ class AppInputField extends StatelessWidget {
     this.id,
     this.label,
     this.placeholder,
-    required this.controller,
+    this.controller,
     this.keyboardInputType = TextInputType.text,
     this.hideText = false,
     this.leadingIcon,
@@ -16,14 +16,14 @@ class AppInputField extends StatelessWidget {
     this.initialValue,
     this.enable = true,
     this.focusNode,
-    this.onChanged
+    this.onChanged,
   });
 
   final String? id;
   final String? label;
   final String? placeholder;
   final String? initialValue;
-  final TextEditingController controller;
+  final TextEditingController? controller;
   final TextInputType keyboardInputType;
   final bool hideText;
   final Widget? leadingIcon;
@@ -49,8 +49,6 @@ class AppInputField extends StatelessWidget {
       enabled: enable,
       focusNode: focusNode,
       onChanged: onChanged,
-
-
     );
   }
 }

@@ -16,6 +16,7 @@ abstract class BranchListState with _$BranchListState {
     @Default(1) int page,
     @Default(20) int pageSize,
     @Default(0) int totalItems,
+    @Default(1) int totalPage,
     BranchStatus? searchStatus,
     String? errorMessage,
   }) = _BranchListState;

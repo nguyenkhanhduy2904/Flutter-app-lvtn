@@ -21,6 +21,7 @@ _BranchListState _$BranchListStateFromJson(Map<String, dynamic> json) =>
       page: (json['page'] as num?)?.toInt() ?? 1,
       pageSize: (json['pageSize'] as num?)?.toInt() ?? 20,
       totalItems: (json['totalItems'] as num?)?.toInt() ?? 0,
+      totalPage: (json['totalPage'] as num?)?.toInt() ?? 1,
       searchStatus: $enumDecodeNullable(
         _$BranchStatusEnumMap,
         json['searchStatus'],
@@ -35,6 +36,7 @@ Map<String, dynamic> _$BranchListStateToJson(_BranchListState instance) =>
       'page': instance.page,
       'pageSize': instance.pageSize,
       'totalItems': instance.totalItems,
+      'totalPage': instance.totalPage,
       'searchStatus': _$BranchStatusEnumMap[instance.searchStatus],
       'errorMessage': instance.errorMessage,
     };

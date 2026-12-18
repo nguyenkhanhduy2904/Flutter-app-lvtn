@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$OrderPreviewResponse {
 
- BranchInfoResponse? get branchInfo; List<CartItemResponseDto> get items;@DecimalConverter() Decimal get subtotal;@DecimalConverter() Decimal? get deliveryFee;@DecimalConverter() Decimal? get total; List<PreviewVoucherDto?>? get previewVouchers; List<PreviewErrorDto?>? get errors; bool get readyToPlaceOrder;
+ BranchInfoResponse? get branchInfo; List<CartItemResponseDto> get items;@DecimalConverter() Decimal get subtotal;@DecimalConverter() Decimal? get deliveryFee;@DecimalConverter() Decimal? get total; PreviewVoucherDto? get orderVoucher; PreviewVoucherDto? get deliveryVoucher; List<PreviewErrorDto?>? get errors; bool get readyToPlaceOrder;
 /// Create a copy of OrderPreviewResponse
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $OrderPreviewResponseCopyWith<OrderPreviewResponse> get copyWith => _$OrderPrevi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderPreviewResponse&&(identical(other.branchInfo, branchInfo) || other.branchInfo == branchInfo)&&const DeepCollectionEquality().equals(other.items, items)&&(identical(other.subtotal, subtotal) || other.subtotal == subtotal)&&(identical(other.deliveryFee, deliveryFee) || other.deliveryFee == deliveryFee)&&(identical(other.total, total) || other.total == total)&&const DeepCollectionEquality().equals(other.previewVouchers, previewVouchers)&&const DeepCollectionEquality().equals(other.errors, errors)&&(identical(other.readyToPlaceOrder, readyToPlaceOrder) || other.readyToPlaceOrder == readyToPlaceOrder));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderPreviewResponse&&(identical(other.branchInfo, branchInfo) || other.branchInfo == branchInfo)&&const DeepCollectionEquality().equals(other.items, items)&&(identical(other.subtotal, subtotal) || other.subtotal == subtotal)&&(identical(other.deliveryFee, deliveryFee) || other.deliveryFee == deliveryFee)&&(identical(other.total, total) || other.total == total)&&(identical(other.orderVoucher, orderVoucher) || other.orderVoucher == orderVoucher)&&(identical(other.deliveryVoucher, deliveryVoucher) || other.deliveryVoucher == deliveryVoucher)&&const DeepCollectionEquality().equals(other.errors, errors)&&(identical(other.readyToPlaceOrder, readyToPlaceOrder) || other.readyToPlaceOrder == readyToPlaceOrder));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,branchInfo,const DeepCollectionEquality().hash(items),subtotal,deliveryFee,total,const DeepCollectionEquality().hash(previewVouchers),const DeepCollectionEquality().hash(errors),readyToPlaceOrder);
+int get hashCode => Object.hash(runtimeType,branchInfo,const DeepCollectionEquality().hash(items),subtotal,deliveryFee,total,orderVoucher,deliveryVoucher,const DeepCollectionEquality().hash(errors),readyToPlaceOrder);
 
 @override
 String toString() {
-  return 'OrderPreviewResponse(branchInfo: $branchInfo, items: $items, subtotal: $subtotal, deliveryFee: $deliveryFee, total: $total, previewVouchers: $previewVouchers, errors: $errors, readyToPlaceOrder: $readyToPlaceOrder)';
+  return 'OrderPreviewResponse(branchInfo: $branchInfo, items: $items, subtotal: $subtotal, deliveryFee: $deliveryFee, total: $total, orderVoucher: $orderVoucher, deliveryVoucher: $deliveryVoucher, errors: $errors, readyToPlaceOrder: $readyToPlaceOrder)';
 }
 
 
@@ -48,11 +48,11 @@ abstract mixin class $OrderPreviewResponseCopyWith<$Res>  {
   factory $OrderPreviewResponseCopyWith(OrderPreviewResponse value, $Res Function(OrderPreviewResponse) _then) = _$OrderPreviewResponseCopyWithImpl;
 @useResult
 $Res call({
- BranchInfoResponse? branchInfo, List<CartItemResponseDto> items,@DecimalConverter() Decimal subtotal,@DecimalConverter() Decimal? deliveryFee,@DecimalConverter() Decimal? total, List<PreviewVoucherDto?>? previewVouchers, List<PreviewErrorDto?>? errors, bool readyToPlaceOrder
+ BranchInfoResponse? branchInfo, List<CartItemResponseDto> items,@DecimalConverter() Decimal subtotal,@DecimalConverter() Decimal? deliveryFee,@DecimalConverter() Decimal? total, PreviewVoucherDto? orderVoucher, PreviewVoucherDto? deliveryVoucher, List<PreviewErrorDto?>? errors, bool readyToPlaceOrder
 });
 
 
-$BranchInfoResponseCopyWith<$Res>? get branchInfo;
+$BranchInfoResponseCopyWith<$Res>? get branchInfo;$PreviewVoucherDtoCopyWith<$Res>? get orderVoucher;$PreviewVoucherDtoCopyWith<$Res>? get deliveryVoucher;
 
 }
 /// @nodoc
@@ -65,15 +65,16 @@ class _$OrderPreviewResponseCopyWithImpl<$Res>
 
 /// Create a copy of OrderPreviewResponse
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? branchInfo = freezed,Object? items = null,Object? subtotal = null,Object? deliveryFee = freezed,Object? total = freezed,Object? previewVouchers = freezed,Object? errors = freezed,Object? readyToPlaceOrder = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? branchInfo = freezed,Object? items = null,Object? subtotal = null,Object? deliveryFee = freezed,Object? total = freezed,Object? orderVoucher = freezed,Object? deliveryVoucher = freezed,Object? errors = freezed,Object? readyToPlaceOrder = null,}) {
   return _then(_self.copyWith(
 branchInfo: freezed == branchInfo ? _self.branchInfo : branchInfo // ignore: cast_nullable_to_non_nullable
 as BranchInfoResponse?,items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
 as List<CartItemResponseDto>,subtotal: null == subtotal ? _self.subtotal : subtotal // ignore: cast_nullable_to_non_nullable
 as Decimal,deliveryFee: freezed == deliveryFee ? _self.deliveryFee : deliveryFee // ignore: cast_nullable_to_non_nullable
 as Decimal?,total: freezed == total ? _self.total : total // ignore: cast_nullable_to_non_nullable
-as Decimal?,previewVouchers: freezed == previewVouchers ? _self.previewVouchers : previewVouchers // ignore: cast_nullable_to_non_nullable
-as List<PreviewVoucherDto?>?,errors: freezed == errors ? _self.errors : errors // ignore: cast_nullable_to_non_nullable
+as Decimal?,orderVoucher: freezed == orderVoucher ? _self.orderVoucher : orderVoucher // ignore: cast_nullable_to_non_nullable
+as PreviewVoucherDto?,deliveryVoucher: freezed == deliveryVoucher ? _self.deliveryVoucher : deliveryVoucher // ignore: cast_nullable_to_non_nullable
+as PreviewVoucherDto?,errors: freezed == errors ? _self.errors : errors // ignore: cast_nullable_to_non_nullable
 as List<PreviewErrorDto?>?,readyToPlaceOrder: null == readyToPlaceOrder ? _self.readyToPlaceOrder : readyToPlaceOrder // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
@@ -89,6 +90,30 @@ $BranchInfoResponseCopyWith<$Res>? get branchInfo {
 
   return $BranchInfoResponseCopyWith<$Res>(_self.branchInfo!, (value) {
     return _then(_self.copyWith(branchInfo: value));
+  });
+}/// Create a copy of OrderPreviewResponse
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PreviewVoucherDtoCopyWith<$Res>? get orderVoucher {
+    if (_self.orderVoucher == null) {
+    return null;
+  }
+
+  return $PreviewVoucherDtoCopyWith<$Res>(_self.orderVoucher!, (value) {
+    return _then(_self.copyWith(orderVoucher: value));
+  });
+}/// Create a copy of OrderPreviewResponse
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PreviewVoucherDtoCopyWith<$Res>? get deliveryVoucher {
+    if (_self.deliveryVoucher == null) {
+    return null;
+  }
+
+  return $PreviewVoucherDtoCopyWith<$Res>(_self.deliveryVoucher!, (value) {
+    return _then(_self.copyWith(deliveryVoucher: value));
   });
 }
 }
@@ -172,10 +197,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( BranchInfoResponse? branchInfo,  List<CartItemResponseDto> items, @DecimalConverter()  Decimal subtotal, @DecimalConverter()  Decimal? deliveryFee, @DecimalConverter()  Decimal? total,  List<PreviewVoucherDto?>? previewVouchers,  List<PreviewErrorDto?>? errors,  bool readyToPlaceOrder)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( BranchInfoResponse? branchInfo,  List<CartItemResponseDto> items, @DecimalConverter()  Decimal subtotal, @DecimalConverter()  Decimal? deliveryFee, @DecimalConverter()  Decimal? total,  PreviewVoucherDto? orderVoucher,  PreviewVoucherDto? deliveryVoucher,  List<PreviewErrorDto?>? errors,  bool readyToPlaceOrder)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OrderPreviewResponse() when $default != null:
-return $default(_that.branchInfo,_that.items,_that.subtotal,_that.deliveryFee,_that.total,_that.previewVouchers,_that.errors,_that.readyToPlaceOrder);case _:
+return $default(_that.branchInfo,_that.items,_that.subtotal,_that.deliveryFee,_that.total,_that.orderVoucher,_that.deliveryVoucher,_that.errors,_that.readyToPlaceOrder);case _:
   return orElse();
 
 }
@@ -193,10 +218,10 @@ return $default(_that.branchInfo,_that.items,_that.subtotal,_that.deliveryFee,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( BranchInfoResponse? branchInfo,  List<CartItemResponseDto> items, @DecimalConverter()  Decimal subtotal, @DecimalConverter()  Decimal? deliveryFee, @DecimalConverter()  Decimal? total,  List<PreviewVoucherDto?>? previewVouchers,  List<PreviewErrorDto?>? errors,  bool readyToPlaceOrder)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( BranchInfoResponse? branchInfo,  List<CartItemResponseDto> items, @DecimalConverter()  Decimal subtotal, @DecimalConverter()  Decimal? deliveryFee, @DecimalConverter()  Decimal? total,  PreviewVoucherDto? orderVoucher,  PreviewVoucherDto? deliveryVoucher,  List<PreviewErrorDto?>? errors,  bool readyToPlaceOrder)  $default,) {final _that = this;
 switch (_that) {
 case _OrderPreviewResponse():
-return $default(_that.branchInfo,_that.items,_that.subtotal,_that.deliveryFee,_that.total,_that.previewVouchers,_that.errors,_that.readyToPlaceOrder);case _:
+return $default(_that.branchInfo,_that.items,_that.subtotal,_that.deliveryFee,_that.total,_that.orderVoucher,_that.deliveryVoucher,_that.errors,_that.readyToPlaceOrder);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -213,10 +238,10 @@ return $default(_that.branchInfo,_that.items,_that.subtotal,_that.deliveryFee,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( BranchInfoResponse? branchInfo,  List<CartItemResponseDto> items, @DecimalConverter()  Decimal subtotal, @DecimalConverter()  Decimal? deliveryFee, @DecimalConverter()  Decimal? total,  List<PreviewVoucherDto?>? previewVouchers,  List<PreviewErrorDto?>? errors,  bool readyToPlaceOrder)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( BranchInfoResponse? branchInfo,  List<CartItemResponseDto> items, @DecimalConverter()  Decimal subtotal, @DecimalConverter()  Decimal? deliveryFee, @DecimalConverter()  Decimal? total,  PreviewVoucherDto? orderVoucher,  PreviewVoucherDto? deliveryVoucher,  List<PreviewErrorDto?>? errors,  bool readyToPlaceOrder)?  $default,) {final _that = this;
 switch (_that) {
 case _OrderPreviewResponse() when $default != null:
-return $default(_that.branchInfo,_that.items,_that.subtotal,_that.deliveryFee,_that.total,_that.previewVouchers,_that.errors,_that.readyToPlaceOrder);case _:
+return $default(_that.branchInfo,_that.items,_that.subtotal,_that.deliveryFee,_that.total,_that.orderVoucher,_that.deliveryVoucher,_that.errors,_that.readyToPlaceOrder);case _:
   return null;
 
 }
@@ -228,7 +253,7 @@ return $default(_that.branchInfo,_that.items,_that.subtotal,_that.deliveryFee,_t
 @JsonSerializable()
 
 class _OrderPreviewResponse implements OrderPreviewResponse {
-  const _OrderPreviewResponse({this.branchInfo, required final  List<CartItemResponseDto> items, @DecimalConverter() required this.subtotal, @DecimalConverter() this.deliveryFee, @DecimalConverter() this.total, final  List<PreviewVoucherDto?>? previewVouchers, final  List<PreviewErrorDto?>? errors, required this.readyToPlaceOrder}): _items = items,_previewVouchers = previewVouchers,_errors = errors;
+  const _OrderPreviewResponse({this.branchInfo, required final  List<CartItemResponseDto> items, @DecimalConverter() required this.subtotal, @DecimalConverter() this.deliveryFee, @DecimalConverter() this.total, this.orderVoucher, this.deliveryVoucher, final  List<PreviewErrorDto?>? errors, required this.readyToPlaceOrder}): _items = items,_errors = errors;
   factory _OrderPreviewResponse.fromJson(Map<String, dynamic> json) => _$OrderPreviewResponseFromJson(json);
 
 @override final  BranchInfoResponse? branchInfo;
@@ -242,15 +267,8 @@ class _OrderPreviewResponse implements OrderPreviewResponse {
 @override@DecimalConverter() final  Decimal subtotal;
 @override@DecimalConverter() final  Decimal? deliveryFee;
 @override@DecimalConverter() final  Decimal? total;
- final  List<PreviewVoucherDto?>? _previewVouchers;
-@override List<PreviewVoucherDto?>? get previewVouchers {
-  final value = _previewVouchers;
-  if (value == null) return null;
-  if (_previewVouchers is EqualUnmodifiableListView) return _previewVouchers;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(value);
-}
-
+@override final  PreviewVoucherDto? orderVoucher;
+@override final  PreviewVoucherDto? deliveryVoucher;
  final  List<PreviewErrorDto?>? _errors;
 @override List<PreviewErrorDto?>? get errors {
   final value = _errors;
@@ -275,16 +293,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderPreviewResponse&&(identical(other.branchInfo, branchInfo) || other.branchInfo == branchInfo)&&const DeepCollectionEquality().equals(other._items, _items)&&(identical(other.subtotal, subtotal) || other.subtotal == subtotal)&&(identical(other.deliveryFee, deliveryFee) || other.deliveryFee == deliveryFee)&&(identical(other.total, total) || other.total == total)&&const DeepCollectionEquality().equals(other._previewVouchers, _previewVouchers)&&const DeepCollectionEquality().equals(other._errors, _errors)&&(identical(other.readyToPlaceOrder, readyToPlaceOrder) || other.readyToPlaceOrder == readyToPlaceOrder));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderPreviewResponse&&(identical(other.branchInfo, branchInfo) || other.branchInfo == branchInfo)&&const DeepCollectionEquality().equals(other._items, _items)&&(identical(other.subtotal, subtotal) || other.subtotal == subtotal)&&(identical(other.deliveryFee, deliveryFee) || other.deliveryFee == deliveryFee)&&(identical(other.total, total) || other.total == total)&&(identical(other.orderVoucher, orderVoucher) || other.orderVoucher == orderVoucher)&&(identical(other.deliveryVoucher, deliveryVoucher) || other.deliveryVoucher == deliveryVoucher)&&const DeepCollectionEquality().equals(other._errors, _errors)&&(identical(other.readyToPlaceOrder, readyToPlaceOrder) || other.readyToPlaceOrder == readyToPlaceOrder));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,branchInfo,const DeepCollectionEquality().hash(_items),subtotal,deliveryFee,total,const DeepCollectionEquality().hash(_previewVouchers),const DeepCollectionEquality().hash(_errors),readyToPlaceOrder);
+int get hashCode => Object.hash(runtimeType,branchInfo,const DeepCollectionEquality().hash(_items),subtotal,deliveryFee,total,orderVoucher,deliveryVoucher,const DeepCollectionEquality().hash(_errors),readyToPlaceOrder);
 
 @override
 String toString() {
-  return 'OrderPreviewResponse(branchInfo: $branchInfo, items: $items, subtotal: $subtotal, deliveryFee: $deliveryFee, total: $total, previewVouchers: $previewVouchers, errors: $errors, readyToPlaceOrder: $readyToPlaceOrder)';
+  return 'OrderPreviewResponse(branchInfo: $branchInfo, items: $items, subtotal: $subtotal, deliveryFee: $deliveryFee, total: $total, orderVoucher: $orderVoucher, deliveryVoucher: $deliveryVoucher, errors: $errors, readyToPlaceOrder: $readyToPlaceOrder)';
 }
 
 
@@ -295,11 +313,11 @@ abstract mixin class _$OrderPreviewResponseCopyWith<$Res> implements $OrderPrevi
   factory _$OrderPreviewResponseCopyWith(_OrderPreviewResponse value, $Res Function(_OrderPreviewResponse) _then) = __$OrderPreviewResponseCopyWithImpl;
 @override @useResult
 $Res call({
- BranchInfoResponse? branchInfo, List<CartItemResponseDto> items,@DecimalConverter() Decimal subtotal,@DecimalConverter() Decimal? deliveryFee,@DecimalConverter() Decimal? total, List<PreviewVoucherDto?>? previewVouchers, List<PreviewErrorDto?>? errors, bool readyToPlaceOrder
+ BranchInfoResponse? branchInfo, List<CartItemResponseDto> items,@DecimalConverter() Decimal subtotal,@DecimalConverter() Decimal? deliveryFee,@DecimalConverter() Decimal? total, PreviewVoucherDto? orderVoucher, PreviewVoucherDto? deliveryVoucher, List<PreviewErrorDto?>? errors, bool readyToPlaceOrder
 });
 
 
-@override $BranchInfoResponseCopyWith<$Res>? get branchInfo;
+@override $BranchInfoResponseCopyWith<$Res>? get branchInfo;@override $PreviewVoucherDtoCopyWith<$Res>? get orderVoucher;@override $PreviewVoucherDtoCopyWith<$Res>? get deliveryVoucher;
 
 }
 /// @nodoc
@@ -312,15 +330,16 @@ class __$OrderPreviewResponseCopyWithImpl<$Res>
 
 /// Create a copy of OrderPreviewResponse
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? branchInfo = freezed,Object? items = null,Object? subtotal = null,Object? deliveryFee = freezed,Object? total = freezed,Object? previewVouchers = freezed,Object? errors = freezed,Object? readyToPlaceOrder = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? branchInfo = freezed,Object? items = null,Object? subtotal = null,Object? deliveryFee = freezed,Object? total = freezed,Object? orderVoucher = freezed,Object? deliveryVoucher = freezed,Object? errors = freezed,Object? readyToPlaceOrder = null,}) {
   return _then(_OrderPreviewResponse(
 branchInfo: freezed == branchInfo ? _self.branchInfo : branchInfo // ignore: cast_nullable_to_non_nullable
 as BranchInfoResponse?,items: null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
 as List<CartItemResponseDto>,subtotal: null == subtotal ? _self.subtotal : subtotal // ignore: cast_nullable_to_non_nullable
 as Decimal,deliveryFee: freezed == deliveryFee ? _self.deliveryFee : deliveryFee // ignore: cast_nullable_to_non_nullable
 as Decimal?,total: freezed == total ? _self.total : total // ignore: cast_nullable_to_non_nullable
-as Decimal?,previewVouchers: freezed == previewVouchers ? _self._previewVouchers : previewVouchers // ignore: cast_nullable_to_non_nullable
-as List<PreviewVoucherDto?>?,errors: freezed == errors ? _self._errors : errors // ignore: cast_nullable_to_non_nullable
+as Decimal?,orderVoucher: freezed == orderVoucher ? _self.orderVoucher : orderVoucher // ignore: cast_nullable_to_non_nullable
+as PreviewVoucherDto?,deliveryVoucher: freezed == deliveryVoucher ? _self.deliveryVoucher : deliveryVoucher // ignore: cast_nullable_to_non_nullable
+as PreviewVoucherDto?,errors: freezed == errors ? _self._errors : errors // ignore: cast_nullable_to_non_nullable
 as List<PreviewErrorDto?>?,readyToPlaceOrder: null == readyToPlaceOrder ? _self.readyToPlaceOrder : readyToPlaceOrder // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
@@ -337,6 +356,30 @@ $BranchInfoResponseCopyWith<$Res>? get branchInfo {
 
   return $BranchInfoResponseCopyWith<$Res>(_self.branchInfo!, (value) {
     return _then(_self.copyWith(branchInfo: value));
+  });
+}/// Create a copy of OrderPreviewResponse
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PreviewVoucherDtoCopyWith<$Res>? get orderVoucher {
+    if (_self.orderVoucher == null) {
+    return null;
+  }
+
+  return $PreviewVoucherDtoCopyWith<$Res>(_self.orderVoucher!, (value) {
+    return _then(_self.copyWith(orderVoucher: value));
+  });
+}/// Create a copy of OrderPreviewResponse
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PreviewVoucherDtoCopyWith<$Res>? get deliveryVoucher {
+    if (_self.deliveryVoucher == null) {
+    return null;
+  }
+
+  return $PreviewVoucherDtoCopyWith<$Res>(_self.deliveryVoucher!, (value) {
+    return _then(_self.copyWith(deliveryVoucher: value));
   });
 }
 }

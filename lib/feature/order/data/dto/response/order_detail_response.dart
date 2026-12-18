@@ -3,6 +3,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:restaurant_app_fe/feature/order/data/dto/response/order2_item_dto.dart';
 import 'package:restaurant_app_fe/feature/order/data/dto/response/payment_dto.dart';
 import 'package:restaurant_app_fe/feature/order/data/order_enum.dart';
+import 'package:restaurant_app_fe/feature/voucher/data/dto/response/voucher_response.dart';
 import 'package:restaurant_app_fe/share/converter/decimal_converter.dart';
 import 'package:restaurant_app_fe/share/converter/utc_date_time_converter.dart';
 
@@ -18,7 +19,7 @@ abstract class OrderDetailResponse with _$OrderDetailResponse {
     @DecimalConverter() required Decimal priceBeforeDiscount,
     required int totalItemCount,
     required OrderStatus status,
-    required String address,
+    required String? address,
     required double longitude,
     required double latitude,
     @UtcDateTimeConverter() required DateTime createdAt,
@@ -27,8 +28,8 @@ abstract class OrderDetailResponse with _$OrderDetailResponse {
     @DecimalConverter() required Decimal deliveryFee,
     @DecimalConverter() required Decimal deliveryDiscount,
     @DecimalConverter() required Decimal orderDiscount,
-    @Default([]) List<String> userOrderVoucherId,
-    @Default([]) List<String> deliveryVoucherId,
+    VoucherResponse? userOrderVoucher,
+    VoucherResponse? deliveryVoucher,
     @DecimalConverter() required Decimal finalPrice,
     required PaymentDto paymentDto,
     @Default([]) List<Order2ItemDto> items,

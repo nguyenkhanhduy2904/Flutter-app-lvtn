@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:restaurant_app_fe/feature/auth/presentation/state/auth_state.dart';
 import 'package:restaurant_app_fe/feature/auth/presentation/vm/auth_view_model.dart';
 import 'package:restaurant_app_fe/feature/user/presentation/view_page/change_avatar_dialog.dart';
+import 'package:restaurant_app_fe/l10n/app_localizations.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_app_bar.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_avatar.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_button.dart';
@@ -19,11 +20,13 @@ class ProfilePage extends ConsumerStatefulWidget {
 }
 
 class _ProfilePageState extends ConsumerState<ProfilePage> {
+  AppLocalizations get l10n => AppLocalizations.of(context)!;
+
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(authViewModelProvider);
     return Scaffold(
-      appBar: AppAppBar(title: "My Profile"),
+      appBar: AppAppBar(title: l10n.user_profile),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -103,22 +106,24 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
         children: [
           _buildOptionItem(
             icon: Icons.maps_home_work_outlined,
-            label: 'Addresses',
+            label: l10n.user_address,
             onPressed: () {},
           ),
           _buildOptionItem(
             icon: Icons.language,
-            label: 'Language',
-            onPressed: () {},
+            label: l10n.user_language,
+            onPressed: () {
+              context.push("/language-setting");
+            },
           ),
           _buildOptionItem(
             icon: Icons.brush_outlined,
-            label: 'Theme',
+            label: l10n.user_theme,
             onPressed: () {},
           ),
           _buildOptionItem(
             icon: Icons.logout,
-            label: 'Log out',
+            label: l10n.user_logout,
             color: Colors.red,
             showChevron: false,
             onPressed: () {

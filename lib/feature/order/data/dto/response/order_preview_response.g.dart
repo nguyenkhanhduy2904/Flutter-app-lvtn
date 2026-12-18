@@ -24,13 +24,16 @@ _OrderPreviewResponse _$OrderPreviewResponseFromJson(
     json['total'],
     const DecimalConverter().fromJson,
   ),
-  previewVouchers: (json['previewVouchers'] as List<dynamic>?)
-      ?.map(
-        (e) => e == null
-            ? null
-            : PreviewVoucherDto.fromJson(e as Map<String, dynamic>),
-      )
-      .toList(),
+  orderVoucher: json['orderVoucher'] == null
+      ? null
+      : PreviewVoucherDto.fromJson(
+          json['orderVoucher'] as Map<String, dynamic>,
+        ),
+  deliveryVoucher: json['deliveryVoucher'] == null
+      ? null
+      : PreviewVoucherDto.fromJson(
+          json['deliveryVoucher'] as Map<String, dynamic>,
+        ),
   errors: (json['errors'] as List<dynamic>?)
       ?.map(
         (e) => e == null
@@ -55,7 +58,8 @@ Map<String, dynamic> _$OrderPreviewResponseToJson(
     instance.total,
     const DecimalConverter().toJson,
   ),
-  'previewVouchers': instance.previewVouchers,
+  'orderVoucher': instance.orderVoucher,
+  'deliveryVoucher': instance.deliveryVoucher,
   'errors': instance.errors,
   'readyToPlaceOrder': instance.readyToPlaceOrder,
 };

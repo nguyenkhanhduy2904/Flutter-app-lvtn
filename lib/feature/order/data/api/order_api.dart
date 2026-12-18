@@ -33,8 +33,33 @@ abstract class OrderApi {
     @Query("page") int page,
     @Query("size") int size,
   );
+
+  @GET("/order2/orders/branch/{id}")
+  Future<ApiResponse<PageResponse<OrderSummaryResponse>>> getBranchOrders(
+    @Query("statuses") List<String>? status,
+    @Path("id") String id,
+    @Query("page") int page,
+    @Query("size") int size,
+  );
+
   @GET("/order2/{id}")
-  Future<ApiResponse<OrderDetailResponse>> getOrderDetail(
+  Future<ApiResponse<OrderDetailResponse>> getMyOrderDetail(
     @Path("id") String id,
   );
+
+  @GET("/order2/staff/{id}")
+  Future<ApiResponse<OrderDetailResponse>> getStaffOrderDetail(
+    @Path("id") String id,
+  );
+
+  @PATCH("/order2/{id}/status/{status}")
+  Future<ApiResponse<OrderDetailResponse>> changeOrderStatus(
+    @Path("id") String id,
+    @Path("status") String status
+  );
+
+
+
+  @GET("/order2/{id}/cancel")
+  Future<ApiResponse<OrderDetailResponse>> cancelOrder(@Path("id") String id);
 }

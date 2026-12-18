@@ -7,6 +7,7 @@ import 'package:restaurant_app_fe/feature/order/data/dto/request/order_create_re
 import 'package:restaurant_app_fe/feature/order/data/dto/request/order_preview_request.dart';
 import 'package:restaurant_app_fe/feature/order/data/repo/order_repository.dart';
 import 'package:restaurant_app_fe/feature/order/presentation/state/order_preview_state.dart';
+import 'package:restaurant_app_fe/feature/voucher/data/dto/response/voucher_response.dart';
 import 'package:restaurant_app_fe/share/model/address.dart';
 
 final orderPreviewViewModelProvider =
@@ -124,6 +125,22 @@ class OrderPreviewViewModel extends Notifier<OrderPreviewState> {
     debugPrint("Update preview called");
 
     await previewOrder(request);
+  }
+
+  void updateVouchers(
+    VoucherResponse? orderVoucher,
+    VoucherResponse? deliveryVoucher,
+  ) {
+    final request = state.request;
+    if (request == null) return;
+
+    final updated = request.copyWith(
+      userOrderVoucherId: orderVoucher?.userVoucherId,
+      userDeliveryVoucherId: deliveryVoucher?.userVoucherId,
+    );
+
+    _updateRequest(updated);
+    
   }
 
   Future<void> sendCreateOrder(OrderCreateRequest request) async {

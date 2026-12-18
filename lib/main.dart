@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:restaurant_app_fe/feature/auth/presentation/vm/auth_view_model.dart';
+import 'package:restaurant_app_fe/l10n/app_localizations.dart';
+import 'package:restaurant_app_fe/share/provider/app_locale_provider.dart';
 import 'package:restaurant_app_fe/share/router/app_router.dart';
 import 'package:restaurant_app_fe/share/shared_pref/shared_preferences_provider.dart';
 
@@ -18,14 +21,33 @@ Future<void> main() async {
   );
 }
 
-class RestaurantAppFE extends ConsumerWidget {
+class RestaurantAppFE extends ConsumerStatefulWidget {
   const RestaurantAppFE({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<RestaurantAppFE> createState() => _RestaurantAppFEState();
+}
+
+class _RestaurantAppFEState extends ConsumerState<RestaurantAppFE> {
+  @override
+  void initState() {
+    super.initState();
+
+    Future.microtask(() {
+      ref.read(authViewModelProvider.notifier).restoreSession();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final appRouter = ref.watch(appRouterProvider);
+    final locale = ref.watch(appLocaleProvider);
+
     return ShadApp.router(
-      routerConfig: appRouter, // your existing GoRouter
+      routerConfig: appRouter,
+      locale: locale,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
       theme: ShadThemeData(
         brightness: Brightness.light,
         colorScheme: const ShadSlateColorScheme.light(),
@@ -34,9 +56,7 @@ class RestaurantAppFE extends ConsumerWidget {
         brightness: Brightness.dark,
         colorScheme: const ShadSlateColorScheme.dark(),
       ),
-      builder: (context, child) {
-        return ShadToaster(child: child!);
-      },
+      builder: (context, child) => ShadToaster(child: child!),
     );
   }
 }

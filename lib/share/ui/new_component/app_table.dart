@@ -11,11 +11,13 @@ class AppTable<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (items.isEmpty) {
-    return const Center(
-      child: Text('No data available'),
-    );
-  }
+      return const Center(child: Text('No data available'));
+    }
     return ShadTable.list(
+      columnSpanExtent: (index) {
+        final width = columns[index].width;
+        return FixedTableSpanExtent(width ?? 100);
+      },
       header: columns.map((column) {
         return ShadTableCell.header(child: Text(column.title));
       }).toList(),

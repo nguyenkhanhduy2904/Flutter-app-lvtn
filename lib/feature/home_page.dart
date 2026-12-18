@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:restaurant_app_fe/l10n/app_localizations.dart';
 
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
@@ -109,6 +110,20 @@ class _HomePageState extends ConsumerState<HomePage> {
               },
               child: Text("Go to product manage ->"),
             ),
+            TextButton(
+              onPressed: () {
+                context.push('/voucher-create');
+              },
+              child: Text("Go to voucher create ->"),
+            ),
+            TextButton(
+              onPressed: () {
+                context.push('/managing-branch-order');
+              },
+              child: Text("Go to managing branch order ->"),
+            ),
+            
+
           ],
         ),
       ),

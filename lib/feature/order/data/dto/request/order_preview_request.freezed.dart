@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$OrderPreviewRequest {
 
- String? get branchId; String? get address; String? get phone; String? get contactName; double? get longitude; double? get latitude; List<String?> get userVoucherId; List<CartItemRequestDto> get items;
+ String? get branchId; String? get address; String? get phone; String? get contactName; double? get longitude; double? get latitude; String? get userOrderVoucherId; String? get userDeliveryVoucherId; List<CartItemRequestDto> get items;
 /// Create a copy of OrderPreviewRequest
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $OrderPreviewRequestCopyWith<OrderPreviewRequest> get copyWith => _$OrderPreview
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderPreviewRequest&&(identical(other.branchId, branchId) || other.branchId == branchId)&&(identical(other.address, address) || other.address == address)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.contactName, contactName) || other.contactName == contactName)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&const DeepCollectionEquality().equals(other.userVoucherId, userVoucherId)&&const DeepCollectionEquality().equals(other.items, items));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderPreviewRequest&&(identical(other.branchId, branchId) || other.branchId == branchId)&&(identical(other.address, address) || other.address == address)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.contactName, contactName) || other.contactName == contactName)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.userOrderVoucherId, userOrderVoucherId) || other.userOrderVoucherId == userOrderVoucherId)&&(identical(other.userDeliveryVoucherId, userDeliveryVoucherId) || other.userDeliveryVoucherId == userDeliveryVoucherId)&&const DeepCollectionEquality().equals(other.items, items));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,branchId,address,phone,contactName,longitude,latitude,const DeepCollectionEquality().hash(userVoucherId),const DeepCollectionEquality().hash(items));
+int get hashCode => Object.hash(runtimeType,branchId,address,phone,contactName,longitude,latitude,userOrderVoucherId,userDeliveryVoucherId,const DeepCollectionEquality().hash(items));
 
 @override
 String toString() {
-  return 'OrderPreviewRequest(branchId: $branchId, address: $address, phone: $phone, contactName: $contactName, longitude: $longitude, latitude: $latitude, userVoucherId: $userVoucherId, items: $items)';
+  return 'OrderPreviewRequest(branchId: $branchId, address: $address, phone: $phone, contactName: $contactName, longitude: $longitude, latitude: $latitude, userOrderVoucherId: $userOrderVoucherId, userDeliveryVoucherId: $userDeliveryVoucherId, items: $items)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $OrderPreviewRequestCopyWith<$Res>  {
   factory $OrderPreviewRequestCopyWith(OrderPreviewRequest value, $Res Function(OrderPreviewRequest) _then) = _$OrderPreviewRequestCopyWithImpl;
 @useResult
 $Res call({
- String? branchId, String? address, String? phone, String? contactName, double? longitude, double? latitude, List<String?> userVoucherId, List<CartItemRequestDto> items
+ String? branchId, String? address, String? phone, String? contactName, double? longitude, double? latitude, String? userOrderVoucherId, String? userDeliveryVoucherId, List<CartItemRequestDto> items
 });
 
 
@@ -65,7 +65,7 @@ class _$OrderPreviewRequestCopyWithImpl<$Res>
 
 /// Create a copy of OrderPreviewRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? branchId = freezed,Object? address = freezed,Object? phone = freezed,Object? contactName = freezed,Object? longitude = freezed,Object? latitude = freezed,Object? userVoucherId = null,Object? items = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? branchId = freezed,Object? address = freezed,Object? phone = freezed,Object? contactName = freezed,Object? longitude = freezed,Object? latitude = freezed,Object? userOrderVoucherId = freezed,Object? userDeliveryVoucherId = freezed,Object? items = null,}) {
   return _then(_self.copyWith(
 branchId: freezed == branchId ? _self.branchId : branchId // ignore: cast_nullable_to_non_nullable
 as String?,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
@@ -73,8 +73,9 @@ as String?,phone: freezed == phone ? _self.phone : phone // ignore: cast_nullabl
 as String?,contactName: freezed == contactName ? _self.contactName : contactName // ignore: cast_nullable_to_non_nullable
 as String?,longitude: freezed == longitude ? _self.longitude : longitude // ignore: cast_nullable_to_non_nullable
 as double?,latitude: freezed == latitude ? _self.latitude : latitude // ignore: cast_nullable_to_non_nullable
-as double?,userVoucherId: null == userVoucherId ? _self.userVoucherId : userVoucherId // ignore: cast_nullable_to_non_nullable
-as List<String?>,items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
+as double?,userOrderVoucherId: freezed == userOrderVoucherId ? _self.userOrderVoucherId : userOrderVoucherId // ignore: cast_nullable_to_non_nullable
+as String?,userDeliveryVoucherId: freezed == userDeliveryVoucherId ? _self.userDeliveryVoucherId : userDeliveryVoucherId // ignore: cast_nullable_to_non_nullable
+as String?,items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
 as List<CartItemRequestDto>,
   ));
 }
@@ -160,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? branchId,  String? address,  String? phone,  String? contactName,  double? longitude,  double? latitude,  List<String?> userVoucherId,  List<CartItemRequestDto> items)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? branchId,  String? address,  String? phone,  String? contactName,  double? longitude,  double? latitude,  String? userOrderVoucherId,  String? userDeliveryVoucherId,  List<CartItemRequestDto> items)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OrderPreviewRequest() when $default != null:
-return $default(_that.branchId,_that.address,_that.phone,_that.contactName,_that.longitude,_that.latitude,_that.userVoucherId,_that.items);case _:
+return $default(_that.branchId,_that.address,_that.phone,_that.contactName,_that.longitude,_that.latitude,_that.userOrderVoucherId,_that.userDeliveryVoucherId,_that.items);case _:
   return orElse();
 
 }
@@ -181,10 +182,10 @@ return $default(_that.branchId,_that.address,_that.phone,_that.contactName,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? branchId,  String? address,  String? phone,  String? contactName,  double? longitude,  double? latitude,  List<String?> userVoucherId,  List<CartItemRequestDto> items)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? branchId,  String? address,  String? phone,  String? contactName,  double? longitude,  double? latitude,  String? userOrderVoucherId,  String? userDeliveryVoucherId,  List<CartItemRequestDto> items)  $default,) {final _that = this;
 switch (_that) {
 case _OrderPreviewRequest():
-return $default(_that.branchId,_that.address,_that.phone,_that.contactName,_that.longitude,_that.latitude,_that.userVoucherId,_that.items);case _:
+return $default(_that.branchId,_that.address,_that.phone,_that.contactName,_that.longitude,_that.latitude,_that.userOrderVoucherId,_that.userDeliveryVoucherId,_that.items);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -201,10 +202,10 @@ return $default(_that.branchId,_that.address,_that.phone,_that.contactName,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? branchId,  String? address,  String? phone,  String? contactName,  double? longitude,  double? latitude,  List<String?> userVoucherId,  List<CartItemRequestDto> items)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? branchId,  String? address,  String? phone,  String? contactName,  double? longitude,  double? latitude,  String? userOrderVoucherId,  String? userDeliveryVoucherId,  List<CartItemRequestDto> items)?  $default,) {final _that = this;
 switch (_that) {
 case _OrderPreviewRequest() when $default != null:
-return $default(_that.branchId,_that.address,_that.phone,_that.contactName,_that.longitude,_that.latitude,_that.userVoucherId,_that.items);case _:
+return $default(_that.branchId,_that.address,_that.phone,_that.contactName,_that.longitude,_that.latitude,_that.userOrderVoucherId,_that.userDeliveryVoucherId,_that.items);case _:
   return null;
 
 }
@@ -216,7 +217,7 @@ return $default(_that.branchId,_that.address,_that.phone,_that.contactName,_that
 @JsonSerializable()
 
 class _OrderPreviewRequest implements OrderPreviewRequest {
-  const _OrderPreviewRequest({this.branchId, this.address, this.phone, this.contactName, this.longitude, this.latitude, required final  List<String?> userVoucherId, required final  List<CartItemRequestDto> items}): _userVoucherId = userVoucherId,_items = items;
+  const _OrderPreviewRequest({this.branchId, this.address, this.phone, this.contactName, this.longitude, this.latitude, required this.userOrderVoucherId, required this.userDeliveryVoucherId, required final  List<CartItemRequestDto> items}): _items = items;
   factory _OrderPreviewRequest.fromJson(Map<String, dynamic> json) => _$OrderPreviewRequestFromJson(json);
 
 @override final  String? branchId;
@@ -225,13 +226,8 @@ class _OrderPreviewRequest implements OrderPreviewRequest {
 @override final  String? contactName;
 @override final  double? longitude;
 @override final  double? latitude;
- final  List<String?> _userVoucherId;
-@override List<String?> get userVoucherId {
-  if (_userVoucherId is EqualUnmodifiableListView) return _userVoucherId;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_userVoucherId);
-}
-
+@override final  String? userOrderVoucherId;
+@override final  String? userDeliveryVoucherId;
  final  List<CartItemRequestDto> _items;
 @override List<CartItemRequestDto> get items {
   if (_items is EqualUnmodifiableListView) return _items;
@@ -253,16 +249,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderPreviewRequest&&(identical(other.branchId, branchId) || other.branchId == branchId)&&(identical(other.address, address) || other.address == address)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.contactName, contactName) || other.contactName == contactName)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&const DeepCollectionEquality().equals(other._userVoucherId, _userVoucherId)&&const DeepCollectionEquality().equals(other._items, _items));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderPreviewRequest&&(identical(other.branchId, branchId) || other.branchId == branchId)&&(identical(other.address, address) || other.address == address)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.contactName, contactName) || other.contactName == contactName)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.userOrderVoucherId, userOrderVoucherId) || other.userOrderVoucherId == userOrderVoucherId)&&(identical(other.userDeliveryVoucherId, userDeliveryVoucherId) || other.userDeliveryVoucherId == userDeliveryVoucherId)&&const DeepCollectionEquality().equals(other._items, _items));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,branchId,address,phone,contactName,longitude,latitude,const DeepCollectionEquality().hash(_userVoucherId),const DeepCollectionEquality().hash(_items));
+int get hashCode => Object.hash(runtimeType,branchId,address,phone,contactName,longitude,latitude,userOrderVoucherId,userDeliveryVoucherId,const DeepCollectionEquality().hash(_items));
 
 @override
 String toString() {
-  return 'OrderPreviewRequest(branchId: $branchId, address: $address, phone: $phone, contactName: $contactName, longitude: $longitude, latitude: $latitude, userVoucherId: $userVoucherId, items: $items)';
+  return 'OrderPreviewRequest(branchId: $branchId, address: $address, phone: $phone, contactName: $contactName, longitude: $longitude, latitude: $latitude, userOrderVoucherId: $userOrderVoucherId, userDeliveryVoucherId: $userDeliveryVoucherId, items: $items)';
 }
 
 
@@ -273,7 +269,7 @@ abstract mixin class _$OrderPreviewRequestCopyWith<$Res> implements $OrderPrevie
   factory _$OrderPreviewRequestCopyWith(_OrderPreviewRequest value, $Res Function(_OrderPreviewRequest) _then) = __$OrderPreviewRequestCopyWithImpl;
 @override @useResult
 $Res call({
- String? branchId, String? address, String? phone, String? contactName, double? longitude, double? latitude, List<String?> userVoucherId, List<CartItemRequestDto> items
+ String? branchId, String? address, String? phone, String? contactName, double? longitude, double? latitude, String? userOrderVoucherId, String? userDeliveryVoucherId, List<CartItemRequestDto> items
 });
 
 
@@ -290,7 +286,7 @@ class __$OrderPreviewRequestCopyWithImpl<$Res>
 
 /// Create a copy of OrderPreviewRequest
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? branchId = freezed,Object? address = freezed,Object? phone = freezed,Object? contactName = freezed,Object? longitude = freezed,Object? latitude = freezed,Object? userVoucherId = null,Object? items = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? branchId = freezed,Object? address = freezed,Object? phone = freezed,Object? contactName = freezed,Object? longitude = freezed,Object? latitude = freezed,Object? userOrderVoucherId = freezed,Object? userDeliveryVoucherId = freezed,Object? items = null,}) {
   return _then(_OrderPreviewRequest(
 branchId: freezed == branchId ? _self.branchId : branchId // ignore: cast_nullable_to_non_nullable
 as String?,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
@@ -298,8 +294,9 @@ as String?,phone: freezed == phone ? _self.phone : phone // ignore: cast_nullabl
 as String?,contactName: freezed == contactName ? _self.contactName : contactName // ignore: cast_nullable_to_non_nullable
 as String?,longitude: freezed == longitude ? _self.longitude : longitude // ignore: cast_nullable_to_non_nullable
 as double?,latitude: freezed == latitude ? _self.latitude : latitude // ignore: cast_nullable_to_non_nullable
-as double?,userVoucherId: null == userVoucherId ? _self._userVoucherId : userVoucherId // ignore: cast_nullable_to_non_nullable
-as List<String?>,items: null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
+as double?,userOrderVoucherId: freezed == userOrderVoucherId ? _self.userOrderVoucherId : userOrderVoucherId // ignore: cast_nullable_to_non_nullable
+as String?,userDeliveryVoucherId: freezed == userDeliveryVoucherId ? _self.userDeliveryVoucherId : userDeliveryVoucherId // ignore: cast_nullable_to_non_nullable
+as String?,items: null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
 as List<CartItemRequestDto>,
   ));
 }

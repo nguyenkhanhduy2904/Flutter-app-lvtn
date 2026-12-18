@@ -5,8 +5,10 @@ import 'package:restaurant_app_fe/feature/user/data/dto/avatar_change_response.d
 import 'package:restaurant_app_fe/feature/user/data/dto/profile_enum.dart';
 import 'package:restaurant_app_fe/feature/user/data/dto/request/avatar_change_request.dart';
 import 'package:restaurant_app_fe/feature/user/data/dto/request/update_profile_request.dart';
+import 'package:restaurant_app_fe/feature/user/data/dto/staff_info.dart';
 import 'package:restaurant_app_fe/feature/user/data/dto/user_info_response.dart';
 import 'package:restaurant_app_fe/share/api_response.dart';
+import 'package:restaurant_app_fe/share/page_response.dart';
 
 final userRepositoryProvider = Provider<UserRepository>((ref) {
   return UserRepository(UserApi(ref.watch(interceptorDioProvider)));
@@ -21,7 +23,9 @@ class UserRepository {
     return _userApi.getMe();
   }
 
-  Future<ApiResponse<AvatarChangeResponse>> changeAvatar({required String uploadId}) {
+  Future<ApiResponse<AvatarChangeResponse>> changeAvatar({
+    required String uploadId,
+  }) {
     return _userApi.changeAvatar(AvatarChangeRequest(uploadId: uploadId));
   }
 
@@ -37,5 +41,25 @@ class UserRepository {
         gender: gender,
       ),
     );
+  }
+
+  Future<ApiResponse<PageResponse<StaffInfo>>> getStaff(
+    String? status,
+    int page,
+    int size,
+  ) {
+    return _userApi.getStaff(status, page, size);
+  }
+
+  Future<ApiResponse<StaffInfo>> updateStaff(
+    String id, {
+    String? status,
+    String? branchId,
+  }) {
+    return _userApi.updateStaff(id, status, branchId);
+  }
+
+  Future<ApiResponse<StaffInfo>> getMyStaffInfo() {
+    return _userApi.getMyStaffInfo();
   }
 }

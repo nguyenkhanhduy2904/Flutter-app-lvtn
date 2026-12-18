@@ -12,6 +12,7 @@ class AppSingleSelect<T> extends StatelessWidget {
     this.initialValue,
     this.selectedValue,
     this.onChanged,
+    this.validator,
   });
 
   final String? id;
@@ -20,6 +21,7 @@ class AppSingleSelect<T> extends StatelessWidget {
   final List<AppSelectOption<T>> options;
   final T? initialValue;
   final T? selectedValue;
+  final FormFieldValidator<T>? validator;
   final ValueChanged<T?>? onChanged;
 
   @override
@@ -30,6 +32,7 @@ class AppSingleSelect<T> extends StatelessWidget {
       placeholder: Text(placeholder),
       initialValue: initialValue,
       onChanged: onChanged,
+      validator: validator,
       options: options.map((option) {
         return ShadOption<T>(value: option.value, child: Text(option.label));
       }).toList(),

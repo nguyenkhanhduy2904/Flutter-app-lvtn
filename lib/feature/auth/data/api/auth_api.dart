@@ -1,10 +1,9 @@
-
 import 'package:dio/dio.dart';
 import 'package:restaurant_app_fe/feature/auth/data/dto/request/login_request.dart';
 import 'package:restaurant_app_fe/feature/auth/data/dto/request/refresh_token_request.dart';
 import 'package:restaurant_app_fe/feature/auth/data/dto/request/register_request.dart';
 import 'package:restaurant_app_fe/feature/auth/data/dto/response/auth_response.dart';
-
+import 'package:restaurant_app_fe/feature/user/data/dto/user_info_response.dart';
 
 import 'package:restaurant_app_fe/share/api_response.dart';
 import 'package:retrofit/retrofit.dart';
@@ -19,10 +18,16 @@ abstract class AuthApi {
   Future<ApiResponse<AuthResponse>> register(@Body() RegisterRequest request);
 
   @POST('/auth/refresh')
-  Future<ApiResponse<AuthResponse>> refresh(@Body() RefreshTokenRequest request);
+  Future<ApiResponse<AuthResponse>> refresh(
+    @Body() RefreshTokenRequest request,
+  );
 
   @POST('/auth/login')
   Future<ApiResponse<AuthResponse>> login(@Body() LoginRequest request);
 
-
+  @POST("/auth/{branchId}/register-staff")
+Future<ApiResponse<UserInfoResponse>> registerStaff(
+  @Path("branchId") String branchId,   // must match {branchId} exactly
+  @Body() RegisterRequest request,
+);
 }

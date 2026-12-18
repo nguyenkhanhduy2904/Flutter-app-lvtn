@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 mixin _$ProductListState {
 
  ProductListLoadStatus get status; String? get error; List<ProductSummaryResponse> get productList; int get page;// 1-based, as the UI shows it
- int get pageSize; int get totalItems;// the active filters, kept so paging doesn't drop them
+ int get pageSize; int get totalPage; int get totalItems;// the active filters, kept so paging doesn't drop them
  String? get searchName; List<String> get searchTagIds; bool get matchAllTags;
 /// Create a copy of ProductListState
 /// with the given fields replaced by the non-null parameter values.
@@ -27,16 +27,16 @@ $ProductListStateCopyWith<ProductListState> get copyWith => _$ProductListStateCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductListState&&(identical(other.status, status) || other.status == status)&&(identical(other.error, error) || other.error == error)&&const DeepCollectionEquality().equals(other.productList, productList)&&(identical(other.page, page) || other.page == page)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.totalItems, totalItems) || other.totalItems == totalItems)&&(identical(other.searchName, searchName) || other.searchName == searchName)&&const DeepCollectionEquality().equals(other.searchTagIds, searchTagIds)&&(identical(other.matchAllTags, matchAllTags) || other.matchAllTags == matchAllTags));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductListState&&(identical(other.status, status) || other.status == status)&&(identical(other.error, error) || other.error == error)&&const DeepCollectionEquality().equals(other.productList, productList)&&(identical(other.page, page) || other.page == page)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.totalPage, totalPage) || other.totalPage == totalPage)&&(identical(other.totalItems, totalItems) || other.totalItems == totalItems)&&(identical(other.searchName, searchName) || other.searchName == searchName)&&const DeepCollectionEquality().equals(other.searchTagIds, searchTagIds)&&(identical(other.matchAllTags, matchAllTags) || other.matchAllTags == matchAllTags));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,error,const DeepCollectionEquality().hash(productList),page,pageSize,totalItems,searchName,const DeepCollectionEquality().hash(searchTagIds),matchAllTags);
+int get hashCode => Object.hash(runtimeType,status,error,const DeepCollectionEquality().hash(productList),page,pageSize,totalPage,totalItems,searchName,const DeepCollectionEquality().hash(searchTagIds),matchAllTags);
 
 @override
 String toString() {
-  return 'ProductListState(status: $status, error: $error, productList: $productList, page: $page, pageSize: $pageSize, totalItems: $totalItems, searchName: $searchName, searchTagIds: $searchTagIds, matchAllTags: $matchAllTags)';
+  return 'ProductListState(status: $status, error: $error, productList: $productList, page: $page, pageSize: $pageSize, totalPage: $totalPage, totalItems: $totalItems, searchName: $searchName, searchTagIds: $searchTagIds, matchAllTags: $matchAllTags)';
 }
 
 
@@ -47,7 +47,7 @@ abstract mixin class $ProductListStateCopyWith<$Res>  {
   factory $ProductListStateCopyWith(ProductListState value, $Res Function(ProductListState) _then) = _$ProductListStateCopyWithImpl;
 @useResult
 $Res call({
- ProductListLoadStatus status, String? error, List<ProductSummaryResponse> productList, int page, int pageSize, int totalItems, String? searchName, List<String> searchTagIds, bool matchAllTags
+ ProductListLoadStatus status, String? error, List<ProductSummaryResponse> productList, int page, int pageSize, int totalPage, int totalItems, String? searchName, List<String> searchTagIds, bool matchAllTags
 });
 
 
@@ -64,13 +64,14 @@ class _$ProductListStateCopyWithImpl<$Res>
 
 /// Create a copy of ProductListState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? error = freezed,Object? productList = null,Object? page = null,Object? pageSize = null,Object? totalItems = null,Object? searchName = freezed,Object? searchTagIds = null,Object? matchAllTags = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? error = freezed,Object? productList = null,Object? page = null,Object? pageSize = null,Object? totalPage = null,Object? totalItems = null,Object? searchName = freezed,Object? searchTagIds = null,Object? matchAllTags = null,}) {
   return _then(_self.copyWith(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ProductListLoadStatus,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
 as String?,productList: null == productList ? _self.productList : productList // ignore: cast_nullable_to_non_nullable
 as List<ProductSummaryResponse>,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
 as int,pageSize: null == pageSize ? _self.pageSize : pageSize // ignore: cast_nullable_to_non_nullable
+as int,totalPage: null == totalPage ? _self.totalPage : totalPage // ignore: cast_nullable_to_non_nullable
 as int,totalItems: null == totalItems ? _self.totalItems : totalItems // ignore: cast_nullable_to_non_nullable
 as int,searchName: freezed == searchName ? _self.searchName : searchName // ignore: cast_nullable_to_non_nullable
 as String?,searchTagIds: null == searchTagIds ? _self.searchTagIds : searchTagIds // ignore: cast_nullable_to_non_nullable
@@ -160,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ProductListLoadStatus status,  String? error,  List<ProductSummaryResponse> productList,  int page,  int pageSize,  int totalItems,  String? searchName,  List<String> searchTagIds,  bool matchAllTags)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ProductListLoadStatus status,  String? error,  List<ProductSummaryResponse> productList,  int page,  int pageSize,  int totalPage,  int totalItems,  String? searchName,  List<String> searchTagIds,  bool matchAllTags)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProductListState() when $default != null:
-return $default(_that.status,_that.error,_that.productList,_that.page,_that.pageSize,_that.totalItems,_that.searchName,_that.searchTagIds,_that.matchAllTags);case _:
+return $default(_that.status,_that.error,_that.productList,_that.page,_that.pageSize,_that.totalPage,_that.totalItems,_that.searchName,_that.searchTagIds,_that.matchAllTags);case _:
   return orElse();
 
 }
@@ -181,10 +182,10 @@ return $default(_that.status,_that.error,_that.productList,_that.page,_that.page
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ProductListLoadStatus status,  String? error,  List<ProductSummaryResponse> productList,  int page,  int pageSize,  int totalItems,  String? searchName,  List<String> searchTagIds,  bool matchAllTags)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ProductListLoadStatus status,  String? error,  List<ProductSummaryResponse> productList,  int page,  int pageSize,  int totalPage,  int totalItems,  String? searchName,  List<String> searchTagIds,  bool matchAllTags)  $default,) {final _that = this;
 switch (_that) {
 case _ProductListState():
-return $default(_that.status,_that.error,_that.productList,_that.page,_that.pageSize,_that.totalItems,_that.searchName,_that.searchTagIds,_that.matchAllTags);case _:
+return $default(_that.status,_that.error,_that.productList,_that.page,_that.pageSize,_that.totalPage,_that.totalItems,_that.searchName,_that.searchTagIds,_that.matchAllTags);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -201,10 +202,10 @@ return $default(_that.status,_that.error,_that.productList,_that.page,_that.page
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ProductListLoadStatus status,  String? error,  List<ProductSummaryResponse> productList,  int page,  int pageSize,  int totalItems,  String? searchName,  List<String> searchTagIds,  bool matchAllTags)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ProductListLoadStatus status,  String? error,  List<ProductSummaryResponse> productList,  int page,  int pageSize,  int totalPage,  int totalItems,  String? searchName,  List<String> searchTagIds,  bool matchAllTags)?  $default,) {final _that = this;
 switch (_that) {
 case _ProductListState() when $default != null:
-return $default(_that.status,_that.error,_that.productList,_that.page,_that.pageSize,_that.totalItems,_that.searchName,_that.searchTagIds,_that.matchAllTags);case _:
+return $default(_that.status,_that.error,_that.productList,_that.page,_that.pageSize,_that.totalPage,_that.totalItems,_that.searchName,_that.searchTagIds,_that.matchAllTags);case _:
   return null;
 
 }
@@ -216,7 +217,7 @@ return $default(_that.status,_that.error,_that.productList,_that.page,_that.page
 
 
 class _ProductListState implements ProductListState {
-  const _ProductListState({this.status = ProductListLoadStatus.initial, this.error, final  List<ProductSummaryResponse> productList = const [], this.page = 1, this.pageSize = 20, this.totalItems = 0, this.searchName, final  List<String> searchTagIds = const [], this.matchAllTags = false}): _productList = productList,_searchTagIds = searchTagIds;
+  const _ProductListState({this.status = ProductListLoadStatus.initial, this.error, final  List<ProductSummaryResponse> productList = const [], this.page = 1, this.pageSize = 20, this.totalPage = 1, this.totalItems = 0, this.searchName, final  List<String> searchTagIds = const [], this.matchAllTags = false}): _productList = productList,_searchTagIds = searchTagIds;
   
 
 @override@JsonKey() final  ProductListLoadStatus status;
@@ -231,6 +232,7 @@ class _ProductListState implements ProductListState {
 @override@JsonKey() final  int page;
 // 1-based, as the UI shows it
 @override@JsonKey() final  int pageSize;
+@override@JsonKey() final  int totalPage;
 @override@JsonKey() final  int totalItems;
 // the active filters, kept so paging doesn't drop them
 @override final  String? searchName;
@@ -253,16 +255,16 @@ _$ProductListStateCopyWith<_ProductListState> get copyWith => __$ProductListStat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductListState&&(identical(other.status, status) || other.status == status)&&(identical(other.error, error) || other.error == error)&&const DeepCollectionEquality().equals(other._productList, _productList)&&(identical(other.page, page) || other.page == page)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.totalItems, totalItems) || other.totalItems == totalItems)&&(identical(other.searchName, searchName) || other.searchName == searchName)&&const DeepCollectionEquality().equals(other._searchTagIds, _searchTagIds)&&(identical(other.matchAllTags, matchAllTags) || other.matchAllTags == matchAllTags));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductListState&&(identical(other.status, status) || other.status == status)&&(identical(other.error, error) || other.error == error)&&const DeepCollectionEquality().equals(other._productList, _productList)&&(identical(other.page, page) || other.page == page)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.totalPage, totalPage) || other.totalPage == totalPage)&&(identical(other.totalItems, totalItems) || other.totalItems == totalItems)&&(identical(other.searchName, searchName) || other.searchName == searchName)&&const DeepCollectionEquality().equals(other._searchTagIds, _searchTagIds)&&(identical(other.matchAllTags, matchAllTags) || other.matchAllTags == matchAllTags));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,error,const DeepCollectionEquality().hash(_productList),page,pageSize,totalItems,searchName,const DeepCollectionEquality().hash(_searchTagIds),matchAllTags);
+int get hashCode => Object.hash(runtimeType,status,error,const DeepCollectionEquality().hash(_productList),page,pageSize,totalPage,totalItems,searchName,const DeepCollectionEquality().hash(_searchTagIds),matchAllTags);
 
 @override
 String toString() {
-  return 'ProductListState(status: $status, error: $error, productList: $productList, page: $page, pageSize: $pageSize, totalItems: $totalItems, searchName: $searchName, searchTagIds: $searchTagIds, matchAllTags: $matchAllTags)';
+  return 'ProductListState(status: $status, error: $error, productList: $productList, page: $page, pageSize: $pageSize, totalPage: $totalPage, totalItems: $totalItems, searchName: $searchName, searchTagIds: $searchTagIds, matchAllTags: $matchAllTags)';
 }
 
 
@@ -273,7 +275,7 @@ abstract mixin class _$ProductListStateCopyWith<$Res> implements $ProductListSta
   factory _$ProductListStateCopyWith(_ProductListState value, $Res Function(_ProductListState) _then) = __$ProductListStateCopyWithImpl;
 @override @useResult
 $Res call({
- ProductListLoadStatus status, String? error, List<ProductSummaryResponse> productList, int page, int pageSize, int totalItems, String? searchName, List<String> searchTagIds, bool matchAllTags
+ ProductListLoadStatus status, String? error, List<ProductSummaryResponse> productList, int page, int pageSize, int totalPage, int totalItems, String? searchName, List<String> searchTagIds, bool matchAllTags
 });
 
 
@@ -290,13 +292,14 @@ class __$ProductListStateCopyWithImpl<$Res>
 
 /// Create a copy of ProductListState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? error = freezed,Object? productList = null,Object? page = null,Object? pageSize = null,Object? totalItems = null,Object? searchName = freezed,Object? searchTagIds = null,Object? matchAllTags = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? error = freezed,Object? productList = null,Object? page = null,Object? pageSize = null,Object? totalPage = null,Object? totalItems = null,Object? searchName = freezed,Object? searchTagIds = null,Object? matchAllTags = null,}) {
   return _then(_ProductListState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ProductListLoadStatus,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
 as String?,productList: null == productList ? _self._productList : productList // ignore: cast_nullable_to_non_nullable
 as List<ProductSummaryResponse>,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
 as int,pageSize: null == pageSize ? _self.pageSize : pageSize // ignore: cast_nullable_to_non_nullable
+as int,totalPage: null == totalPage ? _self.totalPage : totalPage // ignore: cast_nullable_to_non_nullable
 as int,totalItems: null == totalItems ? _self.totalItems : totalItems // ignore: cast_nullable_to_non_nullable
 as int,searchName: freezed == searchName ? _self.searchName : searchName // ignore: cast_nullable_to_non_nullable
 as String?,searchTagIds: null == searchTagIds ? _self._searchTagIds : searchTagIds // ignore: cast_nullable_to_non_nullable

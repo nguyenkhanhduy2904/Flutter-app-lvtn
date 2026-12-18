@@ -12,6 +12,7 @@ abstract class TagListState with _$TagListState {
     @Default(1) int page,
     @Default(20) int pageSize,
     @Default(0) int totalItems,
+    @Default(1) int totalPage,
     String? searchName,
     String? errorMessage,
   }) = _TagListState;

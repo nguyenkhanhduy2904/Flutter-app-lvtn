@@ -8,6 +8,7 @@ import 'package:restaurant_app_fe/feature/auth/data/dto/request/login_request.da
 import 'package:restaurant_app_fe/feature/auth/data/dto/request/refresh_token_request.dart';
 import 'package:restaurant_app_fe/feature/auth/data/dto/request/register_request.dart';
 import 'package:restaurant_app_fe/feature/auth/data/dto/response/auth_response.dart';
+import 'package:restaurant_app_fe/feature/user/data/dto/user_info_response.dart';
 import 'package:restaurant_app_fe/share/api_response.dart';
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
@@ -80,5 +81,12 @@ class AuthRepository {
       print('Backend response: ${e.response?.data}');
       rethrow;
     }
+  }
+
+  Future<ApiResponse<UserInfoResponse>> registerStaff(
+    String branchId,
+    RegisterRequest request,
+  ) {
+    return _authApi.registerStaff(branchId, request);
   }
 }

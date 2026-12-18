@@ -17,7 +17,7 @@ _OrderDetailResponse _$OrderDetailResponseFromJson(
   ),
   totalItemCount: (json['totalItemCount'] as num).toInt(),
   status: $enumDecode(_$OrderStatusEnumMap, json['status']),
-  address: json['address'] as String,
+  address: json['address'] as String?,
   longitude: (json['longitude'] as num).toDouble(),
   latitude: (json['latitude'] as num).toDouble(),
   createdAt: const UtcDateTimeConverter().fromJson(json['createdAt'] as String),
@@ -30,16 +30,16 @@ _OrderDetailResponse _$OrderDetailResponseFromJson(
   orderDiscount: const DecimalConverter().fromJson(
     json['orderDiscount'] as num,
   ),
-  userOrderVoucherId:
-      (json['userOrderVoucherId'] as List<dynamic>?)
-          ?.map((e) => e as String)
-          .toList() ??
-      const [],
-  deliveryVoucherId:
-      (json['deliveryVoucherId'] as List<dynamic>?)
-          ?.map((e) => e as String)
-          .toList() ??
-      const [],
+  userOrderVoucher: json['userOrderVoucher'] == null
+      ? null
+      : VoucherResponse.fromJson(
+          json['userOrderVoucher'] as Map<String, dynamic>,
+        ),
+  deliveryVoucher: json['deliveryVoucher'] == null
+      ? null
+      : VoucherResponse.fromJson(
+          json['deliveryVoucher'] as Map<String, dynamic>,
+        ),
   finalPrice: const DecimalConverter().fromJson(json['finalPrice'] as num),
   paymentDto: PaymentDto.fromJson(json['paymentDto'] as Map<String, dynamic>),
   items:
@@ -71,8 +71,8 @@ Map<String, dynamic> _$OrderDetailResponseToJson(
     instance.deliveryDiscount,
   ),
   'orderDiscount': const DecimalConverter().toJson(instance.orderDiscount),
-  'userOrderVoucherId': instance.userOrderVoucherId,
-  'deliveryVoucherId': instance.deliveryVoucherId,
+  'userOrderVoucher': instance.userOrderVoucher,
+  'deliveryVoucher': instance.deliveryVoucher,
   'finalPrice': const DecimalConverter().toJson(instance.finalPrice),
   'paymentDto': instance.paymentDto,
   'items': instance.items,
