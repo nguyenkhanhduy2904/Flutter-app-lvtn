@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$UserInfoResponse {
 
- String get id; String get displayName; String get role; String get status; String? get phone; GenderEnum? get gender; String? get avatarUrl;
+ String get id; String get displayName; String get role; String get status; String? get phone; GenderEnum? get gender; String? get avatarUrl; List<AddressResponse> get addresses; bool get isVerify;
 /// Create a copy of UserInfoResponse
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $UserInfoResponseCopyWith<UserInfoResponse> get copyWith => _$UserInfoResponseCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserInfoResponse&&(identical(other.id, id) || other.id == id)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.role, role) || other.role == role)&&(identical(other.status, status) || other.status == status)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserInfoResponse&&(identical(other.id, id) || other.id == id)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.role, role) || other.role == role)&&(identical(other.status, status) || other.status == status)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&const DeepCollectionEquality().equals(other.addresses, addresses)&&(identical(other.isVerify, isVerify) || other.isVerify == isVerify));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,displayName,role,status,phone,gender,avatarUrl);
+int get hashCode => Object.hash(runtimeType,id,displayName,role,status,phone,gender,avatarUrl,const DeepCollectionEquality().hash(addresses),isVerify);
 
 @override
 String toString() {
-  return 'UserInfoResponse(id: $id, displayName: $displayName, role: $role, status: $status, phone: $phone, gender: $gender, avatarUrl: $avatarUrl)';
+  return 'UserInfoResponse(id: $id, displayName: $displayName, role: $role, status: $status, phone: $phone, gender: $gender, avatarUrl: $avatarUrl, addresses: $addresses, isVerify: $isVerify)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $UserInfoResponseCopyWith<$Res>  {
   factory $UserInfoResponseCopyWith(UserInfoResponse value, $Res Function(UserInfoResponse) _then) = _$UserInfoResponseCopyWithImpl;
 @useResult
 $Res call({
- String id, String displayName, String role, String status, String? phone, GenderEnum? gender, String? avatarUrl
+ String id, String displayName, String role, String status, String? phone, GenderEnum? gender, String? avatarUrl, List<AddressResponse> addresses, bool isVerify
 });
 
 
@@ -65,7 +65,7 @@ class _$UserInfoResponseCopyWithImpl<$Res>
 
 /// Create a copy of UserInfoResponse
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? displayName = null,Object? role = null,Object? status = null,Object? phone = freezed,Object? gender = freezed,Object? avatarUrl = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? displayName = null,Object? role = null,Object? status = null,Object? phone = freezed,Object? gender = freezed,Object? avatarUrl = freezed,Object? addresses = null,Object? isVerify = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,displayName: null == displayName ? _self.displayName : displayName // ignore: cast_nullable_to_non_nullable
@@ -74,7 +74,9 @@ as String,status: null == status ? _self.status : status // ignore: cast_nullabl
 as String,phone: freezed == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
 as String?,gender: freezed == gender ? _self.gender : gender // ignore: cast_nullable_to_non_nullable
 as GenderEnum?,avatarUrl: freezed == avatarUrl ? _self.avatarUrl : avatarUrl // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,addresses: null == addresses ? _self.addresses : addresses // ignore: cast_nullable_to_non_nullable
+as List<AddressResponse>,isVerify: null == isVerify ? _self.isVerify : isVerify // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -159,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String displayName,  String role,  String status,  String? phone,  GenderEnum? gender,  String? avatarUrl)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String displayName,  String role,  String status,  String? phone,  GenderEnum? gender,  String? avatarUrl,  List<AddressResponse> addresses,  bool isVerify)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserInfoResponse() when $default != null:
-return $default(_that.id,_that.displayName,_that.role,_that.status,_that.phone,_that.gender,_that.avatarUrl);case _:
+return $default(_that.id,_that.displayName,_that.role,_that.status,_that.phone,_that.gender,_that.avatarUrl,_that.addresses,_that.isVerify);case _:
   return orElse();
 
 }
@@ -180,10 +182,10 @@ return $default(_that.id,_that.displayName,_that.role,_that.status,_that.phone,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String displayName,  String role,  String status,  String? phone,  GenderEnum? gender,  String? avatarUrl)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String displayName,  String role,  String status,  String? phone,  GenderEnum? gender,  String? avatarUrl,  List<AddressResponse> addresses,  bool isVerify)  $default,) {final _that = this;
 switch (_that) {
 case _UserInfoResponse():
-return $default(_that.id,_that.displayName,_that.role,_that.status,_that.phone,_that.gender,_that.avatarUrl);case _:
+return $default(_that.id,_that.displayName,_that.role,_that.status,_that.phone,_that.gender,_that.avatarUrl,_that.addresses,_that.isVerify);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -200,10 +202,10 @@ return $default(_that.id,_that.displayName,_that.role,_that.status,_that.phone,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String displayName,  String role,  String status,  String? phone,  GenderEnum? gender,  String? avatarUrl)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String displayName,  String role,  String status,  String? phone,  GenderEnum? gender,  String? avatarUrl,  List<AddressResponse> addresses,  bool isVerify)?  $default,) {final _that = this;
 switch (_that) {
 case _UserInfoResponse() when $default != null:
-return $default(_that.id,_that.displayName,_that.role,_that.status,_that.phone,_that.gender,_that.avatarUrl);case _:
+return $default(_that.id,_that.displayName,_that.role,_that.status,_that.phone,_that.gender,_that.avatarUrl,_that.addresses,_that.isVerify);case _:
   return null;
 
 }
@@ -215,7 +217,7 @@ return $default(_that.id,_that.displayName,_that.role,_that.status,_that.phone,_
 @JsonSerializable()
 
 class _UserInfoResponse implements UserInfoResponse {
-  const _UserInfoResponse({required this.id, required this.displayName, required this.role, required this.status, this.phone, this.gender, this.avatarUrl});
+  const _UserInfoResponse({required this.id, required this.displayName, required this.role, required this.status, this.phone, this.gender, this.avatarUrl, final  List<AddressResponse> addresses = const [], required this.isVerify}): _addresses = addresses;
   factory _UserInfoResponse.fromJson(Map<String, dynamic> json) => _$UserInfoResponseFromJson(json);
 
 @override final  String id;
@@ -225,6 +227,14 @@ class _UserInfoResponse implements UserInfoResponse {
 @override final  String? phone;
 @override final  GenderEnum? gender;
 @override final  String? avatarUrl;
+ final  List<AddressResponse> _addresses;
+@override@JsonKey() List<AddressResponse> get addresses {
+  if (_addresses is EqualUnmodifiableListView) return _addresses;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_addresses);
+}
+
+@override final  bool isVerify;
 
 /// Create a copy of UserInfoResponse
 /// with the given fields replaced by the non-null parameter values.
@@ -239,16 +249,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserInfoResponse&&(identical(other.id, id) || other.id == id)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.role, role) || other.role == role)&&(identical(other.status, status) || other.status == status)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserInfoResponse&&(identical(other.id, id) || other.id == id)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.role, role) || other.role == role)&&(identical(other.status, status) || other.status == status)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&const DeepCollectionEquality().equals(other._addresses, _addresses)&&(identical(other.isVerify, isVerify) || other.isVerify == isVerify));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,displayName,role,status,phone,gender,avatarUrl);
+int get hashCode => Object.hash(runtimeType,id,displayName,role,status,phone,gender,avatarUrl,const DeepCollectionEquality().hash(_addresses),isVerify);
 
 @override
 String toString() {
-  return 'UserInfoResponse(id: $id, displayName: $displayName, role: $role, status: $status, phone: $phone, gender: $gender, avatarUrl: $avatarUrl)';
+  return 'UserInfoResponse(id: $id, displayName: $displayName, role: $role, status: $status, phone: $phone, gender: $gender, avatarUrl: $avatarUrl, addresses: $addresses, isVerify: $isVerify)';
 }
 
 
@@ -259,7 +269,7 @@ abstract mixin class _$UserInfoResponseCopyWith<$Res> implements $UserInfoRespon
   factory _$UserInfoResponseCopyWith(_UserInfoResponse value, $Res Function(_UserInfoResponse) _then) = __$UserInfoResponseCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String displayName, String role, String status, String? phone, GenderEnum? gender, String? avatarUrl
+ String id, String displayName, String role, String status, String? phone, GenderEnum? gender, String? avatarUrl, List<AddressResponse> addresses, bool isVerify
 });
 
 
@@ -276,7 +286,7 @@ class __$UserInfoResponseCopyWithImpl<$Res>
 
 /// Create a copy of UserInfoResponse
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? displayName = null,Object? role = null,Object? status = null,Object? phone = freezed,Object? gender = freezed,Object? avatarUrl = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? displayName = null,Object? role = null,Object? status = null,Object? phone = freezed,Object? gender = freezed,Object? avatarUrl = freezed,Object? addresses = null,Object? isVerify = null,}) {
   return _then(_UserInfoResponse(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,displayName: null == displayName ? _self.displayName : displayName // ignore: cast_nullable_to_non_nullable
@@ -285,7 +295,9 @@ as String,status: null == status ? _self.status : status // ignore: cast_nullabl
 as String,phone: freezed == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
 as String?,gender: freezed == gender ? _self.gender : gender // ignore: cast_nullable_to_non_nullable
 as GenderEnum?,avatarUrl: freezed == avatarUrl ? _self.avatarUrl : avatarUrl // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,addresses: null == addresses ? _self._addresses : addresses // ignore: cast_nullable_to_non_nullable
+as List<AddressResponse>,isVerify: null == isVerify ? _self.isVerify : isVerify // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

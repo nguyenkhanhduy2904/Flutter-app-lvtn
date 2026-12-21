@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/draft/draft.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_model/product_create_view_model.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class SizesStep extends ConsumerWidget {
   const SizesStep({super.key, required this.formKey});
@@ -40,7 +41,7 @@ class SizesStep extends ConsumerWidget {
           ShadButton.outline(
             onPressed: vm.addSize,
             leading: const Icon(LucideIcons.plus, size: 16),
-            child: const Text('Add size'),
+            child: Text(context.l10n.addSize),
           ),
         ],
       ),
@@ -64,7 +65,7 @@ class SizeCard extends ConsumerWidget {
         children: [
           Row(
             children: [
-              Text('Size', style: theme.textTheme.small),
+              Text(context.l10n.product_size, style: theme.textTheme.small),
               const Spacer(),
               ShadIconButton.ghost(
                 icon: const Icon(LucideIcons.trash2, size: 16),
@@ -76,8 +77,8 @@ class SizeCard extends ConsumerWidget {
 
           ShadInputFormField(
             id: 'size-${size.id}-name',
-            label: const Text('Name'),
-            placeholder: const Text('e.g. Medium'),
+            label: Text(context.l10n.name),
+            placeholder: Text(context.l10n.eGMedium),
             initialValue: size.name,
             onChanged: (v) => vm.updateSize(size.id, name: v),
             validator: (v) => v.trim().isEmpty ? 'Size name is required' : null,
@@ -86,8 +87,8 @@ class SizeCard extends ConsumerWidget {
 
           ShadInputFormField(
             id: 'size-${size.id}-price',
-            label: const Text('Additional price'),
-            description: const Text('Added to the base price. Use 0 for none.'),
+            label: Text(context.l10n.additionalPrice),
+            description: Text(context.l10n.addedToTheBase),
             initialValue: size.additionalPrice,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             onChanged: (v) => vm.updateSize(size.id, additionalPrice: v),
@@ -100,7 +101,7 @@ class SizeCard extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
 
-          Text('Ingredients', style: theme.textTheme.small),
+          Text(context.l10n.ingredients, style: theme.textTheme.small),
           for (final row in size.ingredients)
             _IngredientRow(
               key: ValueKey(row.id),
@@ -114,7 +115,7 @@ class SizeCard extends ConsumerWidget {
             child: ShadButton.ghost(
               onPressed: () => vm.addSizeIngredient(size.id),
               leading: const Icon(LucideIcons.plus, size: 16),
-              child: const Text('Add ingredient'),
+              child: Text(context.l10n.addIngredient),
             ),
           ),
         ],
@@ -165,7 +166,7 @@ class _IngredientRow extends ConsumerWidget {
             child: ShadSelectFormField<String>(
               id: 'ing-${row.id}',
               initialValue: row.ingredientId.isEmpty ? null : row.ingredientId,
-              placeholder: const Text('Ingredient'),
+              placeholder: Text(context.l10n.ingredient),
               options: [
                 for (final i in available)
                   ShadOption(value: i.id, child: Text(i.name)),
@@ -184,7 +185,7 @@ class _IngredientRow extends ConsumerWidget {
             flex: 2,
             child: ShadInputFormField(
               id: 'qty-${row.id}',
-              placeholder: const Text('Qty'),
+              placeholder: Text(context.l10n.qty),
               initialValue: row.quantity,
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,

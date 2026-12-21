@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$OrderCreateResponse {
 
- String get orderId; String get message;@UtcDateTimeConverter() DateTime? get createdAt;@DecimalConverter() Decimal get totalPrice;@DecimalConverter() Decimal get discountedAmount;@DecimalConverter() Decimal get deliveryFee;@DecimalConverter() Decimal get deliveryDiscount;
+ String get orderId; String get message;@UtcDateTimeConverter() DateTime? get createdAt;@DecimalConverter() Decimal get totalPrice;@DecimalConverter() Decimal get discountedAmount;@DecimalConverter() Decimal get deliveryFee;@DecimalConverter() Decimal get deliveryDiscount; String? get vnpayUrl;
 /// Create a copy of OrderCreateResponse
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $OrderCreateResponseCopyWith<OrderCreateResponse> get copyWith => _$OrderCreateR
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderCreateResponse&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.message, message) || other.message == message)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.totalPrice, totalPrice) || other.totalPrice == totalPrice)&&(identical(other.discountedAmount, discountedAmount) || other.discountedAmount == discountedAmount)&&(identical(other.deliveryFee, deliveryFee) || other.deliveryFee == deliveryFee)&&(identical(other.deliveryDiscount, deliveryDiscount) || other.deliveryDiscount == deliveryDiscount));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderCreateResponse&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.message, message) || other.message == message)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.totalPrice, totalPrice) || other.totalPrice == totalPrice)&&(identical(other.discountedAmount, discountedAmount) || other.discountedAmount == discountedAmount)&&(identical(other.deliveryFee, deliveryFee) || other.deliveryFee == deliveryFee)&&(identical(other.deliveryDiscount, deliveryDiscount) || other.deliveryDiscount == deliveryDiscount)&&(identical(other.vnpayUrl, vnpayUrl) || other.vnpayUrl == vnpayUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,orderId,message,createdAt,totalPrice,discountedAmount,deliveryFee,deliveryDiscount);
+int get hashCode => Object.hash(runtimeType,orderId,message,createdAt,totalPrice,discountedAmount,deliveryFee,deliveryDiscount,vnpayUrl);
 
 @override
 String toString() {
-  return 'OrderCreateResponse(orderId: $orderId, message: $message, createdAt: $createdAt, totalPrice: $totalPrice, discountedAmount: $discountedAmount, deliveryFee: $deliveryFee, deliveryDiscount: $deliveryDiscount)';
+  return 'OrderCreateResponse(orderId: $orderId, message: $message, createdAt: $createdAt, totalPrice: $totalPrice, discountedAmount: $discountedAmount, deliveryFee: $deliveryFee, deliveryDiscount: $deliveryDiscount, vnpayUrl: $vnpayUrl)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $OrderCreateResponseCopyWith<$Res>  {
   factory $OrderCreateResponseCopyWith(OrderCreateResponse value, $Res Function(OrderCreateResponse) _then) = _$OrderCreateResponseCopyWithImpl;
 @useResult
 $Res call({
- String orderId, String message,@UtcDateTimeConverter() DateTime? createdAt,@DecimalConverter() Decimal totalPrice,@DecimalConverter() Decimal discountedAmount,@DecimalConverter() Decimal deliveryFee,@DecimalConverter() Decimal deliveryDiscount
+ String orderId, String message,@UtcDateTimeConverter() DateTime? createdAt,@DecimalConverter() Decimal totalPrice,@DecimalConverter() Decimal discountedAmount,@DecimalConverter() Decimal deliveryFee,@DecimalConverter() Decimal deliveryDiscount, String? vnpayUrl
 });
 
 
@@ -65,7 +65,7 @@ class _$OrderCreateResponseCopyWithImpl<$Res>
 
 /// Create a copy of OrderCreateResponse
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? orderId = null,Object? message = null,Object? createdAt = freezed,Object? totalPrice = null,Object? discountedAmount = null,Object? deliveryFee = null,Object? deliveryDiscount = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? orderId = null,Object? message = null,Object? createdAt = freezed,Object? totalPrice = null,Object? discountedAmount = null,Object? deliveryFee = null,Object? deliveryDiscount = null,Object? vnpayUrl = freezed,}) {
   return _then(_self.copyWith(
 orderId: null == orderId ? _self.orderId : orderId // ignore: cast_nullable_to_non_nullable
 as String,message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
@@ -74,7 +74,8 @@ as DateTime?,totalPrice: null == totalPrice ? _self.totalPrice : totalPrice // i
 as Decimal,discountedAmount: null == discountedAmount ? _self.discountedAmount : discountedAmount // ignore: cast_nullable_to_non_nullable
 as Decimal,deliveryFee: null == deliveryFee ? _self.deliveryFee : deliveryFee // ignore: cast_nullable_to_non_nullable
 as Decimal,deliveryDiscount: null == deliveryDiscount ? _self.deliveryDiscount : deliveryDiscount // ignore: cast_nullable_to_non_nullable
-as Decimal,
+as Decimal,vnpayUrl: freezed == vnpayUrl ? _self.vnpayUrl : vnpayUrl // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -159,10 +160,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String orderId,  String message, @UtcDateTimeConverter()  DateTime? createdAt, @DecimalConverter()  Decimal totalPrice, @DecimalConverter()  Decimal discountedAmount, @DecimalConverter()  Decimal deliveryFee, @DecimalConverter()  Decimal deliveryDiscount)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String orderId,  String message, @UtcDateTimeConverter()  DateTime? createdAt, @DecimalConverter()  Decimal totalPrice, @DecimalConverter()  Decimal discountedAmount, @DecimalConverter()  Decimal deliveryFee, @DecimalConverter()  Decimal deliveryDiscount,  String? vnpayUrl)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OrderCreateResponse() when $default != null:
-return $default(_that.orderId,_that.message,_that.createdAt,_that.totalPrice,_that.discountedAmount,_that.deliveryFee,_that.deliveryDiscount);case _:
+return $default(_that.orderId,_that.message,_that.createdAt,_that.totalPrice,_that.discountedAmount,_that.deliveryFee,_that.deliveryDiscount,_that.vnpayUrl);case _:
   return orElse();
 
 }
@@ -180,10 +181,10 @@ return $default(_that.orderId,_that.message,_that.createdAt,_that.totalPrice,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String orderId,  String message, @UtcDateTimeConverter()  DateTime? createdAt, @DecimalConverter()  Decimal totalPrice, @DecimalConverter()  Decimal discountedAmount, @DecimalConverter()  Decimal deliveryFee, @DecimalConverter()  Decimal deliveryDiscount)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String orderId,  String message, @UtcDateTimeConverter()  DateTime? createdAt, @DecimalConverter()  Decimal totalPrice, @DecimalConverter()  Decimal discountedAmount, @DecimalConverter()  Decimal deliveryFee, @DecimalConverter()  Decimal deliveryDiscount,  String? vnpayUrl)  $default,) {final _that = this;
 switch (_that) {
 case _OrderCreateResponse():
-return $default(_that.orderId,_that.message,_that.createdAt,_that.totalPrice,_that.discountedAmount,_that.deliveryFee,_that.deliveryDiscount);case _:
+return $default(_that.orderId,_that.message,_that.createdAt,_that.totalPrice,_that.discountedAmount,_that.deliveryFee,_that.deliveryDiscount,_that.vnpayUrl);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -200,10 +201,10 @@ return $default(_that.orderId,_that.message,_that.createdAt,_that.totalPrice,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String orderId,  String message, @UtcDateTimeConverter()  DateTime? createdAt, @DecimalConverter()  Decimal totalPrice, @DecimalConverter()  Decimal discountedAmount, @DecimalConverter()  Decimal deliveryFee, @DecimalConverter()  Decimal deliveryDiscount)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String orderId,  String message, @UtcDateTimeConverter()  DateTime? createdAt, @DecimalConverter()  Decimal totalPrice, @DecimalConverter()  Decimal discountedAmount, @DecimalConverter()  Decimal deliveryFee, @DecimalConverter()  Decimal deliveryDiscount,  String? vnpayUrl)?  $default,) {final _that = this;
 switch (_that) {
 case _OrderCreateResponse() when $default != null:
-return $default(_that.orderId,_that.message,_that.createdAt,_that.totalPrice,_that.discountedAmount,_that.deliveryFee,_that.deliveryDiscount);case _:
+return $default(_that.orderId,_that.message,_that.createdAt,_that.totalPrice,_that.discountedAmount,_that.deliveryFee,_that.deliveryDiscount,_that.vnpayUrl);case _:
   return null;
 
 }
@@ -215,7 +216,7 @@ return $default(_that.orderId,_that.message,_that.createdAt,_that.totalPrice,_th
 @JsonSerializable()
 
 class _OrderCreateResponse implements OrderCreateResponse {
-  const _OrderCreateResponse({required this.orderId, required this.message, @UtcDateTimeConverter() this.createdAt, @DecimalConverter() required this.totalPrice, @DecimalConverter() required this.discountedAmount, @DecimalConverter() required this.deliveryFee, @DecimalConverter() required this.deliveryDiscount});
+  const _OrderCreateResponse({required this.orderId, required this.message, @UtcDateTimeConverter() this.createdAt, @DecimalConverter() required this.totalPrice, @DecimalConverter() required this.discountedAmount, @DecimalConverter() required this.deliveryFee, @DecimalConverter() required this.deliveryDiscount, this.vnpayUrl});
   factory _OrderCreateResponse.fromJson(Map<String, dynamic> json) => _$OrderCreateResponseFromJson(json);
 
 @override final  String orderId;
@@ -225,6 +226,7 @@ class _OrderCreateResponse implements OrderCreateResponse {
 @override@DecimalConverter() final  Decimal discountedAmount;
 @override@DecimalConverter() final  Decimal deliveryFee;
 @override@DecimalConverter() final  Decimal deliveryDiscount;
+@override final  String? vnpayUrl;
 
 /// Create a copy of OrderCreateResponse
 /// with the given fields replaced by the non-null parameter values.
@@ -239,16 +241,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderCreateResponse&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.message, message) || other.message == message)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.totalPrice, totalPrice) || other.totalPrice == totalPrice)&&(identical(other.discountedAmount, discountedAmount) || other.discountedAmount == discountedAmount)&&(identical(other.deliveryFee, deliveryFee) || other.deliveryFee == deliveryFee)&&(identical(other.deliveryDiscount, deliveryDiscount) || other.deliveryDiscount == deliveryDiscount));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderCreateResponse&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.message, message) || other.message == message)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.totalPrice, totalPrice) || other.totalPrice == totalPrice)&&(identical(other.discountedAmount, discountedAmount) || other.discountedAmount == discountedAmount)&&(identical(other.deliveryFee, deliveryFee) || other.deliveryFee == deliveryFee)&&(identical(other.deliveryDiscount, deliveryDiscount) || other.deliveryDiscount == deliveryDiscount)&&(identical(other.vnpayUrl, vnpayUrl) || other.vnpayUrl == vnpayUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,orderId,message,createdAt,totalPrice,discountedAmount,deliveryFee,deliveryDiscount);
+int get hashCode => Object.hash(runtimeType,orderId,message,createdAt,totalPrice,discountedAmount,deliveryFee,deliveryDiscount,vnpayUrl);
 
 @override
 String toString() {
-  return 'OrderCreateResponse(orderId: $orderId, message: $message, createdAt: $createdAt, totalPrice: $totalPrice, discountedAmount: $discountedAmount, deliveryFee: $deliveryFee, deliveryDiscount: $deliveryDiscount)';
+  return 'OrderCreateResponse(orderId: $orderId, message: $message, createdAt: $createdAt, totalPrice: $totalPrice, discountedAmount: $discountedAmount, deliveryFee: $deliveryFee, deliveryDiscount: $deliveryDiscount, vnpayUrl: $vnpayUrl)';
 }
 
 
@@ -259,7 +261,7 @@ abstract mixin class _$OrderCreateResponseCopyWith<$Res> implements $OrderCreate
   factory _$OrderCreateResponseCopyWith(_OrderCreateResponse value, $Res Function(_OrderCreateResponse) _then) = __$OrderCreateResponseCopyWithImpl;
 @override @useResult
 $Res call({
- String orderId, String message,@UtcDateTimeConverter() DateTime? createdAt,@DecimalConverter() Decimal totalPrice,@DecimalConverter() Decimal discountedAmount,@DecimalConverter() Decimal deliveryFee,@DecimalConverter() Decimal deliveryDiscount
+ String orderId, String message,@UtcDateTimeConverter() DateTime? createdAt,@DecimalConverter() Decimal totalPrice,@DecimalConverter() Decimal discountedAmount,@DecimalConverter() Decimal deliveryFee,@DecimalConverter() Decimal deliveryDiscount, String? vnpayUrl
 });
 
 
@@ -276,7 +278,7 @@ class __$OrderCreateResponseCopyWithImpl<$Res>
 
 /// Create a copy of OrderCreateResponse
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? orderId = null,Object? message = null,Object? createdAt = freezed,Object? totalPrice = null,Object? discountedAmount = null,Object? deliveryFee = null,Object? deliveryDiscount = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? orderId = null,Object? message = null,Object? createdAt = freezed,Object? totalPrice = null,Object? discountedAmount = null,Object? deliveryFee = null,Object? deliveryDiscount = null,Object? vnpayUrl = freezed,}) {
   return _then(_OrderCreateResponse(
 orderId: null == orderId ? _self.orderId : orderId // ignore: cast_nullable_to_non_nullable
 as String,message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
@@ -285,7 +287,8 @@ as DateTime?,totalPrice: null == totalPrice ? _self.totalPrice : totalPrice // i
 as Decimal,discountedAmount: null == discountedAmount ? _self.discountedAmount : discountedAmount // ignore: cast_nullable_to_non_nullable
 as Decimal,deliveryFee: null == deliveryFee ? _self.deliveryFee : deliveryFee // ignore: cast_nullable_to_non_nullable
 as Decimal,deliveryDiscount: null == deliveryDiscount ? _self.deliveryDiscount : deliveryDiscount // ignore: cast_nullable_to_non_nullable
-as Decimal,
+as Decimal,vnpayUrl: freezed == vnpayUrl ? _self.vnpayUrl : vnpayUrl // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

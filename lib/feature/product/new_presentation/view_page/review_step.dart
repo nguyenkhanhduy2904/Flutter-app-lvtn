@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/state/product_create_state.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_model/product_create_view_model.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 // + your imports for the view model, state and draft
 
 class ReviewStep extends ConsumerWidget {
@@ -48,7 +49,7 @@ class ReviewStep extends ConsumerWidget {
       children: [
         // ---- Basics ----
         _Section(
-          title: 'Basics',
+          title: context.l10n.basics,
           onEdit: () => vm.goTo(ProductCreateStep.basics),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -84,10 +85,10 @@ class ReviewStep extends ConsumerWidget {
 
         // ---- Images ----
         _Section(
-          title: 'Images (${d.images.length})',
+          title: context.l10n.images('${d.images.length}'),
           onEdit: () => vm.goTo(ProductCreateStep.images),
           child: d.images.isEmpty
-              ? Text('No images', style: theme.textTheme.muted)
+              ? Text(context.l10n.noImages, style: theme.textTheme.muted)
               : Wrap(
                   spacing: 8,
                   runSpacing: 8,
@@ -111,7 +112,7 @@ class ReviewStep extends ConsumerWidget {
                                   left: 4,
                                   bottom: 4,
                                   child: ShadBadge.secondary(
-                                    child: const Text('Main'),
+                                    child: Text(context.l10n.main),
                                   ),
                                 ),
                             ],
@@ -125,10 +126,10 @@ class ReviewStep extends ConsumerWidget {
 
         // ---- Options ----
         _Section(
-          title: 'Options (${d.options.length})',
+          title: context.l10n.options('${d.options.length}'),
           onEdit: () => vm.goTo(ProductCreateStep.options),
           child: d.options.isEmpty
-              ? Text('No options', style: theme.textTheme.muted)
+              ? Text(context.l10n.noOptions, style: theme.textTheme.muted)
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -145,7 +146,7 @@ class ReviewStep extends ConsumerWidget {
                             const SizedBox(width: 8),
                             ShadBadge.outline(
                               child: Text(
-                                'Required',
+                                context.l10n.required,
                                 style: TextStyle(
                                   color: theme.colorScheme.foreground,
                                 ),
@@ -168,10 +169,10 @@ class ReviewStep extends ConsumerWidget {
 
         // ---- Sizes ----
         _Section(
-          title: 'Sizes (${d.sizes.length})',
+          title: context.l10n.sizes('${d.sizes.length}'),
           onEdit: () => vm.goTo(ProductCreateStep.sizes),
           child: d.sizes.isEmpty
-              ? Text('No sizes', style: theme.textTheme.muted)
+              ? Text(context.l10n.noSizes, style: theme.textTheme.muted)
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -237,7 +238,7 @@ class _Section extends StatelessWidget {
               ShadButton.ghost(
                 onPressed: onEdit,
                 leading: const Icon(LucideIcons.pencil, size: 14),
-                child: const Text('Edit'),
+                child: Text(context.l10n.edit),
               ),
             ],
           ),

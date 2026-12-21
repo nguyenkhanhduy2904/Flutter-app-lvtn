@@ -10,6 +10,7 @@ import 'package:restaurant_app_fe/share/ui/new_component/app_button.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_dialog.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_loading_overlay.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class MyVoucherListViewPage extends ConsumerStatefulWidget {
   const MyVoucherListViewPage({super.key});
@@ -34,7 +35,7 @@ class _MyVoucherListViewPageState extends ConsumerState<MyVoucherListViewPage> {
     final vm = ref.read(myVoucherListViewModelProvider.notifier);
 
     return Scaffold(
-      appBar: AppAppBar(title: "My vouchers"),
+      appBar: AppAppBar(title: context.l10n.myVouchers),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
@@ -65,11 +66,54 @@ class _MyVoucherListViewPageState extends ConsumerState<MyVoucherListViewPage> {
             description: Text(voucher.voucherCode),
             actions: AppButton(
               variant: AppButtonVariant.secondary,
-              onPressed: () {},
-              child: Text("Detail"),
+              onPressed: () => showVoucherDetailDialog(
+                context,
+                name: voucher.voucherName,
+                code: voucher.voucherCode,
+                description: voucher.description, // TODO: your real field name
+              ),
+              child: Text(context.l10n.detail),
             ),
           ),
       ],
+    );
+  }
+
+  Future<void> showVoucherDetailDialog(
+    BuildContext context, {
+    required String name,
+    required String code,
+    String? description,
+  }) {
+    final l10n = context.l10n;
+    final text = description?.trim();
+
+    return showShadDialog<void>(
+      context: context,
+      builder: (dialogContext) => ShadDialog(
+        title: Text(name),
+        description: Text(code),
+        actions: [
+          ShadButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(l10n.close),
+          ),
+        ],
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          // long descriptions scroll instead of overflowing the dialog
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxHeight: 280),
+            child: SingleChildScrollView(
+              child: Text(
+                (text == null || text.isEmpty)
+                    ? l10n.no_voucher_description
+                    : text,
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 
@@ -84,7 +128,7 @@ class _MyVoucherListViewPageState extends ConsumerState<MyVoucherListViewPage> {
             onPressed: () {
               _openClaimForm(vm);
             },
-            child: Text("Claim voucher"),
+            child: Text(context.l10n.claimVoucher),
           ),
         ),
       ],

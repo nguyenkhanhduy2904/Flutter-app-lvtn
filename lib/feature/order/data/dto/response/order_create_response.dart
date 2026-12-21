@@ -16,6 +16,7 @@ abstract class OrderCreateResponse with _$OrderCreateResponse {
     @DecimalConverter() required Decimal discountedAmount,
     @DecimalConverter() required Decimal deliveryFee,
     @DecimalConverter() required Decimal deliveryDiscount,
+    String? vnpayUrl
   }) = _OrderCreateResponse;
 
   factory OrderCreateResponse.fromJson(Map<String, dynamic> json) =>

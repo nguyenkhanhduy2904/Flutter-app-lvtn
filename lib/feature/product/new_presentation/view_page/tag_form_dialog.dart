@@ -13,6 +13,7 @@ import 'package:restaurant_app_fe/share/ui/new_component/app_loading_overlay.dar
 import 'package:restaurant_app_fe/share/ui/new_component/app_select_option.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_single_select.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class TagFormDialog extends ConsumerStatefulWidget {
   const TagFormDialog({super.key, this.tag});
@@ -43,8 +44,8 @@ class _TagFormDialogState extends ConsumerState<TagFormDialog> {
     final state = ref.watch(tagSubmitViewModelProvider);
     final isEditing = (widget.tag != null);
     final options = [
-      AppSelectOption(value: TagStatus.ACTIVE, label: "ACTIVE"),
-      AppSelectOption(value: TagStatus.INACTIVE, label: "INACTIVE"),
+      AppSelectOption(value: TagStatus.ACTIVE, label: context.l10n.active),
+      AppSelectOption(value: TagStatus.INACTIVE, label: context.l10n.inactive),
     ];
 
     return ShadDialog(
@@ -59,7 +60,7 @@ class _TagFormDialogState extends ConsumerState<TagFormDialog> {
               children: [
                 AppInputField(
                   id: "tag-name",
-                  label: "Tag name",
+                  label: context.l10n.tagName,
                   controller: tagNameController,
 
                   placeholder: (widget.tag?.name != null
@@ -76,7 +77,7 @@ class _TagFormDialogState extends ConsumerState<TagFormDialog> {
                 if (isEditing)
                   AppSingleSelect(
                     id: "tag-status",
-                    label: "Status",
+                    label: context.l10n.status,
                     options: options,
                     initialValue: widget.tag?.status,
                   ),

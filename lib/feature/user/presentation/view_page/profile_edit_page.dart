@@ -15,6 +15,7 @@ import 'package:restaurant_app_fe/share/ui/new_component/app_select_option.dart'
 import 'package:restaurant_app_fe/share/ui/new_component/app_single_select.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_toast.dart'; // adjust path
 import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class ProfileEditPage extends ConsumerStatefulWidget {
   const ProfileEditPage({super.key});
@@ -55,7 +56,7 @@ class _ProfileEditPageState extends ConsumerState<ProfileEditPage> {
     final state = ref.watch(profileEditViewModelProvider);
 
     return Scaffold(
-      appBar: AppAppBar(title: 'Edit profile', leading: AppBackButton()),
+      appBar: AppAppBar(title: context.l10n.editProfile, leading: AppBackButton()),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
@@ -72,8 +73,8 @@ class _ProfileEditPageState extends ConsumerState<ProfileEditPage> {
       formKey: _formKey,
       child: ShadCard(
         width: double.infinity,
-        title: const Text('Personal info'),
-        description: const Text('This is how others will see you.'),
+        title: Text(context.l10n.personalInfo),
+        description: Text(context.l10n.thisIsHowOthers),
         child: Padding(
           padding: const EdgeInsets.only(top: 16),
           child: Column(
@@ -82,21 +83,21 @@ class _ProfileEditPageState extends ConsumerState<ProfileEditPage> {
               AppInputField(
                 id: 'displayname',
                 controller: _displayNameController,
-                label: 'Display name',
+                label: context.l10n.displayname,
                 enable: !isSubmitting,
               ),
               const SizedBox(height: 16),
               AppInputField(
                 id: 'phone',
                 controller: _phoneController,
-                label: 'Phone',
+                label: context.l10n.phone,
                 keyboardInputType: TextInputType.phone,
                 enable: !isSubmitting,
               ),
               const SizedBox(height: 16),
               AppSingleSelect(
                 id: 'gender',
-                label: 'Gender',
+                label: context.l10n.gender,
                 options: _genderOptions,
                 initialValue: userInfo?.gender,
               ),
@@ -115,7 +116,7 @@ class _ProfileEditPageState extends ConsumerState<ProfileEditPage> {
                           ).colorScheme.primaryForeground,
                         ),
                       )
-                    : const Text('Save changes'),
+                    : Text(context.l10n.saveChanges),
               ),
             ],
           ),
@@ -138,7 +139,7 @@ class _ProfileEditPageState extends ConsumerState<ProfileEditPage> {
     final gender = values['gender'] as GenderEnum?;
 
     if (gender == null) {
-      AppToast.error(context, title: 'Please select a gender');
+      AppToast.error(context, title: context.l10n.pleaseSelectAGender);
       return;
     }
 
@@ -150,10 +151,10 @@ class _ProfileEditPageState extends ConsumerState<ProfileEditPage> {
 
     final result = ref.read(profileEditViewModelProvider);
     if (result.status == ProfileSubmitStatus.success) {
-      AppToast.success(context, title: 'Profile updated');
+      AppToast.success(context, title: context.l10n.profileUpdated);
       context.pop(true);
     } else {
-      AppToast.error(context, title: 'Could not save your profile');
+      AppToast.error(context, title: context.l10n.couldNotSaveYour);
     }
   }
 }

@@ -42,10 +42,6 @@ class _ViewReviewWidgetState extends ConsumerState<ViewReviewWidget> {
     final isEmpty = state.response.isEmpty;
     final failed = state.listStatus == ReviewListLoadStatus.failure;
 
-    
-
-
-
     if (failed) {
       return Center(
         child: AppButton(
@@ -58,7 +54,7 @@ class _ViewReviewWidgetState extends ConsumerState<ViewReviewWidget> {
       );
     }
 
-    if (isEmpty && isLoading) {
+    if (isEmpty && !isLoading && !failed) {
       return Center(child: Text(l10n.no_review));
     }
 

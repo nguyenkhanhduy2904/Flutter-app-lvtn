@@ -3,6 +3,7 @@ import 'package:restaurant_app_fe/core/network/interceptor_dio_provider.dart';
 import 'package:restaurant_app_fe/feature/user/data/api/user_api.dart';
 import 'package:restaurant_app_fe/feature/user/data/dto/avatar_change_response.dart';
 import 'package:restaurant_app_fe/feature/user/data/dto/profile_enum.dart';
+import 'package:restaurant_app_fe/feature/user/data/dto/request/address_request.dart';
 import 'package:restaurant_app_fe/feature/user/data/dto/request/avatar_change_request.dart';
 import 'package:restaurant_app_fe/feature/user/data/dto/request/update_profile_request.dart';
 import 'package:restaurant_app_fe/feature/user/data/dto/staff_info.dart';
@@ -61,5 +62,17 @@ class UserRepository {
 
   Future<ApiResponse<StaffInfo>> getMyStaffInfo() {
     return _userApi.getMyStaffInfo();
+  }
+
+  Future<ApiResponse<UserInfoResponse>> addAddress(AddressRequest request) {
+    return _userApi.addAddress(request);
+  }
+
+  Future<ApiResponse<UserInfoResponse>> removeAddress(String addressId) {
+    return _userApi.removeAddress(addressId);
+  }
+
+  Future<ApiResponse<UserInfoResponse>> setDefaultAddress(String addressId) {
+    return _userApi.setDefaultAddress(addressId);
   }
 }

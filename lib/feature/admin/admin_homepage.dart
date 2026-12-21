@@ -115,12 +115,12 @@ class _AdminHomepageState extends ConsumerState<AdminHomepage> {
             },
             child: Text(l10n.manage_vouchers),
           ),
-          AppButton(
-            alignment: MainAxisAlignment.start,
-            variant: AppButtonVariant.ghost,
-            onPressed: () {},
-            child: Text(l10n.manage_campaigns),
-          ),
+          // AppButton(
+          //   alignment: MainAxisAlignment.start,
+          //   variant: AppButtonVariant.ghost,
+          //   onPressed: () {},
+          //   child: Text(l10n.manage_campaigns),
+          // ),
         ],
       ),
     );

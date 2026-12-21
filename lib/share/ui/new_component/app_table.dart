@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_table_column.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class AppTable<T> extends StatelessWidget {
   final List<T> items;
@@ -11,7 +12,7 @@ class AppTable<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (items.isEmpty) {
-      return const Center(child: Text('No data available'));
+      return Center(child: Text(context.l10n.noDataAvailable));
     }
     return ShadTable.list(
       columnSpanExtent: (index) {

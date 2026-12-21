@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class AppImagePicker extends StatelessWidget {
   const AppImagePicker({
@@ -90,13 +91,13 @@ class AppImagePicker extends StatelessWidget {
                 enabled: images.length < maxItems,
                 onPressed: _pick,
                 leading: const Icon(LucideIcons.imagePlus, size: 16),
-                child: Text('Add image (${images.length}/$maxItems)'),
+                child: Text(context.l10n.addImage('${images.length}', '${maxItems}')),
               ),
             ),
             if (images.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(
-                'Tap an image to remove it.',
+                context.l10n.tapAnImageTo,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.muted,
               ),
@@ -135,7 +136,7 @@ class _EmptyHero extends StatelessWidget {
               color: theme.colorScheme.mutedForeground,
             ),
             const SizedBox(height: 8),
-            Text('Tap to choose images', style: theme.textTheme.muted),
+            Text(context.l10n.tapToChooseImages, style: theme.textTheme.muted),
           ],
         ),
       ),

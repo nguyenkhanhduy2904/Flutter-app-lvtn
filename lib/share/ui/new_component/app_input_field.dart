@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class AppInputField extends StatelessWidget {
@@ -17,6 +18,7 @@ class AppInputField extends StatelessWidget {
     this.enable = true,
     this.focusNode,
     this.onChanged,
+    this.inputFormatters,
   });
 
   final String? id;
@@ -32,6 +34,7 @@ class AppInputField extends StatelessWidget {
   final bool enable;
   final FocusNode? focusNode;
   final ValueChanged<String>? onChanged;
+  final List<TextInputFormatter>? inputFormatters;
 
   @override
   Widget build(BuildContext context) {
@@ -49,6 +52,7 @@ class AppInputField extends StatelessWidget {
       enabled: enable,
       focusNode: focusNode,
       onChanged: onChanged,
+      inputFormatters: inputFormatters,
     );
   }
 }

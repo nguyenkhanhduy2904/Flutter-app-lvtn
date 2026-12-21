@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_select_option.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class AppMultipleSelect<T> extends StatefulWidget {
   const AppMultipleSelect({
@@ -99,7 +100,7 @@ class _AppMultipleSelectState<T> extends State<AppMultipleSelect<T>> {
         }
       },
       onSearchChanged: widget.onSearch ?? (value) {},
-      searchPlaceholder: Text("Search..."),
+      searchPlaceholder: Text(context.l10n.search),
 
       options: [
         ...widget.options.map((option) {

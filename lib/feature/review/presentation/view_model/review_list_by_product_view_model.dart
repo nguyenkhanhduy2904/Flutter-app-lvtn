@@ -28,6 +28,9 @@ class ReviewListByProductViewModel extends Notifier<ReviewListByProductState> {
     try {
       final repo = ref.read(reviewRepositoryProvider);
       final response = await repo.getReviewByProductId(productId, page, size);
+
+      if (!ref.mounted) return;
+
       state = state.copyWith(
         listStatus: ReviewListLoadStatus.success,
         response: response.data?.content ?? [],
@@ -35,10 +38,13 @@ class ReviewListByProductViewModel extends Notifier<ReviewListByProductState> {
         currentPage: page,
       );
     } catch (error, stackTrace) {
+      if (!ref.mounted) return;
+
       state = state.copyWith(
         listStatus: ReviewListLoadStatus.failure,
         errorMessage: "Error loading review",
       );
+
       debugPrint('Error: $error');
       debugPrintStack(stackTrace: stackTrace);
     }

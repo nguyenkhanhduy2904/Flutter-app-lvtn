@@ -13,6 +13,7 @@ import 'package:restaurant_app_fe/share/ui/new_component/app_input_field.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_separator.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_toast.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
@@ -59,7 +60,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
        if (previous?.authStatus != AuthStatus.authenticate &&
           next.authStatus == AuthStatus.authenticate &&
           next.userInfo!.role == "ADMIN") {
-        context.go('/home');
+        context.go('/admin-home');
       }
     });
 
@@ -84,13 +85,13 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         child: AppCard(
           title: SizedBox(
             width: double.infinity,
-            child: Text("Login", textAlign: TextAlign.center),
+            child: Text(context.l10n.login, textAlign: TextAlign.center),
           ),
           footer: Center(
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text("Don't have an account?"),
+                Text(context.l10n.donTHaveAn),
                 AppButton(
                   variant: AppButtonVariant.link,
 
@@ -99,8 +100,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                     // Navigate to register page
                     context.go("/register");
                   },
-                  child: const Text(
-                    "Register",
+                  child: Text(
+                    context.l10n.register,
                     style: TextStyle(
                       color: Color(0xFF0000EE),
                       fontWeight: FontWeight.w500,
@@ -116,14 +117,14 @@ class _LoginPageState extends ConsumerState<LoginPage> {
             children: [
               AppInputField(
                 controller: emailController,
-                label: "Email",
+                label: context.l10n.email,
                 placeholder: "Enter your email...",
                 enable: !state.isLoading,
               ),
               SizedBox(height: 10),
               AppInputField(
                 controller: passwordController,
-                label: "Password",
+                label: context.l10n.password,
                 hideText: hidePassword,
                 placeholder: "Enter your password",
                 enable: !state.isLoading,
@@ -154,7 +155,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   enable: !state.isLoading,
                   onPressed: () {},
                   child: Text(
-                    "Forgot password?",
+                    context.l10n.forgotPassword,
                     style: TextStyle(
                       color: const Color(0xFF0000EE),
                       fontWeight: FontWeight.w500,
@@ -182,30 +183,30 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             ).colorScheme.primaryForeground,
                           ),
                         )
-                      : Text("Login"),
+                      : Text(context.l10n.login),
                 ),
               ),
-              AppSeparator(direction: SeparatorDirection.horizontal),
-              SizedBox(
-                width: 500,
-                child: AppButton(
-                  variant: AppButtonVariant.secondary,
+              // AppSeparator(direction: SeparatorDirection.horizontal),
+              // SizedBox(
+              //   width: 500,
+              //   child: AppButton(
+              //     variant: AppButtonVariant.secondary,
 
-                  onPressed: () {},
-                  child: state.isLoading
-                      ? SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: ShadTheme.of(
-                              context,
-                            ).colorScheme.secondaryForeground,
-                          ),
-                        )
-                      : Text("Login with Google"),
-                ),
-              ),
+              //     onPressed: () {},
+              //     child: state.isLoading
+              //         ? SizedBox(
+              //             width: 20,
+              //             height: 20,
+              //             child: CircularProgressIndicator(
+              //               strokeWidth: 2,
+              //               color: ShadTheme.of(
+              //                 context,
+              //               ).colorScheme.secondaryForeground,
+              //             ),
+              //           )
+              //         : Text(context.l10n.loginWithGoogle),
+              //   ),
+              // ),
             ],
           ),
         ),

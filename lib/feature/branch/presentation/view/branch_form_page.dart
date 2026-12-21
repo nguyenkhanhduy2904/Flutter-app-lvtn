@@ -14,6 +14,7 @@ import 'package:restaurant_app_fe/share/ui/component/app_multi_select.dart';
 import 'package:restaurant_app_fe/share/ui/component/app_radio_option.dart';
 import 'package:restaurant_app_fe/share/ui/component/app_switch_tile.dart';
 import 'package:restaurant_app_fe/share/ui/component/app_text_field.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class BranchFormPage extends ConsumerStatefulWidget {
   const BranchFormPage({super.key, this.branch});
@@ -147,13 +148,13 @@ class _BranchFormPageState extends ConsumerState<BranchFormPage> {
           spacing: 16,
           children: [
             AppTextField(
-              label: 'Name',
+              label: context.l10n.name,
               controller: nameController,
               errorText: nameError,
             ),
-            AppTextField(label: 'Address', controller: addressController),
+            AppTextField(label: context.l10n.address, controller: addressController),
             AppTextField(
-              label: 'Longitude',
+              label: context.l10n.longitude,
               controller: longitudeController,
               errorText: longitudeError,
               keyboardType: const TextInputType.numberWithOptions(
@@ -162,7 +163,7 @@ class _BranchFormPageState extends ConsumerState<BranchFormPage> {
               ),
             ),
             AppTextField(
-              label: 'Latitude',
+              label: context.l10n.latitude,
               controller: latitudeController,
               errorText: latitudeError,
               keyboardType: const TextInputType.numberWithOptions(
@@ -173,7 +174,7 @@ class _BranchFormPageState extends ConsumerState<BranchFormPage> {
 
             if (isEditing)
               AppDropdown<BranchStatus>(
-                label: 'Status',
+                label: context.l10n.status,
                 items: BranchStatus.values,
                 itemLabel: (s) => s.name,
                 value: status,
@@ -182,22 +183,22 @@ class _BranchFormPageState extends ConsumerState<BranchFormPage> {
 
             if (isEditing)
               AppSwitchTile(
-                title: 'Change product availability',
-                subtitle: 'Leave off to keep the current products as they are',
+                title: context.l10n.changeProductAvailability,
+                subtitle: context.l10n.leaveOffToKeep,
                 value: changeProducts,
                 onChanged: (v) => setState(() => changeProducts = v),
               ),
 
             if (showProducts) ...[
               AppRadioGroup<bool>(
-                title: 'Product availability',
+                title: context.l10n.productAvailability,
                 value: haveEveryProduct,
-                options: const [
-                  AppRadioOption(value: true, label: 'All products'),
+                options: [
+                  AppRadioOption(value: true, label: context.l10n.allProducts),
                   AppRadioOption(
                     value: false,
-                    label: 'All products except...',
-                    subtitle: 'Choose the products this branch does not sell',
+                    label: context.l10n.allProductsExcept,
+                    subtitle: context.l10n.chooseTheProductsThis,
                   ),
                 ],
                 onChanged: (v) {
@@ -210,7 +211,7 @@ class _BranchFormPageState extends ConsumerState<BranchFormPage> {
               ),
               if (!haveEveryProduct)
                 AppMultiSelect(
-                  title: 'Excluded products',
+                  title: context.l10n.excludedProducts,
                   items: state.products,
                   selectedIds: excludedProductIds,
                   idOf: (p) => p.id,

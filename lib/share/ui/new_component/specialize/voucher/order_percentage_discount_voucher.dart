@@ -1,6 +1,7 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_input_field.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class OrderPercentageDiscountVoucher extends StatefulWidget {
   const OrderPercentageDiscountVoucher({super.key});
@@ -27,7 +28,7 @@ class _OrderPercentageDiscountVoucherState
         AppInputField(
           id: "percentage",
           controller: controller,
-          label: "Percentage: ",
+          label: context.l10n.percentage,
           keyboardInputType: TextInputType.numberWithOptions(
             signed: false,
             decimal: true,

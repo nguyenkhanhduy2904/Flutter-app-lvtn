@@ -10,6 +10,7 @@ import 'package:restaurant_app_fe/share/ui/component/app_dialog.dart';
 import 'package:restaurant_app_fe/share/ui/component/app_switch_tile.dart';
 import 'package:restaurant_app_fe/share/ui/component/app_text_field.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class IngredientFormDialog extends ConsumerStatefulWidget {
   const IngredientFormDialog({super.key, this.ingredient});
@@ -99,7 +100,7 @@ class _IngredientFormDialogState extends ConsumerState<IngredientFormDialog> {
         ShadButton.outline(
           enabled: !isSubmitting,
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
         AppButton(
           label: isEditing ? 'Save changes' : 'Create',
@@ -112,19 +113,19 @@ class _IngredientFormDialogState extends ConsumerState<IngredientFormDialog> {
         spacing: 16,
         children: [
           AppTextField(
-            label: 'Name',
+            label: context.l10n.name,
             controller: nameController,
             errorText: nameError,
           ),
-          AppTextField(label: 'Description', controller: descriptionController),
+          AppTextField(label: context.l10n.description, controller: descriptionController),
           AppTextField(
-            label: 'Unit',
+            label: context.l10n.unit,
             controller: unitController,
             errorText: unitError,
           ),
           if (isEditing)
             AppSwitchTile(
-              title: 'Active',
+              title: context.l10n.active2,
               value: isActive,
               onChanged: isSubmitting
                   ? null

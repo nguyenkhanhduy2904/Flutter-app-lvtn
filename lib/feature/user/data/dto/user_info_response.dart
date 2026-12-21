@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:restaurant_app_fe/feature/user/data/dto/address_response.dart';
 import 'package:restaurant_app_fe/feature/user/data/dto/profile_enum.dart';
 
 part 'user_info_response.freezed.dart';
@@ -14,9 +15,12 @@ abstract class UserInfoResponse with _$UserInfoResponse {
     required String status,
     String? phone,
     GenderEnum? gender,
-    String? avatarUrl
+    String? avatarUrl,
+    @Default([]) List<AddressResponse> addresses,
+    required bool isVerify
   }) = _UserInfoResponse;
 
+ 
   factory UserInfoResponse.fromJson(Map<String, dynamic> json) =>
       _$UserInfoResponseFromJson(json);
 }

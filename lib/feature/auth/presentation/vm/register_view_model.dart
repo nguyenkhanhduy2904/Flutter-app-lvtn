@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:restaurant_app_fe/core/storage/token_storage.dart';
@@ -32,6 +33,16 @@ class RegisterViewModel extends Notifier<RegisterState> {
           .onAuthenticated(response.data!);
 
       state = state.copyWith(isLoading: false);
+    } on DioException catch (error, stackTrace) {
+      state = state.copyWith(
+        isLoading: false,
+        errorMessage:
+            error.response?.data?['message']?.toString() ?? error.message,
+      );
+
+      debugPrint('Status: ${error.response?.statusCode}');
+      debugPrint('Data: ${error.response?.data}');
+      debugPrintStack(stackTrace: stackTrace);
     } catch (error, stackTrace) {
       state = state.copyWith(isLoading: false, errorMessage: error.toString());
 

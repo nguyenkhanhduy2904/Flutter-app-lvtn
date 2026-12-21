@@ -10,6 +10,7 @@ import 'package:restaurant_app_fe/share/ui/component/app_dialog.dart';
 import 'package:restaurant_app_fe/share/ui/component/app_switch_tile.dart';
 import 'package:restaurant_app_fe/share/ui/component/app_text_field.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class TagFormDialog extends ConsumerStatefulWidget {
   const TagFormDialog({super.key, this.tag});
@@ -77,7 +78,7 @@ class _TagFormDialogState extends ConsumerState<TagFormDialog> {
         ShadButton.outline(
           enabled: !isSubmitting,
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
         AppButton(
           label: _isEditing ? 'Save changes' : 'Create',
@@ -90,13 +91,13 @@ class _TagFormDialogState extends ConsumerState<TagFormDialog> {
         spacing: 16,
         children: [
           AppTextField(
-            label: 'Name',
+            label: context.l10n.name,
             controller: _nameController,
             errorText: _nameError,
           ),
           if (_isEditing)
             AppSwitchTile(
-              title: 'Active',
+              title: context.l10n.active2,
               value: _status == TagStatus.ACTIVE,
               onChanged: isSubmitting
                   ? null

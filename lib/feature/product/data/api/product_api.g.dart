@@ -313,6 +313,98 @@ class _ProductApi implements ProductApi {
     return _value;
   }
 
+  @override
+  Future<ApiResponse<PageResponse<ProductSummaryResponse>>> getBestSeller(
+    String from,
+    String to,
+    int page,
+    int size,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'from': from,
+      r'to': to,
+      r'page': page,
+      r'size': size,
+    };
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options =
+        _setStreamType<ApiResponse<PageResponse<ProductSummaryResponse>>>(
+          Options(method: 'GET', headers: _headers, extra: _extra)
+              .compose(
+                _dio.options,
+                '/product/best-seller',
+                queryParameters: queryParameters,
+                data: _data,
+              )
+              .copyWith(
+                baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl),
+              ),
+        );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ApiResponse<PageResponse<ProductSummaryResponse>> _value;
+    try {
+      _value = ApiResponse<PageResponse<ProductSummaryResponse>>.fromJson(
+        _result.data!,
+        (json) => PageResponse<ProductSummaryResponse>.fromJson(
+          json as Map<String, dynamic>,
+          (json) =>
+              ProductSummaryResponse.fromJson(json as Map<String, dynamic>),
+        ),
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<ApiResponse<PageResponse<ProductSummaryResponse>>> getNewArrivals(
+    int fromLastDays,
+    int page,
+    int size,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'fromLastDays': fromLastDays,
+      r'page': page,
+      r'size': size,
+    };
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options =
+        _setStreamType<ApiResponse<PageResponse<ProductSummaryResponse>>>(
+          Options(method: 'GET', headers: _headers, extra: _extra)
+              .compose(
+                _dio.options,
+                '/product/new-arrival',
+                queryParameters: queryParameters,
+                data: _data,
+              )
+              .copyWith(
+                baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl),
+              ),
+        );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ApiResponse<PageResponse<ProductSummaryResponse>> _value;
+    try {
+      _value = ApiResponse<PageResponse<ProductSummaryResponse>>.fromJson(
+        _result.data!,
+        (json) => PageResponse<ProductSummaryResponse>.fromJson(
+          json as Map<String, dynamic>,
+          (json) =>
+              ProductSummaryResponse.fromJson(json as Map<String, dynamic>),
+        ),
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||

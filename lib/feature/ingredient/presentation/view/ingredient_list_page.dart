@@ -11,6 +11,7 @@ import 'package:restaurant_app_fe/share/ui/component/app_data_table.dart';
 import 'package:restaurant_app_fe/share/ui/component/app_dialog.dart';
 import 'package:restaurant_app_fe/share/ui/component/app_toast.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class IngredientListPage extends ConsumerStatefulWidget {
   const IngredientListPage({super.key});
@@ -63,7 +64,7 @@ class _IngredientListPageState extends ConsumerState<IngredientListPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Ingredients'),
+        title: Text(context.l10n.ingredients),
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
@@ -95,7 +96,7 @@ class _IngredientListPageState extends ConsumerState<IngredientListPage> {
             ? _buildTable(state)
             : Center(
                 child: AppButton(
-                  label: 'Retry',
+                  label: context.l10n.retry,
                   onPressed: () => ref
                       .read(ingredientListViewModelProvider.notifier)
                       .getIngredientList(
@@ -114,10 +115,10 @@ class _IngredientListPageState extends ConsumerState<IngredientListPage> {
     return AppDataTable<IngredientDto>(
       items: state.ingredients,
       columns: [
-        AppDataColumn(title: 'Name', cell: (_, i) => Text(i.name)),
-        AppDataColumn(title: 'Unit', width: 80, cell: (_, i) => Text(i.unit)),
+        AppDataColumn(title: context.l10n.name, cell: (_, i) => Text(i.name)),
+        AppDataColumn(title: context.l10n.unit, width: 80, cell: (_, i) => Text(i.unit)),
         AppDataColumn(
-          title: 'Status',
+          title: context.l10n.status,
           width: 100,
           cell: (_, i) => ShadBadge(
             child: Text(
@@ -130,7 +131,7 @@ class _IngredientListPageState extends ConsumerState<IngredientListPage> {
           width: 90,
           cell: (_, i) => ShadButton.ghost(
             onPressed: () => _openIngredientDialog(i),
-            child: const Text('Edit'),
+            child: Text(context.l10n.edit),
           ),
         ),
       ],

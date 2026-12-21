@@ -3,6 +3,7 @@ import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:restaurant_app_fe/feature/auth/presentation/state/auth_state.dart';
 import 'package:restaurant_app_fe/feature/auth/presentation/vm/auth_view_model.dart';
+import 'package:restaurant_app_fe/feature/user/data/dto/user_info_response.dart';
 import 'package:restaurant_app_fe/feature/user/presentation/view_page/change_avatar_dialog.dart';
 import 'package:restaurant_app_fe/l10n/app_localizations.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_app_bar.dart';
@@ -12,6 +13,7 @@ import 'package:restaurant_app_fe/share/ui/new_component/app_dialog.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_toast.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class ProfilePage extends ConsumerStatefulWidget {
   const ProfilePage({super.key});
@@ -31,7 +33,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [_buildAvatarSection(state), _buildOptionSection()],
+          children: [_buildAvatarSection(state), _buildOptionSection(state)],
         ),
       ),
     );
@@ -83,7 +85,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
               SizedBox(
                 width: double.infinity,
                 child: AppButton(
-                  child: Text("Edit"),
+                  child: Text(context.l10n.edit),
                   variant: AppButtonVariant.primary,
                   onPressed: () {
                     context.push("/profile-edit");
@@ -97,18 +99,21 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
     );
   }
 
-  Widget _buildOptionSection() {
+  Widget _buildOptionSection(AuthState state) {
     return Padding(
       padding: const EdgeInsets.only(top: 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 8,
         children: [
-          _buildOptionItem(
-            icon: Icons.maps_home_work_outlined,
-            label: l10n.user_address,
-            onPressed: () {},
-          ),
+          if (state.userInfo?.role == "CUSTOMER")
+            _buildOptionItem(
+              icon: Icons.maps_home_work_outlined,
+              label: l10n.user_address,
+              onPressed: () {
+                context.push("/address-setting");
+              },
+            ),
           _buildOptionItem(
             icon: Icons.language,
             label: l10n.user_language,
@@ -119,7 +124,9 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
           _buildOptionItem(
             icon: Icons.brush_outlined,
             label: l10n.user_theme,
-            onPressed: () {},
+            onPressed: () {
+              context.push("/theme-setting");
+            },
           ),
           _buildOptionItem(
             icon: Icons.logout,

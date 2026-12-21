@@ -11,6 +11,7 @@ import 'package:restaurant_app_fe/share/ui/new_component/app_button.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_loading_overlay.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class ChooseVoucherListViewPage extends ConsumerStatefulWidget {
   const ChooseVoucherListViewPage({super.key});
@@ -35,7 +36,7 @@ class _ChooseVoucherListViewPageState
     final state = ref.watch(chooseVoucherViewModelProvider);
     final vm = ref.read(chooseVoucherViewModelProvider.notifier);
     return Scaffold(
-      appBar: AppAppBar(title: "Choose voucher", leading: AppBackButton()),
+      appBar: AppAppBar(title: context.l10n.chooseVoucher, leading: AppBackButton()),
       body: AppLoadingOverlay(
         isLoading: state.listStatus == ChooseVoucherListLoadStatus.loading,
         child: SafeArea(
@@ -50,7 +51,7 @@ class _ChooseVoucherListViewPageState
           child: AppButton(
             variant: AppButtonVariant.primary,
             onPressed: _confirm,
-            child: const Text("Confirm"),
+            child: Text(context.l10n.confirm),
           ),
         ),
       ),

@@ -15,6 +15,7 @@ import 'package:restaurant_app_fe/share/ui/new_component/app_loading_overlay.dar
 import 'package:restaurant_app_fe/share/ui/new_component/app_toast.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class ProductCreatePage extends ConsumerStatefulWidget {
   const ProductCreatePage({super.key});
@@ -61,7 +62,7 @@ class _ProductCreatePageState extends ConsumerState<ProductCreatePage> {
       next,
     ) {
       if (next == ProductSubmitStatus.success) {
-        AppToast.success(context, title: 'Product created');
+        AppToast.success(context, title: context.l10n.productCreated);
         context.pop(true);
       } else if (next == ProductSubmitStatus.failure) {
         AppToast.error(
@@ -82,7 +83,7 @@ class _ProductCreatePageState extends ConsumerState<ProductCreatePage> {
       canPop: !submitting, // don't leave mid-upload
       child: Scaffold(
         appBar: AppAppBar(
-          title: 'New product · ${_titles[step]}',
+          title: context.l10n.newProduct('${_titles[step]}'),
           leading: AppBackButton(),
         ),
         body: AppLoadingOverlay(
@@ -107,7 +108,7 @@ class _ProductCreatePageState extends ConsumerState<ProductCreatePage> {
                   Expanded(
                     child: ShadButton.outline(
                       onPressed: submitting ? null : vm.back,
-                      child: const Text('Back'),
+                      child: Text(context.l10n.back),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -134,13 +135,13 @@ class _ProductCreatePageState extends ConsumerState<ProductCreatePage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('Could not load tags and ingredients'),
+            Text(context.l10n.couldNotLoadTags),
             const SizedBox(height: 12),
             ShadButton.outline(
               onPressed: () => ref
                   .read(productCreateViewModelProvider.notifier)
                   .loadLookup(),
-              child: const Text('Retry'),
+              child: Text(context.l10n.retry),
             ),
           ],
         ),

@@ -52,7 +52,7 @@ class AuthViewModel extends Notifier<AuthState> {
     try {
       final me = await ref.read(userRepositoryProvider).getMe();
 
-      if (me.success && me.data != null) {
+      if (me.success && me.data != null && me.data!.status == "ACTIVE") {
         final staffInfo = await _loadStaffInfo(me.data!);
         state = state.copyWith(
           authStatus: AuthStatus.authenticate,

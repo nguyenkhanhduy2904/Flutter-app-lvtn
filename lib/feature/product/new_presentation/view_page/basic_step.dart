@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_model/product_create_view_model.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class BasicsStep extends ConsumerWidget {
   const BasicsStep({super.key, required this.formKey});
@@ -22,7 +23,7 @@ class BasicsStep extends ConsumerWidget {
         children: [
           ShadInputFormField(
             id: 'name',
-            label: const Text('Name'),
+            label: Text(context.l10n.name),
             initialValue: draft.name,
             onChanged: (v) => vm.setBasic(name: v),
             validator: (v) => v.trim().isEmpty ? 'Name is required' : null,
@@ -30,14 +31,14 @@ class BasicsStep extends ConsumerWidget {
           const SizedBox(height: 16),
           ShadTextareaFormField(
             id: 'desc',
-            label: const Text('Description'),
+            label: Text(context.l10n.description),
             initialValue: draft.desc,
             onChanged: (v) => vm.setBasic(desc: v),
           ),
           const SizedBox(height: 16),
           ShadInputFormField(
             id: 'unitPrice',
-            label: const Text('Unit price'),
+            label: Text(context.l10n.unitPrice),
             initialValue: draft.unitPrice,
             keyboardType: TextInputType.number,
             onChanged: (v) => vm.setBasic(unitPrice: v),
@@ -75,7 +76,7 @@ class _TagPicker extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Tags', style: theme.textTheme.small),
+        Text(context.l10n.tags, style: theme.textTheme.small),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,

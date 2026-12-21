@@ -20,6 +20,7 @@ import 'package:restaurant_app_fe/share/ui/new_component/app_separator.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_toast.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class StaffOrderDetailPage extends ConsumerStatefulWidget {
   const StaffOrderDetailPage({super.key, required this.orderId});
@@ -70,20 +71,20 @@ class _StaffOrderDetailPageState extends ConsumerState<StaffOrderDetailPage> {
       if (previous?.statusStatus != OrderChangeStatusStatus.success &&
           next.statusStatus == OrderChangeStatusStatus.success) {
         context.pop(true);
-        AppToast.success(context, title: "Order status updated");
+        AppToast.success(context, title: context.l10n.orderStatusUpdated);
       }
       if (previous?.statusStatus != OrderChangeStatusStatus.failure &&
           next.statusStatus == OrderChangeStatusStatus.failure) {
         AppToast.error(
           context,
-          title: "Error update status: ${next.errorMessage}",
+          title: context.l10n.errorUpdateStatus('${next.errorMessage}'),
         );
       }
     });
 
     return Scaffold(
       appBar: AppAppBar(
-        title: "Order ${widget.orderId}",
+        title: context.l10n.order('${widget.orderId}'),
         leading: AppBackButton(),
       ),
       body: _buildBody(state),
@@ -140,14 +141,14 @@ class _StaffOrderDetailPageState extends ConsumerState<StaffOrderDetailPage> {
 
   Widget _deliveryInfoSection(OrderDetailResponse order) {
     return AppSection(
-      title: "Info",
+      title: context.l10n.info,
       child: Column(
         children: [
-          Text("Delivery to: ${order.address}"),
+          Text(context.l10n.deliveryTo('${order.address}')),
           const SizedBox(height: 5),
-          Text("Contact phone: ${order.contactPhone}"),
+          Text(context.l10n.contactPhone('${order.contactPhone}')),
           const SizedBox(height: 5),
-          Text("For: ${order.contactName}"),
+          Text(context.l10n.forText('${order.contactName}')),
           const SizedBox(height: 5),
         ],
       ),
@@ -156,7 +157,7 @@ class _StaffOrderDetailPageState extends ConsumerState<StaffOrderDetailPage> {
 
   Widget _itemsSection(List<Order2ItemDto> items) {
     return AppSection(
-      title: "Items",
+      title: context.l10n.items,
       child: Column(
         children: [
           for (Order2ItemDto i in items)
@@ -217,27 +218,27 @@ class _StaffOrderDetailPageState extends ConsumerState<StaffOrderDetailPage> {
 
   Widget _priceAndDiscountSection(OrderDetailResponse order) {
     return AppSection(
-      title: "Pricing:",
+      title: context.l10n.pricing,
       child: Column(
         children: [
-          Text("Total: ${CurrencyFormatter.format(order.priceBeforeDiscount)}"),
+          Text(context.l10n.total('${CurrencyFormatter.format(order.priceBeforeDiscount)}')),
           const SizedBox(height: 5),
           if (order.orderDiscount > Decimal.zero)
             Text(
-              "Order Discount: ${CurrencyFormatter.format(order.orderDiscount)}",
+              context.l10n.orderDiscount('${CurrencyFormatter.format(order.orderDiscount)}'),
             ),
           const SizedBox(height: 5),
-          Text("Delivery Fee: ${CurrencyFormatter.format(order.deliveryFee)}"),
+          Text(context.l10n.deliveryFee('${CurrencyFormatter.format(order.deliveryFee)}')),
           const SizedBox(height: 5),
           if (order.deliveryDiscount > Decimal.zero)
             Text(
-              "Delivery Discount: ${CurrencyFormatter.format(order.deliveryDiscount)}",
+              context.l10n.deliveryDiscount('${CurrencyFormatter.format(order.deliveryDiscount)}'),
             ),
           const SizedBox(height: 5),
 
           AppSeparator(direction: SeparatorDirection.horizontal),
 
-          Text("Final price: ${order.finalPrice}"),
+          Text(context.l10n.finalPrice('${order.finalPrice}')),
           const SizedBox(height: 5),
         ],
       ),
@@ -246,11 +247,11 @@ class _StaffOrderDetailPageState extends ConsumerState<StaffOrderDetailPage> {
 
   Widget _paymentInfoSection(PaymentDto payment) {
     return AppSection(
-      title: "Payment",
+      title: context.l10n.payment,
       child: Row(
         children: [
-          Text("Payment Method: ${payment.paymentMethod.name}"),
-          Text("Status: ${payment.paymentStatus.name}"),
+          Text(context.l10n.paymentMethod('${payment.paymentMethod.name}')),
+          Text(context.l10n.status2('${payment.paymentStatus.name}')),
         ],
       ),
     );

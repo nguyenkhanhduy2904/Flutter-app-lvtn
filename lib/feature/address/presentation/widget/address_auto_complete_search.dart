@@ -6,11 +6,17 @@ import 'package:restaurant_app_fe/feature/address/presentation/view_model/addres
 import 'package:restaurant_app_fe/share/model/address.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_input_field.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class AddressAutoCompleteSearch extends ConsumerStatefulWidget {
-  const AddressAutoCompleteSearch({super.key, required this.onAddressSelected});
+  const AddressAutoCompleteSearch({
+    super.key,
+    required this.onAddressSelected,
+    this.initialText,
+  });
 
   final ValueChanged<Address> onAddressSelected;
+  final String? initialText;
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() =>
@@ -24,8 +30,8 @@ class _AddressAutoCompleteSearchState
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
+    textSearchController.text = widget.initialText ?? '';
     focusNode.addListener(_onFocusChanged);
   }
 
@@ -82,9 +88,9 @@ class _AddressAutoCompleteSearchState
 
       case AddressSearchStatus.success:
         if (state.addresses.isEmpty) {
-          return const Padding(
+          return Padding(
             padding: EdgeInsets.all(12),
-            child: Text('No addresses found.'),
+            child: Text(context.l10n.noAddressesFound),
           );
         }
 

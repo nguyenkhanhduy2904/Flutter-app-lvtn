@@ -14,6 +14,7 @@ import 'package:restaurant_app_fe/share/ui/new_component/app_select_option.dart'
 import 'package:restaurant_app_fe/share/ui/new_component/app_single_select.dart';
 
 import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class IngredientFormDialog extends ConsumerStatefulWidget {
   const IngredientFormDialog({super.key, this.ingredientDto});
@@ -53,8 +54,8 @@ class _IngredientFormDialogState extends ConsumerState<IngredientFormDialog> {
     final isEditing = (widget.ingredientDto != null);
 
     final options = [
-      AppSelectOption(value: IngredientStatus.ACTIVE, label: "ACTIVE"),
-      AppSelectOption(value: IngredientStatus.INACTIVE, label: "INACTIVE"),
+      AppSelectOption(value: IngredientStatus.ACTIVE, label: context.l10n.active),
+      AppSelectOption(value: IngredientStatus.INACTIVE, label: context.l10n.inactive),
     ];
 
     return ShadDialog(
@@ -69,7 +70,7 @@ class _IngredientFormDialogState extends ConsumerState<IngredientFormDialog> {
               children: [
                 AppInputField(
                   id: "ingredient-name",
-                  label: "Ingredient Name",
+                  label: context.l10n.ingredientName,
                   controller: ingreNameController,
 
                   validator: (value) {
@@ -81,7 +82,7 @@ class _IngredientFormDialogState extends ConsumerState<IngredientFormDialog> {
                 ),
                 AppInputField(
                   id: "ingredient-desc",
-                  label: "Ingredient Description",
+                  label: context.l10n.ingredientDescription,
                   controller: ingreDescController,
 
                   // validator: (value) {
@@ -93,7 +94,7 @@ class _IngredientFormDialogState extends ConsumerState<IngredientFormDialog> {
                 ),
                 AppInputField(
                   id: "ingredient-unit",
-                  label: "Ingredient Unit",
+                  label: context.l10n.ingredientUnit,
                   controller: ingreUnitController,
 
                   validator: (value) {
@@ -106,7 +107,7 @@ class _IngredientFormDialogState extends ConsumerState<IngredientFormDialog> {
                 if (isEditing)
                   AppSingleSelect(
                     id: "ingredient-status",
-                    label: "Status",
+                    label: context.l10n.status,
                     options: options,
                     initialValue: widget.ingredientDto?.status,
                   ),

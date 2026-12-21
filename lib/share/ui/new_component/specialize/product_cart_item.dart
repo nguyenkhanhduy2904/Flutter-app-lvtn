@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:restaurant_app_fe/feature/cart/data/entity/cart_item.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class ProductCartItem extends StatelessWidget {
   const ProductCartItem({
@@ -215,22 +216,22 @@ class ProductCartItem extends StatelessWidget {
     final result = await showShadDialog<String>(
       context: context,
       builder: (dialogContext) => ShadDialog(
-        title: const Text('Note for the kitchen'),
+        title: Text(context.l10n.product_note_for_kitchen),
         actions: [
           ShadButton.outline(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           ShadButton(
             onPressed: () => Navigator.of(dialogContext).pop(controller.text),
-            child: const Text('Save'),
+            child: Text(context.l10n.save),
           ),
         ],
         child: Padding(
           padding: const EdgeInsets.only(top: 12),
           child: ShadTextarea(
             controller: controller,
-            placeholder: const Text('e.g. no onions, extra spicy'),
+            placeholder: Text(context.l10n.eGNoOnions),
             minHeight: 80,
           ),
         ),

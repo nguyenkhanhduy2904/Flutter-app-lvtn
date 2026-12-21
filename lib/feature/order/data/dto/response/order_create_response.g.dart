@@ -24,6 +24,7 @@ _OrderCreateResponse _$OrderCreateResponseFromJson(Map<String, dynamic> json) =>
       deliveryDiscount: const DecimalConverter().fromJson(
         json['deliveryDiscount'] as num,
       ),
+      vnpayUrl: json['vnpayUrl'] as String?,
     );
 
 Map<String, dynamic> _$OrderCreateResponseToJson(
@@ -43,6 +44,7 @@ Map<String, dynamic> _$OrderCreateResponseToJson(
   'deliveryDiscount': const DecimalConverter().toJson(
     instance.deliveryDiscount,
   ),
+  'vnpayUrl': instance.vnpayUrl,
 };
 
 Value? _$JsonConverterFromJson<Json, Value>(

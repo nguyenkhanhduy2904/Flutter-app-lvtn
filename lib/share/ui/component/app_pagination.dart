@@ -1,6 +1,7 @@
 // lib/ui/components/app_pagination.dart
 import 'package:flutter/material.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class AppPagination extends StatelessWidget {
   const AppPagination({
@@ -26,22 +27,28 @@ class AppPagination extends StatelessWidget {
 
     return Row(
       children: [
-        Text('$first-$last of $totalItems', style: theme.textTheme.muted),
-        const Spacer(),
+        Text(
+          context.l10n.paginationRange(first, last, totalItems),
+          style: theme.textTheme.muted,
+        ),
+        Spacer(),
         ShadButton.outline(
           size: ShadButtonSize.sm,
           enabled: page > 1,
           onPressed: () => onPageChanged(page - 1),
-          child: const Text('Previous'),
+          child: Text(context.l10n.previous),
         ),
         const SizedBox(width: 12),
-        Text('Page $page of $_totalPages', style: theme.textTheme.small),
+        Text(
+          context.l10n.pageOf('${page}', '${_totalPages}'),
+          style: theme.textTheme.small,
+        ),
         const SizedBox(width: 12),
         ShadButton.outline(
           size: ShadButtonSize.sm,
           enabled: page < _totalPages,
           onPressed: () => onPageChanged(page + 1),
-          child: const Text('Next'),
+          child: Text(context.l10n.next),
         ),
       ],
     );

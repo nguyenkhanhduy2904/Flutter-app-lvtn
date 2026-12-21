@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$HomepageState {
 
- ProductListLoadStatus get productListStatus; TagListLoadStatus get tagListLoadStatus; List<ProductSummaryResponse> get products; List<TagResponse> get tags; String? get productsError; String? get tagsError;
+ ProductListLoadStatus get productListStatus; TagListLoadStatus get tagListLoadStatus; List<ProductSummaryResponse> get products; List<TagResponse> get tags; ProductListLoadStatus get bestSellStatus; List<ProductSummaryResponse> get bestSell; ProductListLoadStatus get newArriveStatus; List<ProductSummaryResponse> get newArrive; String? get bestSellerError; String? get newArrivalError; String? get productsError; String? get tagsError;
 /// Create a copy of HomepageState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $HomepageStateCopyWith<HomepageState> get copyWith => _$HomepageStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HomepageState&&(identical(other.productListStatus, productListStatus) || other.productListStatus == productListStatus)&&(identical(other.tagListLoadStatus, tagListLoadStatus) || other.tagListLoadStatus == tagListLoadStatus)&&const DeepCollectionEquality().equals(other.products, products)&&const DeepCollectionEquality().equals(other.tags, tags)&&(identical(other.productsError, productsError) || other.productsError == productsError)&&(identical(other.tagsError, tagsError) || other.tagsError == tagsError));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HomepageState&&(identical(other.productListStatus, productListStatus) || other.productListStatus == productListStatus)&&(identical(other.tagListLoadStatus, tagListLoadStatus) || other.tagListLoadStatus == tagListLoadStatus)&&const DeepCollectionEquality().equals(other.products, products)&&const DeepCollectionEquality().equals(other.tags, tags)&&(identical(other.bestSellStatus, bestSellStatus) || other.bestSellStatus == bestSellStatus)&&const DeepCollectionEquality().equals(other.bestSell, bestSell)&&(identical(other.newArriveStatus, newArriveStatus) || other.newArriveStatus == newArriveStatus)&&const DeepCollectionEquality().equals(other.newArrive, newArrive)&&(identical(other.bestSellerError, bestSellerError) || other.bestSellerError == bestSellerError)&&(identical(other.newArrivalError, newArrivalError) || other.newArrivalError == newArrivalError)&&(identical(other.productsError, productsError) || other.productsError == productsError)&&(identical(other.tagsError, tagsError) || other.tagsError == tagsError));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,productListStatus,tagListLoadStatus,const DeepCollectionEquality().hash(products),const DeepCollectionEquality().hash(tags),productsError,tagsError);
+int get hashCode => Object.hash(runtimeType,productListStatus,tagListLoadStatus,const DeepCollectionEquality().hash(products),const DeepCollectionEquality().hash(tags),bestSellStatus,const DeepCollectionEquality().hash(bestSell),newArriveStatus,const DeepCollectionEquality().hash(newArrive),bestSellerError,newArrivalError,productsError,tagsError);
 
 @override
 String toString() {
-  return 'HomepageState(productListStatus: $productListStatus, tagListLoadStatus: $tagListLoadStatus, products: $products, tags: $tags, productsError: $productsError, tagsError: $tagsError)';
+  return 'HomepageState(productListStatus: $productListStatus, tagListLoadStatus: $tagListLoadStatus, products: $products, tags: $tags, bestSellStatus: $bestSellStatus, bestSell: $bestSell, newArriveStatus: $newArriveStatus, newArrive: $newArrive, bestSellerError: $bestSellerError, newArrivalError: $newArrivalError, productsError: $productsError, tagsError: $tagsError)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $HomepageStateCopyWith<$Res>  {
   factory $HomepageStateCopyWith(HomepageState value, $Res Function(HomepageState) _then) = _$HomepageStateCopyWithImpl;
 @useResult
 $Res call({
- ProductListLoadStatus productListStatus, TagListLoadStatus tagListLoadStatus, List<ProductSummaryResponse> products, List<TagResponse> tags, String? productsError, String? tagsError
+ ProductListLoadStatus productListStatus, TagListLoadStatus tagListLoadStatus, List<ProductSummaryResponse> products, List<TagResponse> tags, ProductListLoadStatus bestSellStatus, List<ProductSummaryResponse> bestSell, ProductListLoadStatus newArriveStatus, List<ProductSummaryResponse> newArrive, String? bestSellerError, String? newArrivalError, String? productsError, String? tagsError
 });
 
 
@@ -62,13 +62,19 @@ class _$HomepageStateCopyWithImpl<$Res>
 
 /// Create a copy of HomepageState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? productListStatus = null,Object? tagListLoadStatus = null,Object? products = null,Object? tags = null,Object? productsError = freezed,Object? tagsError = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? productListStatus = null,Object? tagListLoadStatus = null,Object? products = null,Object? tags = null,Object? bestSellStatus = null,Object? bestSell = null,Object? newArriveStatus = null,Object? newArrive = null,Object? bestSellerError = freezed,Object? newArrivalError = freezed,Object? productsError = freezed,Object? tagsError = freezed,}) {
   return _then(_self.copyWith(
 productListStatus: null == productListStatus ? _self.productListStatus : productListStatus // ignore: cast_nullable_to_non_nullable
 as ProductListLoadStatus,tagListLoadStatus: null == tagListLoadStatus ? _self.tagListLoadStatus : tagListLoadStatus // ignore: cast_nullable_to_non_nullable
 as TagListLoadStatus,products: null == products ? _self.products : products // ignore: cast_nullable_to_non_nullable
 as List<ProductSummaryResponse>,tags: null == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
-as List<TagResponse>,productsError: freezed == productsError ? _self.productsError : productsError // ignore: cast_nullable_to_non_nullable
+as List<TagResponse>,bestSellStatus: null == bestSellStatus ? _self.bestSellStatus : bestSellStatus // ignore: cast_nullable_to_non_nullable
+as ProductListLoadStatus,bestSell: null == bestSell ? _self.bestSell : bestSell // ignore: cast_nullable_to_non_nullable
+as List<ProductSummaryResponse>,newArriveStatus: null == newArriveStatus ? _self.newArriveStatus : newArriveStatus // ignore: cast_nullable_to_non_nullable
+as ProductListLoadStatus,newArrive: null == newArrive ? _self.newArrive : newArrive // ignore: cast_nullable_to_non_nullable
+as List<ProductSummaryResponse>,bestSellerError: freezed == bestSellerError ? _self.bestSellerError : bestSellerError // ignore: cast_nullable_to_non_nullable
+as String?,newArrivalError: freezed == newArrivalError ? _self.newArrivalError : newArrivalError // ignore: cast_nullable_to_non_nullable
+as String?,productsError: freezed == productsError ? _self.productsError : productsError // ignore: cast_nullable_to_non_nullable
 as String?,tagsError: freezed == tagsError ? _self.tagsError : tagsError // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
@@ -155,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ProductListLoadStatus productListStatus,  TagListLoadStatus tagListLoadStatus,  List<ProductSummaryResponse> products,  List<TagResponse> tags,  String? productsError,  String? tagsError)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ProductListLoadStatus productListStatus,  TagListLoadStatus tagListLoadStatus,  List<ProductSummaryResponse> products,  List<TagResponse> tags,  ProductListLoadStatus bestSellStatus,  List<ProductSummaryResponse> bestSell,  ProductListLoadStatus newArriveStatus,  List<ProductSummaryResponse> newArrive,  String? bestSellerError,  String? newArrivalError,  String? productsError,  String? tagsError)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _HomepageState() when $default != null:
-return $default(_that.productListStatus,_that.tagListLoadStatus,_that.products,_that.tags,_that.productsError,_that.tagsError);case _:
+return $default(_that.productListStatus,_that.tagListLoadStatus,_that.products,_that.tags,_that.bestSellStatus,_that.bestSell,_that.newArriveStatus,_that.newArrive,_that.bestSellerError,_that.newArrivalError,_that.productsError,_that.tagsError);case _:
   return orElse();
 
 }
@@ -176,10 +182,10 @@ return $default(_that.productListStatus,_that.tagListLoadStatus,_that.products,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ProductListLoadStatus productListStatus,  TagListLoadStatus tagListLoadStatus,  List<ProductSummaryResponse> products,  List<TagResponse> tags,  String? productsError,  String? tagsError)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ProductListLoadStatus productListStatus,  TagListLoadStatus tagListLoadStatus,  List<ProductSummaryResponse> products,  List<TagResponse> tags,  ProductListLoadStatus bestSellStatus,  List<ProductSummaryResponse> bestSell,  ProductListLoadStatus newArriveStatus,  List<ProductSummaryResponse> newArrive,  String? bestSellerError,  String? newArrivalError,  String? productsError,  String? tagsError)  $default,) {final _that = this;
 switch (_that) {
 case _HomepageState():
-return $default(_that.productListStatus,_that.tagListLoadStatus,_that.products,_that.tags,_that.productsError,_that.tagsError);case _:
+return $default(_that.productListStatus,_that.tagListLoadStatus,_that.products,_that.tags,_that.bestSellStatus,_that.bestSell,_that.newArriveStatus,_that.newArrive,_that.bestSellerError,_that.newArrivalError,_that.productsError,_that.tagsError);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -196,10 +202,10 @@ return $default(_that.productListStatus,_that.tagListLoadStatus,_that.products,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ProductListLoadStatus productListStatus,  TagListLoadStatus tagListLoadStatus,  List<ProductSummaryResponse> products,  List<TagResponse> tags,  String? productsError,  String? tagsError)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ProductListLoadStatus productListStatus,  TagListLoadStatus tagListLoadStatus,  List<ProductSummaryResponse> products,  List<TagResponse> tags,  ProductListLoadStatus bestSellStatus,  List<ProductSummaryResponse> bestSell,  ProductListLoadStatus newArriveStatus,  List<ProductSummaryResponse> newArrive,  String? bestSellerError,  String? newArrivalError,  String? productsError,  String? tagsError)?  $default,) {final _that = this;
 switch (_that) {
 case _HomepageState() when $default != null:
-return $default(_that.productListStatus,_that.tagListLoadStatus,_that.products,_that.tags,_that.productsError,_that.tagsError);case _:
+return $default(_that.productListStatus,_that.tagListLoadStatus,_that.products,_that.tags,_that.bestSellStatus,_that.bestSell,_that.newArriveStatus,_that.newArrive,_that.bestSellerError,_that.newArrivalError,_that.productsError,_that.tagsError);case _:
   return null;
 
 }
@@ -211,7 +217,7 @@ return $default(_that.productListStatus,_that.tagListLoadStatus,_that.products,_
 
 
 class _HomepageState implements HomepageState {
-  const _HomepageState({this.productListStatus = ProductListLoadStatus.initial, this.tagListLoadStatus = TagListLoadStatus.initial, final  List<ProductSummaryResponse> products = const [], final  List<TagResponse> tags = const [], this.productsError, this.tagsError}): _products = products,_tags = tags;
+  const _HomepageState({this.productListStatus = ProductListLoadStatus.initial, this.tagListLoadStatus = TagListLoadStatus.initial, final  List<ProductSummaryResponse> products = const [], final  List<TagResponse> tags = const [], this.bestSellStatus = ProductListLoadStatus.initial, final  List<ProductSummaryResponse> bestSell = const [], this.newArriveStatus = ProductListLoadStatus.initial, final  List<ProductSummaryResponse> newArrive = const [], this.bestSellerError, this.newArrivalError, this.productsError, this.tagsError}): _products = products,_tags = tags,_bestSell = bestSell,_newArrive = newArrive;
   
 
 @override@JsonKey() final  ProductListLoadStatus productListStatus;
@@ -230,6 +236,24 @@ class _HomepageState implements HomepageState {
   return EqualUnmodifiableListView(_tags);
 }
 
+@override@JsonKey() final  ProductListLoadStatus bestSellStatus;
+ final  List<ProductSummaryResponse> _bestSell;
+@override@JsonKey() List<ProductSummaryResponse> get bestSell {
+  if (_bestSell is EqualUnmodifiableListView) return _bestSell;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_bestSell);
+}
+
+@override@JsonKey() final  ProductListLoadStatus newArriveStatus;
+ final  List<ProductSummaryResponse> _newArrive;
+@override@JsonKey() List<ProductSummaryResponse> get newArrive {
+  if (_newArrive is EqualUnmodifiableListView) return _newArrive;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_newArrive);
+}
+
+@override final  String? bestSellerError;
+@override final  String? newArrivalError;
 @override final  String? productsError;
 @override final  String? tagsError;
 
@@ -243,16 +267,16 @@ _$HomepageStateCopyWith<_HomepageState> get copyWith => __$HomepageStateCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HomepageState&&(identical(other.productListStatus, productListStatus) || other.productListStatus == productListStatus)&&(identical(other.tagListLoadStatus, tagListLoadStatus) || other.tagListLoadStatus == tagListLoadStatus)&&const DeepCollectionEquality().equals(other._products, _products)&&const DeepCollectionEquality().equals(other._tags, _tags)&&(identical(other.productsError, productsError) || other.productsError == productsError)&&(identical(other.tagsError, tagsError) || other.tagsError == tagsError));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HomepageState&&(identical(other.productListStatus, productListStatus) || other.productListStatus == productListStatus)&&(identical(other.tagListLoadStatus, tagListLoadStatus) || other.tagListLoadStatus == tagListLoadStatus)&&const DeepCollectionEquality().equals(other._products, _products)&&const DeepCollectionEquality().equals(other._tags, _tags)&&(identical(other.bestSellStatus, bestSellStatus) || other.bestSellStatus == bestSellStatus)&&const DeepCollectionEquality().equals(other._bestSell, _bestSell)&&(identical(other.newArriveStatus, newArriveStatus) || other.newArriveStatus == newArriveStatus)&&const DeepCollectionEquality().equals(other._newArrive, _newArrive)&&(identical(other.bestSellerError, bestSellerError) || other.bestSellerError == bestSellerError)&&(identical(other.newArrivalError, newArrivalError) || other.newArrivalError == newArrivalError)&&(identical(other.productsError, productsError) || other.productsError == productsError)&&(identical(other.tagsError, tagsError) || other.tagsError == tagsError));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,productListStatus,tagListLoadStatus,const DeepCollectionEquality().hash(_products),const DeepCollectionEquality().hash(_tags),productsError,tagsError);
+int get hashCode => Object.hash(runtimeType,productListStatus,tagListLoadStatus,const DeepCollectionEquality().hash(_products),const DeepCollectionEquality().hash(_tags),bestSellStatus,const DeepCollectionEquality().hash(_bestSell),newArriveStatus,const DeepCollectionEquality().hash(_newArrive),bestSellerError,newArrivalError,productsError,tagsError);
 
 @override
 String toString() {
-  return 'HomepageState(productListStatus: $productListStatus, tagListLoadStatus: $tagListLoadStatus, products: $products, tags: $tags, productsError: $productsError, tagsError: $tagsError)';
+  return 'HomepageState(productListStatus: $productListStatus, tagListLoadStatus: $tagListLoadStatus, products: $products, tags: $tags, bestSellStatus: $bestSellStatus, bestSell: $bestSell, newArriveStatus: $newArriveStatus, newArrive: $newArrive, bestSellerError: $bestSellerError, newArrivalError: $newArrivalError, productsError: $productsError, tagsError: $tagsError)';
 }
 
 
@@ -263,7 +287,7 @@ abstract mixin class _$HomepageStateCopyWith<$Res> implements $HomepageStateCopy
   factory _$HomepageStateCopyWith(_HomepageState value, $Res Function(_HomepageState) _then) = __$HomepageStateCopyWithImpl;
 @override @useResult
 $Res call({
- ProductListLoadStatus productListStatus, TagListLoadStatus tagListLoadStatus, List<ProductSummaryResponse> products, List<TagResponse> tags, String? productsError, String? tagsError
+ ProductListLoadStatus productListStatus, TagListLoadStatus tagListLoadStatus, List<ProductSummaryResponse> products, List<TagResponse> tags, ProductListLoadStatus bestSellStatus, List<ProductSummaryResponse> bestSell, ProductListLoadStatus newArriveStatus, List<ProductSummaryResponse> newArrive, String? bestSellerError, String? newArrivalError, String? productsError, String? tagsError
 });
 
 
@@ -280,13 +304,19 @@ class __$HomepageStateCopyWithImpl<$Res>
 
 /// Create a copy of HomepageState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? productListStatus = null,Object? tagListLoadStatus = null,Object? products = null,Object? tags = null,Object? productsError = freezed,Object? tagsError = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? productListStatus = null,Object? tagListLoadStatus = null,Object? products = null,Object? tags = null,Object? bestSellStatus = null,Object? bestSell = null,Object? newArriveStatus = null,Object? newArrive = null,Object? bestSellerError = freezed,Object? newArrivalError = freezed,Object? productsError = freezed,Object? tagsError = freezed,}) {
   return _then(_HomepageState(
 productListStatus: null == productListStatus ? _self.productListStatus : productListStatus // ignore: cast_nullable_to_non_nullable
 as ProductListLoadStatus,tagListLoadStatus: null == tagListLoadStatus ? _self.tagListLoadStatus : tagListLoadStatus // ignore: cast_nullable_to_non_nullable
 as TagListLoadStatus,products: null == products ? _self._products : products // ignore: cast_nullable_to_non_nullable
 as List<ProductSummaryResponse>,tags: null == tags ? _self._tags : tags // ignore: cast_nullable_to_non_nullable
-as List<TagResponse>,productsError: freezed == productsError ? _self.productsError : productsError // ignore: cast_nullable_to_non_nullable
+as List<TagResponse>,bestSellStatus: null == bestSellStatus ? _self.bestSellStatus : bestSellStatus // ignore: cast_nullable_to_non_nullable
+as ProductListLoadStatus,bestSell: null == bestSell ? _self._bestSell : bestSell // ignore: cast_nullable_to_non_nullable
+as List<ProductSummaryResponse>,newArriveStatus: null == newArriveStatus ? _self.newArriveStatus : newArriveStatus // ignore: cast_nullable_to_non_nullable
+as ProductListLoadStatus,newArrive: null == newArrive ? _self._newArrive : newArrive // ignore: cast_nullable_to_non_nullable
+as List<ProductSummaryResponse>,bestSellerError: freezed == bestSellerError ? _self.bestSellerError : bestSellerError // ignore: cast_nullable_to_non_nullable
+as String?,newArrivalError: freezed == newArrivalError ? _self.newArrivalError : newArrivalError // ignore: cast_nullable_to_non_nullable
+as String?,productsError: freezed == productsError ? _self.productsError : productsError // ignore: cast_nullable_to_non_nullable
 as String?,tagsError: freezed == tagsError ? _self.tagsError : tagsError // ignore: cast_nullable_to_non_nullable
 as String?,
   ));

@@ -261,4 +261,564 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get cancel => 'Hủy';
+
+  @override
+  String get noAddressesFound => 'Không tìm thấy địa chỉ.';
+
+  @override
+  String get donTHaveAn => 'Chưa có tài khoản?';
+
+  @override
+  String get forgotPassword => 'Quên mật khẩu?';
+
+  @override
+  String get loginWithGoogle => 'Đăng nhập bằng Google';
+
+  @override
+  String get alreadyHaveAnAccount => 'Đã có tài khoản?';
+
+  @override
+  String get confirmPassword => 'Xác nhận mật khẩu';
+
+  @override
+  String get continueWithGoogle => 'Tiếp tục với Google';
+
+  @override
+  String get passwordAndConfirmedPassword =>
+      'Mật khẩu và mật khẩu xác nhận không khớp';
+
+  @override
+  String get address => 'Địa chỉ';
+
+  @override
+  String get longitude => 'Kinh độ';
+
+  @override
+  String get latitude => 'Vĩ độ';
+
+  @override
+  String get changeProductAvailability => 'Thay đổi sản phẩm được bán';
+
+  @override
+  String get leaveOffToKeep => 'Tắt để giữ nguyên các sản phẩm hiện tại';
+
+  @override
+  String get productAvailability => 'Sản phẩm được bán';
+
+  @override
+  String get allProducts => 'Tất cả sản phẩm';
+
+  @override
+  String get allProductsExcept => 'Tất cả sản phẩm trừ...';
+
+  @override
+  String get chooseTheProductsThis =>
+      'Chọn các sản phẩm chi nhánh này không bán';
+
+  @override
+  String get excludedProducts => 'Sản phẩm loại trừ';
+
+  @override
+  String get yourCart => 'Giỏ hàng của bạn';
+
+  @override
+  String get yourCartIsEmpty => 'Giỏ hàng của bạn đang trống';
+
+  @override
+  String get proceedToCheckout => 'Tiến hành thanh toán';
+
+  @override
+  String get active => 'HOẠT ĐỘNG';
+
+  @override
+  String get inactive => 'KHÔNG HOẠT ĐỘNG';
+
+  @override
+  String get ingredientName => 'Tên nguyên liệu';
+
+  @override
+  String get ingredientDescription => 'Mô tả nguyên liệu';
+
+  @override
+  String get ingredientUnit => 'Đơn vị nguyên liệu';
+
+  @override
+  String get description => 'Mô tả';
+
+  @override
+  String get active2 => 'Hoạt động';
+
+  @override
+  String get ingredients => 'Nguyên liệu';
+
+  @override
+  String get orderSuccessfullyCancelled => 'Đã hủy đơn hàng thành công';
+
+  @override
+  String get couldNotCancelOrder => 'Không thể hủy đơn hàng';
+
+  @override
+  String order(String orderId) {
+    return 'Đơn hàng $orderId';
+  }
+
+  @override
+  String get info => 'Thông tin';
+
+  @override
+  String deliveryTo(String address) {
+    return 'Giao đến: $address';
+  }
+
+  @override
+  String contactPhone(String contactPhone) {
+    return 'Số điện thoại liên hệ: $contactPhone';
+  }
+
+  @override
+  String forText(String contactName) {
+    return 'Người nhận: $contactName';
+  }
+
+  @override
+  String get items => 'Các món';
+
+  @override
+  String get pricing => 'Chi tiết giá:';
+
+  @override
+  String total(String priceBeforeDiscount) {
+    return 'Tổng tiền: $priceBeforeDiscount';
+  }
+
+  @override
+  String orderDiscount(String orderDiscount) {
+    return 'Giảm giá đơn hàng: $orderDiscount';
+  }
+
+  @override
+  String deliveryFee(String deliveryFee) {
+    return 'Phí giao hàng: $deliveryFee';
+  }
+
+  @override
+  String deliveryDiscount(String deliveryDiscount) {
+    return 'Giảm phí giao hàng: $deliveryDiscount';
+  }
+
+  @override
+  String finalPrice(String finalPrice) {
+    return 'Thành tiền: $finalPrice';
+  }
+
+  @override
+  String get payment => 'Thanh toán';
+
+  @override
+  String paymentMethod(String name) {
+    return 'Phương thức thanh toán: $name';
+  }
+
+  @override
+  String status2(String name) {
+    return 'Trạng thái: $name';
+  }
+
+  @override
+  String get cancelOrder => 'Hủy đơn hàng';
+
+  @override
+  String get areYouSureYou => 'Bạn có chắc muốn hủy đơn hàng này không?';
+
+  @override
+  String get thisActionCanNot =>
+      'Hành động này không thể hoàn tác. Đơn hàng của bạn sẽ bị hủy.';
+
+  @override
+  String get keepOrder => 'Giữ đơn hàng';
+
+  @override
+  String get cancelOrder2 => 'Hủy đơn hàng';
+
+  @override
+  String get orderHistory => 'Lịch sử đơn hàng';
+
+  @override
+  String createOrderSuccessOrder(String orderId) {
+    return 'Tạo đơn hàng thành công, mã đơn: $orderId';
+  }
+
+  @override
+  String get preview => 'Xem trước';
+
+  @override
+  String get chooseVouchers => 'Chọn voucher';
+
+  @override
+  String get placeOrder => 'Đặt hàng';
+
+  @override
+  String get paymentMethod2 => 'Phương thức thanh toán:';
+
+  @override
+  String get errorLoadingPreviewOrder => 'Lỗi khi tải bản xem trước đơn hàng';
+
+  @override
+  String get unitPrice => 'Đơn giá';
+
+  @override
+  String get tags => 'Nhãn';
+
+  @override
+  String get addOption => 'Thêm tùy chọn';
+
+  @override
+  String get option => 'Tùy chọn';
+
+  @override
+  String get eGSpiceLevel => 'VD: Mức độ cay';
+
+  @override
+  String get customerMustChooseOne => 'Khách hàng phải chọn một';
+
+  @override
+  String get eGMedium => 'VD: Vừa';
+
+  @override
+  String get addItem => 'Thêm mục';
+
+  @override
+  String get productCreated => 'Đã tạo sản phẩm';
+
+  @override
+  String newProduct(String value) {
+    return 'Sản phẩm mới · $value';
+  }
+
+  @override
+  String get back => 'Quay lại';
+
+  @override
+  String get couldNotLoadTags => 'Không thể tải nhãn và nguyên liệu';
+
+  @override
+  String get basics => 'Thông tin cơ bản';
+
+  @override
+  String images(String length) {
+    return 'Hình ảnh ($length)';
+  }
+
+  @override
+  String get noImages => 'Không có hình ảnh';
+
+  @override
+  String get main => 'Chính';
+
+  @override
+  String options(String length) {
+    return 'Tùy chọn ($length)';
+  }
+
+  @override
+  String get noOptions => 'Không có tùy chọn';
+
+  @override
+  String get required => 'Bắt buộc';
+
+  @override
+  String sizes(String length) {
+    return 'Kích cỡ ($length)';
+  }
+
+  @override
+  String get noSizes => 'Không có kích cỡ';
+
+  @override
+  String get addSize => 'Thêm kích cỡ';
+
+  @override
+  String get additionalPrice => 'Giá cộng thêm';
+
+  @override
+  String get addedToTheBase => 'Được cộng vào giá gốc. Nhập 0 nếu không có.';
+
+  @override
+  String get addIngredient => 'Thêm nguyên liệu';
+
+  @override
+  String get ingredient => 'Nguyên liệu';
+
+  @override
+  String get qty => 'SL';
+
+  @override
+  String get tagName => 'Tên nhãn';
+
+  @override
+  String get managingOrder => 'Quản lý đơn hàng';
+
+  @override
+  String get noOrdersHere => 'Chưa có đơn hàng nào';
+
+  @override
+  String get orderStatusUpdated => 'Đã cập nhật trạng thái đơn hàng';
+
+  @override
+  String errorUpdateStatus(String errorMessage) {
+    return 'Lỗi cập nhật trạng thái: $errorMessage';
+  }
+
+  @override
+  String get changeAvatar => 'Đổi ảnh đại diện';
+
+  @override
+  String get imagePicker => 'Chọn ảnh';
+
+  @override
+  String get uploadError => 'Lỗi tải lên';
+
+  @override
+  String get editProfile => 'Chỉnh sửa hồ sơ';
+
+  @override
+  String get personalInfo => 'Thông tin cá nhân';
+
+  @override
+  String get thisIsHowOthers => 'Đây là cách người khác nhìn thấy bạn.';
+
+  @override
+  String get phone => 'Số điện thoại';
+
+  @override
+  String get gender => 'Giới tính';
+
+  @override
+  String get saveChanges => 'Lưu thay đổi';
+
+  @override
+  String get pleaseSelectAGender => 'Vui lòng chọn giới tính';
+
+  @override
+  String get profileUpdated => 'Đã cập nhật hồ sơ';
+
+  @override
+  String get couldNotSaveYour => 'Không thể lưu hồ sơ của bạn';
+
+  @override
+  String get chooseVoucher => 'Chọn voucher';
+
+  @override
+  String get confirm => 'Xác nhận';
+
+  @override
+  String claimSuccess(String voucherName) {
+    return 'Nhận $voucherName thành công';
+  }
+
+  @override
+  String get errorClaimVoucher => 'Lỗi khi nhận voucher';
+
+  @override
+  String get claimVoucher => 'Nhận voucher';
+
+  @override
+  String get claim => 'Nhận';
+
+  @override
+  String successCreateNewVoucher(String voucherName) {
+    return 'Tạo voucher mới thành công: $voucherName';
+  }
+
+  @override
+  String get errorCreatingVoucher => 'Lỗi khi tạo voucher';
+
+  @override
+  String get createVoucher => 'Tạo voucher';
+
+  @override
+  String get voucherName => 'Tên voucher';
+
+  @override
+  String get voucherCode => 'Mã voucher';
+
+  @override
+  String get maxClaim => 'Số lượt nhận tối đa';
+
+  @override
+  String get voucherDescription => 'Mô tả voucher...';
+
+  @override
+  String get voucherType => 'Loại voucher';
+
+  @override
+  String get target => 'Đối tượng áp dụng';
+
+  @override
+  String get myVouchers => 'Voucher của tôi';
+
+  @override
+  String get detail => 'Chi tiết';
+
+  @override
+  String get done => 'Xong';
+
+  @override
+  String paginationRange(int first, int last, int totalItems) {
+    return '$first-$last trên $totalItems';
+  }
+
+  @override
+  String get previous => 'Trước';
+
+  @override
+  String pageOf(String page, String totalPages) {
+    return 'Trang $page / $totalPages';
+  }
+
+  @override
+  String get next => 'Sau';
+
+  @override
+  String get somethingWentWrong => 'Đã xảy ra lỗi';
+
+  @override
+  String addImage(String length, String maxItems) {
+    return 'Thêm ảnh ($length/$maxItems)';
+  }
+
+  @override
+  String get tapAnImageTo => 'Nhấn vào ảnh để xóa.';
+
+  @override
+  String get tapToChooseImages => 'Nhấn để chọn ảnh';
+
+  @override
+  String get search => 'Tìm kiếm...';
+
+  @override
+  String get noDataAvailable => 'Không có dữ liệu';
+
+  @override
+  String get eGNoOnions => 'VD: không hành, thêm cay';
+
+  @override
+  String get underKm => 'Dưới (km)';
+
+  @override
+  String get discountAmount => 'Số tiền giảm';
+
+  @override
+  String get percentage => 'Phần trăm: ';
+
+  @override
+  String get theme_system => 'Chủ đề hệ thống';
+
+  @override
+  String get theme_light => 'Sáng';
+
+  @override
+  String get theme_dark => 'Tối';
+
+  @override
+  String get new_arrival => 'Sản phẩm mới';
+
+  @override
+  String get best_sell => 'Bán chạy nhất';
+
+  @override
+  String get all_products => 'Tất cả sản phẩm';
+
+  @override
+  String get see_all => 'Xem tất cả';
+
+  @override
+  String get no_address_yet => 'Chưa có địa chỉ';
+
+  @override
+  String get add_address => 'Thêm địa chỉ';
+
+  @override
+  String get add_address_description => 'Nhập thông tin địa chỉ mới.';
+
+  @override
+  String get address_name_label => 'Tên';
+
+  @override
+  String get address_name_hint => 'Nhà, Công ty...';
+
+  @override
+  String get address_detail_label => 'Địa chỉ';
+
+  @override
+  String get address_detail_hint => 'Số nhà, đường, phường, quận, thành phố';
+
+  @override
+  String get set_as_default_address => 'Đặt làm mặc định';
+
+  @override
+  String get default_label => 'Mặc định';
+
+  @override
+  String get invalid_phone => 'SĐT không hợp lệ';
+
+  @override
+  String get close => 'Đóng';
+
+  @override
+  String get no_voucher_description => 'Voucher này chưa có mô tả.';
+
+  @override
+  String get orders_ongoing => 'Đang xử lý';
+
+  @override
+  String get orders_completed => 'Hoàn thành';
+
+  @override
+  String get orders_failed => 'Đã hủy / thất bại';
+
+  @override
+  String get no_orders_in_group => 'Chưa có đơn hàng nào';
+
+  @override
+  String get od_vouchers => 'Voucher';
+
+  @override
+  String get od_address => 'Địa chỉ giao hàng';
+
+  @override
+  String get od_phone => 'Số điện thoại';
+
+  @override
+  String get od_contact => 'Người nhận';
+
+  @override
+  String get od_subtotal => 'Tạm tính';
+
+  @override
+  String get od_order_discount => 'Giảm giá đơn hàng';
+
+  @override
+  String get od_delivery_fee => 'Phí giao hàng';
+
+  @override
+  String get od_delivery_discount => 'Giảm phí giao hàng';
+
+  @override
+  String get od_total => 'Tổng cộng';
+
+  @override
+  String get od_payment_method => 'Phương thức';
+
+  @override
+  String get od_payment_status => 'Trạng thái';
+
+  @override
+  String get od_pay_pending => 'Chờ thanh toán';
+
+  @override
+  String get od_pay_completed => 'Đã thanh toán';
+
+  @override
+  String get od_pay_cancelled => 'Đã hủy';
 }

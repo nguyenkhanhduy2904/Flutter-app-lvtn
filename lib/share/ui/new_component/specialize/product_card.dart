@@ -1,5 +1,7 @@
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widget_previews.dart';
+import 'package:restaurant_app_fe/share/converter/currency_formatter.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 class ProductCard extends StatelessWidget {
@@ -14,7 +16,7 @@ class ProductCard extends StatelessWidget {
 
   final ImageProvider? image;
   final String name;
-  final String price;
+  final Decimal price;
   final List<Widget>? tag;
   final VoidCallback? onPressed;
 
@@ -62,7 +64,7 @@ class ProductCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    price,
+                    CurrencyFormatter.format(price),
                     style: theme.textTheme.small.copyWith(
                       color: theme.colorScheme.primary,
                       fontWeight: FontWeight.w600,

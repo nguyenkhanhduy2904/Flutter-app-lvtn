@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:restaurant_app_fe/feature/auth/presentation/vm/auth_view_model.dart';
 import 'package:restaurant_app_fe/l10n/app_localizations.dart';
 import 'package:restaurant_app_fe/share/provider/app_locale_provider.dart';
+import 'package:restaurant_app_fe/share/provider/app_theme_mode_provider.dart';
 import 'package:restaurant_app_fe/share/router/app_router.dart';
 import 'package:restaurant_app_fe/share/shared_pref/shared_preferences_provider.dart';
 
@@ -42,10 +43,12 @@ class _RestaurantAppFEState extends ConsumerState<RestaurantAppFE> {
   Widget build(BuildContext context) {
     final appRouter = ref.watch(appRouterProvider);
     final locale = ref.watch(appLocaleProvider);
+    final themeMode = ref.watch(appThemeModeProvider); // add this
 
     return ShadApp.router(
       routerConfig: appRouter,
       locale: locale,
+      themeMode: themeMode, // add this
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       theme: ShadThemeData(

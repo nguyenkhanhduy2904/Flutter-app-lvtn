@@ -37,11 +37,13 @@ import 'package:restaurant_app_fe/feature/product/presentation/view/tag_list_pag
 import 'package:restaurant_app_fe/feature/product/presentation/view/tag_page.dart';
 import 'package:restaurant_app_fe/feature/review/presentation/view/post_review_page.dart';
 import 'package:restaurant_app_fe/feature/showcase/presentation/view/widget_showcase_page.dart';
+import 'package:restaurant_app_fe/feature/user/presentation/view_page/address_setting.dart';
 import 'package:restaurant_app_fe/feature/user/presentation/view_page/create_new_staff_page.dart';
 import 'package:restaurant_app_fe/feature/user/presentation/view_page/language_setting_page.dart';
 import 'package:restaurant_app_fe/feature/user/presentation/view_page/profile_edit_page.dart';
 import 'package:restaurant_app_fe/feature/user/presentation/view_page/profile_page.dart';
 import 'package:restaurant_app_fe/feature/user/presentation/view_page/staff_management_page.dart';
+import 'package:restaurant_app_fe/feature/user/presentation/view_page/theme_setting_page.dart';
 import 'package:restaurant_app_fe/feature/voucher/presentation/view_page/choose_voucher_list_view_page.dart';
 import 'package:restaurant_app_fe/feature/voucher/presentation/view_page/create_voucher_view_page.dart';
 import 'package:restaurant_app_fe/feature/voucher/presentation/view_page/my_voucher_list_view_page.dart';
@@ -229,6 +231,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/language-setting',
         builder: (context, state) => const LanguageSettingPage(),
+      ),
+      GoRoute(
+        path: '/theme-setting',
+        builder: (context, state) => const ThemeSettingPage(),
+      ),
+      GoRoute(
+        path: '/address-setting',
+        builder: (context, state) => const AddressSetting(),
       ),
       GoRoute(
         path: '/post-review',

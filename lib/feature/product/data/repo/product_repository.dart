@@ -73,4 +73,21 @@ class ProductRepository {
   Future<ApiResponse<ProductDetailResponse>> getProductDetail(String id) {
     return _productApi.getProductDetail(id);
   }
+
+  Future<ApiResponse<PageResponse<ProductSummaryResponse>>> getBestSeller(
+    String from,
+    String to,
+    int page,
+    int size,
+  ) {
+    return _productApi.getBestSeller(from, to, page, size);
+  }
+
+  Future<ApiResponse<PageResponse<ProductSummaryResponse>>> getNewArrivals(
+    int fromLastDays,
+    int page,
+    int size,
+  ) {
+    return _productApi.getNewArrivals(fromLastDays, page, size);
+  }
 }

@@ -1,5 +1,6 @@
 // lib/ui/components/app_multi_select.dart
 import 'package:flutter/material.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class AppMultiSelect<T> extends StatelessWidget {
   const AppMultiSelect({
@@ -51,7 +52,7 @@ class AppMultiSelect<T> extends StatelessWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Done'),
+              child: Text(context.l10n.done),
             ),
           ],
         ),

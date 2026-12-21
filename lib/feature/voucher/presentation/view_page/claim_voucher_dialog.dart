@@ -9,6 +9,7 @@ import 'package:restaurant_app_fe/share/ui/new_component/app_loading_overlay.dar
 import 'package:restaurant_app_fe/share/ui/new_component/app_toast.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class ClaimVoucherDialog extends ConsumerStatefulWidget {
   const ClaimVoucherDialog({super.key});
@@ -38,14 +39,14 @@ class _ClaimVoucherDialogState extends ConsumerState<ClaimVoucherDialog> {
         context.pop(true);
         AppToast.success(
           context,
-          title: "Claim ${next.response?.voucherName} success",
+          title: context.l10n.claimSuccess('${next.response?.voucherName}'),
         );
       }
       if (previous?.claimStatus != ClaimVoucherStatus.failure &&
           next.claimStatus == ClaimVoucherStatus.failure) {
         AppToast.error(
           context,
-          title: "Error claim voucher",
+          title: context.l10n.errorClaimVoucher,
           description: next.errorMessage,
         );
       }
@@ -54,14 +55,14 @@ class _ClaimVoucherDialogState extends ConsumerState<ClaimVoucherDialog> {
     return AppLoadingOverlay(
       isLoading: state.claimStatus == ClaimVoucherStatus.submitting,
       child: ShadDialog(
-        title: Text("Claim voucher"),
+        title: Text(context.l10n.claimVoucher),
         actions: [
           AppButton(
             variant: AppButtonVariant.primary,
             onPressed: () {
               _submit(vm);
             },
-            child: Text("Claim"),
+            child: Text(context.l10n.claim),
           ),
         ],
         child: ShadForm(

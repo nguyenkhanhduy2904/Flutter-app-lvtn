@@ -12,6 +12,7 @@ import 'package:restaurant_app_fe/share/ui/new_component/app_section.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_toast.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class ChangeAvatarDialog extends ConsumerStatefulWidget {
   const ChangeAvatarDialog({super.key});
@@ -36,7 +37,7 @@ class _ChangeAvatarDialogState extends ConsumerState<ChangeAvatarDialog> {
             AppButton(
               variant: AppButtonVariant.primary,
               onPressed: _changeAvatar,
-              child: Text("Change Avatar"),
+              child: Text(context.l10n.changeAvatar),
             ),
           ],
         ),
@@ -46,7 +47,7 @@ class _ChangeAvatarDialogState extends ConsumerState<ChangeAvatarDialog> {
 
   Widget _buildImagePickerArea() {
     return AppSection(
-      title: "Image Picker",
+      title: context.l10n.imagePicker,
       child: Material(
         color: Colors.transparent,
         child: AppImagePicker(
@@ -70,7 +71,7 @@ class _ChangeAvatarDialogState extends ConsumerState<ChangeAvatarDialog> {
     if (!mounted) return;
 
     if (uploadIds == null) {
-      AppToast.error(context, title: "Upload Error");
+      AppToast.error(context, title: context.l10n.uploadError);
       return;
     }
 

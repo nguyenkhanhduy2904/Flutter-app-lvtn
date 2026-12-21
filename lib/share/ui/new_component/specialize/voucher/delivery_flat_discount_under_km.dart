@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_input_field.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class DeliveryFlatDiscountUnderKm extends StatefulWidget {
   const DeliveryFlatDiscountUnderKm({super.key});
@@ -28,7 +29,7 @@ class _DeliveryFlatDiscountUnderKmState
         AppInputField(
           id: "km",
           controller: kmController,
-          label: "Under KM",
+          label: context.l10n.underKm,
           keyboardInputType: TextInputType.numberWithOptions(
             signed: false,
             decimal: true,
@@ -50,7 +51,7 @@ class _DeliveryFlatDiscountUnderKmState
         AppInputField(
           id: "discountAmount",
           controller: discountAmountController,
-          label: "Discount Amount",
+          label: context.l10n.discountAmount,
           keyboardInputType: TextInputType.numberWithOptions(
             signed: false,
             decimal: false,

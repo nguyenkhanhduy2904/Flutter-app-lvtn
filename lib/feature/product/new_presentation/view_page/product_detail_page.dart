@@ -25,6 +25,7 @@ import 'package:restaurant_app_fe/share/ui/new_component/app_toast.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/specialize/product_image_carousel.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class ProductDetailPage extends ConsumerStatefulWidget {
   const ProductDetailPage({super.key, required this.productId});
@@ -286,11 +287,11 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Size', style: theme.textTheme.h4),
+        Text(context.l10n.product_size, style: theme.textTheme.h4),
         const SizedBox(height: 8),
         ShadSelect<String>(
           initialValue: _selectedSize(product)!.id,
-          placeholder: Text('Select size'),
+          placeholder: Text(context.l10n.product_select_size),
           options: [
             for (final s in sizes)
               ShadOption(

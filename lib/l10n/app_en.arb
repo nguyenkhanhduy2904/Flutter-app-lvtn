@@ -86,5 +86,342 @@
       }
     }
   },
-  "cancel": "Cancel"
+  "cancel": "Cancel",
+  "noAddressesFound": "No addresses found.",
+  "donTHaveAn": "Don't have an account?",
+  "forgotPassword": "Forgot password?",
+  "loginWithGoogle": "Login with Google",
+  "alreadyHaveAnAccount": "Already have an account?",
+  "confirmPassword": "Confirm Password",
+  "continueWithGoogle": "Continue with Google",
+  "passwordAndConfirmedPassword": "Password and Confirmed password are not the same",
+  "address": "Address",
+  "longitude": "Longitude",
+  "latitude": "Latitude",
+  "changeProductAvailability": "Change product availability",
+  "leaveOffToKeep": "Leave off to keep the current products as they are",
+  "productAvailability": "Product availability",
+  "allProducts": "All products",
+  "allProductsExcept": "All products except...",
+  "chooseTheProductsThis": "Choose the products this branch does not sell",
+  "excludedProducts": "Excluded products",
+  "yourCart": "Your cart",
+  "yourCartIsEmpty": "Your cart is empty",
+  "proceedToCheckout": "Proceed to checkout",
+  "active": "ACTIVE",
+  "inactive": "INACTIVE",
+  "ingredientName": "Ingredient Name",
+  "ingredientDescription": "Ingredient Description",
+  "ingredientUnit": "Ingredient Unit",
+  "description": "Description",
+  "active2": "Active",
+  "ingredients": "Ingredients",
+  "orderSuccessfullyCancelled": "Order successfully cancelled",
+  "couldNotCancelOrder": "Could not cancel order",
+  "order": "Order {orderId}",
+  "@order": {
+    "placeholders": {
+      "orderId": {
+        "type": "String"
+      }
+    }
+  },
+  "info": "Info",
+  "deliveryTo": "Delivery to: {address}",
+  "@deliveryTo": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "contactPhone": "Contact phone: {contactPhone}",
+  "@contactPhone": {
+    "placeholders": {
+      "contactPhone": {
+        "type": "String"
+      }
+    }
+  },
+  "forText": "For: {contactName}",
+  "@forText": {
+    "placeholders": {
+      "contactName": {
+        "type": "String"
+      }
+    }
+  },
+  "items": "Items",
+  "pricing": "Pricing:",
+  "total": "Total: {priceBeforeDiscount}",
+  "@total": {
+    "placeholders": {
+      "priceBeforeDiscount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderDiscount": "Order Discount: {orderDiscount}",
+  "@orderDiscount": {
+    "placeholders": {
+      "orderDiscount": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryFee": "Delivery Fee: {deliveryFee}",
+  "@deliveryFee": {
+    "placeholders": {
+      "deliveryFee": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryDiscount": "Delivery Discount: {deliveryDiscount}",
+  "@deliveryDiscount": {
+    "placeholders": {
+      "deliveryDiscount": {
+        "type": "String"
+      }
+    }
+  },
+  "finalPrice": "Final price: {finalPrice}",
+  "@finalPrice": {
+    "placeholders": {
+      "finalPrice": {
+        "type": "String"
+      }
+    }
+  },
+  "payment": "Payment",
+  "paymentMethod": "Payment Method: {name}",
+  "@paymentMethod": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "status2": "Status: {name}",
+  "@status2": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelOrder": "Cancel Order",
+  "areYouSureYou": "Are you sure you want to cancel this order?",
+  "thisActionCanNot": "This action can not be undone. Your order will be cancelled.",
+  "keepOrder": "Keep order",
+  "cancelOrder2": "Cancel order",
+  "orderHistory": "Order History",
+  "createOrderSuccessOrder": "Create Order success, order id: {orderId}",
+  "@createOrderSuccessOrder": {
+    "placeholders": {
+      "orderId": {
+        "type": "String"
+      }
+    }
+  },
+  "preview": "Preview",
+  "chooseVouchers": "Choose vouchers",
+  "placeOrder": "Place order",
+  "paymentMethod2": "Payment method:",
+  "errorLoadingPreviewOrder": "Error loading preview order",
+  "unitPrice": "Unit price",
+  "tags": "Tags",
+  "addOption": "Add option",
+  "option": "Option",
+  "eGSpiceLevel": "e.g. Spice level",
+  "customerMustChooseOne": "Customer must choose one",
+  "eGMedium": "e.g. Medium",
+  "addItem": "Add item",
+  "productCreated": "Product created",
+  "newProduct": "New product · {value}",
+  "@newProduct": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "back": "Back",
+  "couldNotLoadTags": "Could not load tags and ingredients",
+  "basics": "Basics",
+  "images": "Images ({length})",
+  "@images": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "noImages": "No images",
+  "main": "Main",
+  "options": "Options ({length})",
+  "@options": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "noOptions": "No options",
+  "required": "Required",
+  "sizes": "Sizes ({length})",
+  "@sizes": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "noSizes": "No sizes",
+  "addSize": "Add size",
+  "additionalPrice": "Additional price",
+  "addedToTheBase": "Added to the base price. Use 0 for none.",
+  "addIngredient": "Add ingredient",
+  "ingredient": "Ingredient",
+  "qty": "Qty",
+  "tagName": "Tag name",
+  "managingOrder": "Managing Order",
+  "noOrdersHere": "No orders here",
+  "orderStatusUpdated": "Order status updated",
+  "errorUpdateStatus": "Error update status: {errorMessage}",
+  "@errorUpdateStatus": {
+    "placeholders": {
+      "errorMessage": {
+        "type": "String"
+      }
+    }
+  },
+  "changeAvatar": "Change Avatar",
+  "imagePicker": "Image Picker",
+  "uploadError": "Upload Error",
+  "editProfile": "Edit profile",
+  "personalInfo": "Personal info",
+  "thisIsHowOthers": "This is how others will see you.",
+  "phone": "Phone",
+  "gender": "Gender",
+  "saveChanges": "Save changes",
+  "pleaseSelectAGender": "Please select a gender",
+  "profileUpdated": "Profile updated",
+  "couldNotSaveYour": "Could not save your profile",
+  "chooseVoucher": "Choose voucher",
+  "confirm": "Confirm",
+  "claimSuccess": "Claim {voucherName} success",
+  "@claimSuccess": {
+    "placeholders": {
+      "voucherName": {
+        "type": "String"
+      }
+    }
+  },
+  "errorClaimVoucher": "Error claim voucher",
+  "claimVoucher": "Claim voucher",
+  "claim": "Claim",
+  "successCreateNewVoucher": "Success create new voucher: {voucherName}",
+  "@successCreateNewVoucher": {
+    "placeholders": {
+      "voucherName": {
+        "type": "String"
+      }
+    }
+  },
+  "errorCreatingVoucher": "Error creating voucher",
+  "createVoucher": "Create voucher",
+  "voucherName": "Voucher name",
+  "voucherCode": "Voucher Code",
+  "maxClaim": "Max claim",
+  "voucherDescription": "Voucher description...",
+  "voucherType": "Voucher Type",
+  "target": "Target",
+  "myVouchers": "My vouchers",
+  "detail": "Detail",
+  "done": "Done",
+  "paginationRange": "{first}-{last} of {totalItems}",
+  "@paginationRange": {
+    "placeholders": {
+      "first": {
+        "type": "int"
+      },
+      "last": {
+        "type": "int"
+      },
+      "totalItems": {
+        "type": "int"
+      }
+    }
+  },
+  "previous": "Previous",
+  "pageOf": "Page {page} of {totalPages}",
+  "@pageOf": {
+    "placeholders": {
+      "page": {
+        "type": "String"
+      },
+      "totalPages": {
+        "type": "String"
+      }
+    }
+  },
+  "next": "Next",
+  "somethingWentWrong": "Something went wrong",
+  "addImage": "Add image ({length}/{maxItems})",
+  "@addImage": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      },
+      "maxItems": {
+        "type": "String"
+      }
+    }
+  },
+  "tapAnImageTo": "Tap an image to remove it.",
+  "tapToChooseImages": "Tap to choose images",
+  "search": "Search...",
+  "noDataAvailable": "No data available",
+  "eGNoOnions": "e.g. no onions, extra spicy",
+  "underKm": "Under KM",
+  "discountAmount": "Discount Amount",
+  "percentage": "Percentage: ",
+  "theme_system": "Theme system",
+  "theme_light": "Light",
+  "theme_dark": "Dark",
+  "new_arrival": "New Arrival",
+  "best_sell": "Best Seller",
+  "all_products": "All Product",
+  "see_all": "See all",
+  "no_address_yet": "No address yet",
+  "add_address": "Add Address",
+  "add_address_description": "Enter the details of your new address.",
+  "address_name_label": "Name",
+  "address_name_hint": "Home, Office...",
+  "address_detail_label": "Address",
+  "address_detail_hint": "Street, ward, district, city",
+  "set_as_default_address": "Set as default",
+  "default_label": "Default",
+  "invalid_phone": "Invalid Phone",
+  "close": "Close",
+  "no_voucher_description": "No description available for this voucher.",
+  "orders_ongoing": "On going",
+  "orders_completed": "Completed",
+  "orders_failed": "Cancelled / failed",
+  "no_orders_in_group": "No orders here yet",
+  "od_vouchers": "Vouchers",
+  "od_address": "Delivery address",
+  "od_phone": "Phone",
+  "od_contact": "Receiver",
+  "od_subtotal": "Subtotal",
+  "od_order_discount": "Order discount",
+  "od_delivery_fee": "Delivery fee",
+  "od_delivery_discount": "Delivery discount",
+  "od_total": "Total",
+  "od_payment_method": "Method",
+  "od_payment_status": "Status",
+  "od_pay_pending": "Pending",
+  "od_pay_completed": "Paid",
+  "od_pay_cancelled": "Cancelled"
 }

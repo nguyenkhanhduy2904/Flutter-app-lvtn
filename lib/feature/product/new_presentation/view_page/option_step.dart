@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/draft/draft.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_model/product_create_view_model.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class OptionsStep extends ConsumerWidget {
   const OptionsStep({super.key, required this.formKey});
@@ -39,7 +40,7 @@ class OptionsStep extends ConsumerWidget {
           ShadButton.outline(
             onPressed: vm.addOption,
             leading: const Icon(LucideIcons.plus, size: 16),
-            child: const Text('Add option'),
+            child: Text(context.l10n.addOption),
           ),
         ],
       ),
@@ -64,7 +65,7 @@ class OptionCard extends ConsumerWidget {
           // header: title + delete the whole option
           Row(
             children: [
-              Text('Option', style: theme.textTheme.small),
+              Text(context.l10n.option, style: theme.textTheme.small),
               const Spacer(),
               ShadIconButton.ghost(
                 icon: const Icon(LucideIcons.trash2, size: 16),
@@ -76,8 +77,8 @@ class OptionCard extends ConsumerWidget {
 
           ShadInputFormField(
             id: 'option-${option.id}-name',
-            label: const Text('Name'),
-            placeholder: const Text('e.g. Spice level'),
+            label: Text(context.l10n.name),
+            placeholder: Text(context.l10n.eGSpiceLevel),
             initialValue: option.name,
             onChanged: (v) => vm.updateOption(option.id, name: v),
             validator: (v) =>
@@ -94,7 +95,7 @@ class OptionCard extends ConsumerWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Customer must choose one',
+                  context.l10n.customerMustChooseOne,
                   style: theme.textTheme.muted,
                 ),
               ),
@@ -102,7 +103,7 @@ class OptionCard extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
 
-          Text('Items', style: theme.textTheme.small),
+          Text(context.l10n.items, style: theme.textTheme.small),
           for (final item in option.items)
             Padding(
               key: ValueKey(item.id),
@@ -113,7 +114,7 @@ class OptionCard extends ConsumerWidget {
                   Expanded(
                     child: ShadInputFormField(
                       id: 'item-${item.id}',
-                      placeholder: const Text('e.g. Medium'),
+                      placeholder: Text(context.l10n.eGMedium),
                       initialValue: item.name,
                       onChanged: (v) =>
                           vm.updateOptionItem(option.id, item.id, v),
@@ -138,7 +139,7 @@ class OptionCard extends ConsumerWidget {
             child: ShadButton.ghost(
               onPressed: () => vm.addOptionItem(option.id),
               leading: const Icon(LucideIcons.plus, size: 16),
-              child: const Text('Add item'),
+              child: Text(context.l10n.addItem),
             ),
           ),
         ],

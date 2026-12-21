@@ -68,4 +68,19 @@ abstract class ProductApi {
     @Path("id") String id,
     @Body() UpdateProductRequest request,
   );
+
+  @GET("/product/best-seller")
+  Future<ApiResponse<PageResponse<ProductSummaryResponse>>> getBestSeller(
+    @Query("from") String from,
+    @Query("to") String to,
+    @Query("page") int page,
+    @Query("size") int size,
+  );
+
+  @GET("/product/new-arrival")
+  Future<ApiResponse<PageResponse<ProductSummaryResponse>>> getNewArrivals(
+    @Query("fromLastDays") int fromLastDays,
+    @Query("page") int page,
+    @Query("size") int size,
+  );
 }

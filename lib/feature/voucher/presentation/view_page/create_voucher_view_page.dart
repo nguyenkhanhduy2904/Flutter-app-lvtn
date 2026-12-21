@@ -17,6 +17,7 @@ import 'package:restaurant_app_fe/share/ui/new_component/specialize/voucher/deli
 import 'package:restaurant_app_fe/share/ui/new_component/specialize/voucher/order_percentage_discount_voucher.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class CreateVoucherViewPage extends ConsumerStatefulWidget {
   const CreateVoucherViewPage({super.key});
@@ -44,21 +45,21 @@ class _CreateVoucherViewPageState extends ConsumerState<CreateVoucherViewPage> {
         context.pop(true);
         AppToast.success(
           context,
-          title: "Success create new voucher: ${next.response?.voucherName}",
+          title: context.l10n.successCreateNewVoucher('${next.response?.voucherName}'),
         );
       }
       if (previous?.createStatus != CreateVoucherStatus.failure &&
           next.createStatus == CreateVoucherStatus.failure) {
         AppToast.error(
           context,
-          title: "Error creating voucher",
+          title: context.l10n.errorCreatingVoucher,
           description: next.errorMessage,
         );
       }
     });
 
     return Scaffold(
-      appBar: AppAppBar(title: "Create voucher"),
+      appBar: AppAppBar(title: context.l10n.createVoucher),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
@@ -80,7 +81,7 @@ class _CreateVoucherViewPageState extends ConsumerState<CreateVoucherViewPage> {
         AppInputField(
           id: "name",
           controller: voucherNameController,
-          label: "Voucher name",
+          label: context.l10n.voucherName,
           validator: (v) {
             if (v == null || v.isEmpty) {
               return "Please enter a name";
@@ -92,7 +93,7 @@ class _CreateVoucherViewPageState extends ConsumerState<CreateVoucherViewPage> {
         AppInputField(
           id: "code",
           controller: voucherCodeController,
-          label: "Voucher Code",
+          label: context.l10n.voucherCode,
           validator: (v) {
             if (v == null || v.isEmpty) {
               return "Please enter a code";
@@ -103,7 +104,7 @@ class _CreateVoucherViewPageState extends ConsumerState<CreateVoucherViewPage> {
         AppInputField(
           id: "maxClaim",
           controller: maxClaimController,
-          label: "Max claim",
+          label: context.l10n.maxClaim,
           keyboardInputType: TextInputType.numberWithOptions(
             signed: false,
             decimal: false,
@@ -126,7 +127,7 @@ class _CreateVoucherViewPageState extends ConsumerState<CreateVoucherViewPage> {
           constraints: const BoxConstraints(maxWidth: 400),
           child: ShadTextareaFormField(
             id: "desc",
-            placeholder: Text('Voucher description...'),
+            placeholder: Text(context.l10n.voucherDescription),
             controller: voucherDescController,
           ),
         ),
@@ -150,7 +151,7 @@ class _CreateVoucherViewPageState extends ConsumerState<CreateVoucherViewPage> {
         ),
         AppSingleSelect(
           id: "type",
-          label: "Voucher Type",
+          label: context.l10n.voucherType,
           options: [
             for (final type in VoucherType.values)
               AppSelectOption(value: type, label: type.name),
@@ -163,7 +164,7 @@ class _CreateVoucherViewPageState extends ConsumerState<CreateVoucherViewPage> {
         ),
         AppSingleSelect(
           id: "target",
-          label: "Target",
+          label: context.l10n.target,
           options: [
             for (final target in VoucherTarget.values)
               AppSelectOption(value: target, label: target.name),
@@ -264,7 +265,7 @@ class _CreateVoucherViewPageState extends ConsumerState<CreateVoucherViewPage> {
           child: AppButton(
             variant: AppButtonVariant.primary,
             onPressed: _submit,
-            child: const Text("Submit"),
+            child: Text(context.l10n.submit),
           ),
         ),
       ),

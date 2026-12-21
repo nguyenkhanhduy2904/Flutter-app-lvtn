@@ -13,6 +13,7 @@ import 'package:restaurant_app_fe/share/ui/new_component/app_input_field.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_separator.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_toast.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class RegisterPage extends ConsumerStatefulWidget {
   const RegisterPage({super.key});
@@ -73,13 +74,13 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
         child: AppCard(
           title: SizedBox(
             width: double.infinity,
-            child: Text("Register", textAlign: TextAlign.center),
+            child: Text(context.l10n.register, textAlign: TextAlign.center),
           ),
           footer: Center(
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text("Already have an account?"),
+                Text(context.l10n.alreadyHaveAnAccount),
                 AppButton(
                   variant: AppButtonVariant.link,
 
@@ -88,8 +89,8 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                     // Navigate to register page
                     context.go("/login");
                   },
-                  child: const Text(
-                    "Login",
+                  child: Text(
+                    context.l10n.login,
                     style: TextStyle(
                       color: Color(0xFF0000EE),
                       fontWeight: FontWeight.w500,
@@ -105,14 +106,14 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
             children: [
               AppInputField(
                 controller: emailController,
-                label: "Email",
+                label: context.l10n.email,
                 placeholder: "Enter your email...",
                 enable: !state.isLoading,
               ),
               SizedBox(height: 10),
               AppInputField(
                 controller: passwordController,
-                label: "Password",
+                label: context.l10n.password,
                 hideText: hidePassword,
                 placeholder: "Enter your password",
                 enable: !state.isLoading,
@@ -137,7 +138,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
               SizedBox(height: 10),
               AppInputField(
                 controller: confirmPasswordController,
-                label: "Confirm Password",
+                label: context.l10n.confirmPassword,
                 hideText: hidePassword,
                 placeholder: "Enter your password again",
                 enable: !state.isLoading,
@@ -162,7 +163,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
               SizedBox(height: 10),
               AppInputField(
                 controller: displayNameController,
-                label: "Display name",
+                label: context.l10n.displayname,
                 placeholder: "Enter a name for display...",
                 enable: !state.isLoading,
               ),
@@ -187,34 +188,34 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                             ).colorScheme.primaryForeground,
                           ),
                         )
-                      : Text("Register"),
+                      : Text(context.l10n.register),
                 ),
               ),
-              AppSeparator(direction: SeparatorDirection.horizontal),
-              SizedBox(
-                width: 500,
-                child: AppButton(
-                  variant: AppButtonVariant.secondary,
+              // AppSeparator(direction: SeparatorDirection.horizontal),
+              // SizedBox(
+              //   width: 500,
+              //   child: AppButton(
+              //     variant: AppButtonVariant.secondary,
 
-                  onPressed: () {
-                    // setState(() {
-                    //   loading = !loading;
-                    // });
-                  },
-                  child: state.isLoading
-                      ? SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: ShadTheme.of(
-                              context,
-                            ).colorScheme.secondaryForeground,
-                          ),
-                        )
-                      : Text("Continue with Google"),
-                ),
-              ),
+              //     onPressed: () {
+              //       // setState(() {
+              //       //   loading = !loading;
+              //       // });
+              //     },
+              //     child: state.isLoading
+              //         ? SizedBox(
+              //             width: 20,
+              //             height: 20,
+              //             child: CircularProgressIndicator(
+              //               strokeWidth: 2,
+              //               color: ShadTheme.of(
+              //                 context,
+              //               ).colorScheme.secondaryForeground,
+              //             ),
+              //           )
+              //         : Text(context.l10n.continueWithGoogle),
+              //   ),
+              // ),
             ],
           ),
         ),
@@ -226,7 +227,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
     if (passwordController.text != confirmPasswordController.text) {
       AppToast.error(
         context,
-        title: "Password and Confirmed password are not the same",
+        title: context.l10n.passwordAndConfirmedPassword,
       );
       return;
     }

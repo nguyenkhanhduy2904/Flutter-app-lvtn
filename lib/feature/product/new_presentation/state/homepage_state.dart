@@ -15,6 +15,17 @@ abstract class HomepageState with _$HomepageState {
     @Default([]) List<ProductSummaryResponse> products,
     @Default([]) List<TagResponse> tags,
 
+    @Default(ProductListLoadStatus.initial)
+    ProductListLoadStatus bestSellStatus,
+    @Default([]) List<ProductSummaryResponse> bestSell,
+
+    @Default(ProductListLoadStatus.initial)
+    ProductListLoadStatus newArriveStatus,
+    @Default([]) List<ProductSummaryResponse> newArrive,
+
+    String? bestSellerError,
+    String? newArrivalError,
+
     String? productsError,
     String? tagsError,
   }) = _HomepageState;

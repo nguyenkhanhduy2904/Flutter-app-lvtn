@@ -13,6 +13,7 @@ import 'package:restaurant_app_fe/share/ui/new_component/app_loading_overlay.dar
 import 'package:restaurant_app_fe/share/ui/new_component/specialize/order_summary_item.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class BranchOrderPage extends ConsumerStatefulWidget {
   const BranchOrderPage({super.key, required this.branchId});
@@ -84,7 +85,7 @@ class _BranchOrderPageState extends ConsumerState<BranchOrderPage> {
 
     return Scaffold(
       appBar: AppAppBar(
-        title: "Managing Order",
+        title: context.l10n.managingOrder,
         leading: IconButton(
           onPressed: () {
             _openMenu();
@@ -138,13 +139,13 @@ class _BranchOrderPageState extends ConsumerState<BranchOrderPage> {
             AppButton(
               variant: AppButtonVariant.secondary,
               onPressed: _load,
-              child: const Text("Retry"),
+              child: Text(context.l10n.retry),
             ),
           ],
         ),
       );
     } else if (!isLoading && isEmpty) {
-      content = _pullableSection(const Text("No orders here"));
+      content = _pullableSection(Text(context.l10n.noOrdersHere));
     } else {
       content = ListView(
         physics: const AlwaysScrollableScrollPhysics(),

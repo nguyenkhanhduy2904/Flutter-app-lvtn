@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:restaurant_app_fe/feature/user/data/dto/avatar_change_response.dart';
+import 'package:restaurant_app_fe/feature/user/data/dto/request/address_request.dart';
 import 'package:restaurant_app_fe/feature/user/data/dto/request/avatar_change_request.dart';
 import 'package:restaurant_app_fe/feature/user/data/dto/request/update_profile_request.dart';
 import 'package:restaurant_app_fe/feature/user/data/dto/staff_info.dart';
@@ -44,4 +45,19 @@ abstract class UserApi {
 
   @GET("/user/staff/me")
   Future<ApiResponse<StaffInfo>> getMyStaffInfo();
+
+  @POST("/user/add-address")
+  Future<ApiResponse<UserInfoResponse>> addAddress(
+    @Body() AddressRequest request,
+  );
+
+  @PATCH("/user/{addressId}/remove-address")
+  Future<ApiResponse<UserInfoResponse>> removeAddress(
+    @Path("addressId") String addressId,
+  );
+
+  @PATCH("/user/{addressId}/set-default")
+  Future<ApiResponse<UserInfoResponse>> setDefaultAddress(
+    @Path("addressId") String addressId,
+  );
 }
