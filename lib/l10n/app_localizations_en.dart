@@ -823,4 +823,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get od_pay_cancelled => 'Cancelled';
+
+  @override
+  String get order_status_pending => 'Pending';
+
+  @override
+  String get order_status_preparing => 'Preparing';
+
+  @override
+  String get order_status_delivering => 'Delivering';
+
+  @override
+  String get order_status_completed => 'Completed';
+
+  @override
+  String get order_status_cancelled => 'Cancelled';
+
+  @override
+  String get order_status_rejected => 'Rejected';
+
+  @override
+  String get order_status_delivery_failed => 'Delivery failed';
+
+  @override
+  String get order_step_placed => 'Placed';
+
+  @override
+  String get order_step_delivered => 'Delivered';
+
+  @override
+  String get order_failure_cancelled => 'You cancelled this order.';
+
+  @override
+  String get order_failure_rejected =>
+      'The restaurant could not accept this order.';
+
+  @override
+  String get order_failure_delivery_failed =>
+      'We could not deliver this order.';
+
+  @override
+  String get orders_load_failed => 'Couldn\'t load your orders';
+
+  @override
+  String get order_detail_load_failed => 'Couldn\'t load this order';
+
+  @override
+  String get orders_empty_description => 'Orders you place will show up here.';
+
+  @override
+  String get orders_group_today => 'Today';
+
+  @override
+  String get orders_group_yesterday => 'Yesterday';
+
+  @override
+  String get orders_group_earlier => 'Earlier';
+
+  @override
+  String get od_summary => 'Summary';
+
+  @override
+  String get od_delivery_and_payment => 'Delivery & payment';
+
+  @override
+  String order_item_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get orders_empty_on_page =>
+      'Nothing here on this page. Try another page.';
 }

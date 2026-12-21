@@ -821,4 +821,75 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get od_pay_cancelled => 'Đã hủy';
+
+  @override
+  String get order_status_pending => 'Chờ xác nhận';
+
+  @override
+  String get order_status_preparing => 'Đang chuẩn bị';
+
+  @override
+  String get order_status_delivering => 'Đang giao';
+
+  @override
+  String get order_status_completed => 'Hoàn thành';
+
+  @override
+  String get order_status_cancelled => 'Đã hủy';
+
+  @override
+  String get order_status_rejected => 'Bị từ chối';
+
+  @override
+  String get order_status_delivery_failed => 'Giao thất bại';
+
+  @override
+  String get order_step_placed => 'Đã đặt';
+
+  @override
+  String get order_step_delivered => 'Đã nhận';
+
+  @override
+  String get order_failure_cancelled => 'Bạn đã hủy đơn hàng này.';
+
+  @override
+  String get order_failure_rejected => 'Nhà hàng không thể nhận đơn hàng này.';
+
+  @override
+  String get order_failure_delivery_failed =>
+      'Chúng tôi không thể giao đơn hàng này.';
+
+  @override
+  String get orders_load_failed => 'Không thể tải đơn hàng';
+
+  @override
+  String get order_detail_load_failed => 'Không thể tải đơn hàng này';
+
+  @override
+  String get orders_empty_description =>
+      'Các đơn hàng bạn đặt sẽ hiển thị tại đây.';
+
+  @override
+  String get orders_group_today => 'Hôm nay';
+
+  @override
+  String get orders_group_yesterday => 'Hôm qua';
+
+  @override
+  String get orders_group_earlier => 'Trước đó';
+
+  @override
+  String get od_summary => 'Tổng kết';
+
+  @override
+  String get od_delivery_and_payment => 'Giao hàng & thanh toán';
+
+  @override
+  String order_item_count(int count) {
+    return '$count món';
+  }
+
+  @override
+  String get orders_empty_on_page =>
+      'Trang này không có đơn hàng nào. Hãy thử trang khác.';
 }

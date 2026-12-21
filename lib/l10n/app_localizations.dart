@@ -1603,6 +1603,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancelled'**
   String get od_pay_cancelled;
+
+  /// No description provided for @order_status_pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get order_status_pending;
+
+  /// No description provided for @order_status_preparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing'**
+  String get order_status_preparing;
+
+  /// No description provided for @order_status_delivering.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivering'**
+  String get order_status_delivering;
+
+  /// No description provided for @order_status_completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get order_status_completed;
+
+  /// No description provided for @order_status_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get order_status_cancelled;
+
+  /// No description provided for @order_status_rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get order_status_rejected;
+
+  /// No description provided for @order_status_delivery_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery failed'**
+  String get order_status_delivery_failed;
+
+  /// No description provided for @order_step_placed.
+  ///
+  /// In en, this message translates to:
+  /// **'Placed'**
+  String get order_step_placed;
+
+  /// No description provided for @order_step_delivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get order_step_delivered;
+
+  /// No description provided for @order_failure_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'You cancelled this order.'**
+  String get order_failure_cancelled;
+
+  /// No description provided for @order_failure_rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The restaurant could not accept this order.'**
+  String get order_failure_rejected;
+
+  /// No description provided for @order_failure_delivery_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not deliver this order.'**
+  String get order_failure_delivery_failed;
+
+  /// No description provided for @orders_load_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your orders'**
+  String get orders_load_failed;
+
+  /// No description provided for @order_detail_load_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this order'**
+  String get order_detail_load_failed;
+
+  /// No description provided for @orders_empty_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders you place will show up here.'**
+  String get orders_empty_description;
+
+  /// No description provided for @orders_group_today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get orders_group_today;
+
+  /// No description provided for @orders_group_yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get orders_group_yesterday;
+
+  /// No description provided for @orders_group_earlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get orders_group_earlier;
+
+  /// No description provided for @od_summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get od_summary;
+
+  /// No description provided for @od_delivery_and_payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery & payment'**
+  String get od_delivery_and_payment;
+
+  /// No description provided for @order_item_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item} other{{count} items}}'**
+  String order_item_count(int count);
+
+  /// No description provided for @orders_empty_on_page.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here on this page. Try another page.'**
+  String get orders_empty_on_page;
 }
 
 class _AppLocalizationsDelegate

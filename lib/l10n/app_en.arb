@@ -423,5 +423,34 @@
   "od_payment_status": "Status",
   "od_pay_pending": "Pending",
   "od_pay_completed": "Paid",
-  "od_pay_cancelled": "Cancelled"
+  "od_pay_cancelled": "Cancelled",
+  "order_status_pending": "Pending",
+  "order_status_preparing": "Preparing",
+  "order_status_delivering": "Delivering",
+  "order_status_completed": "Completed",
+  "order_status_cancelled": "Cancelled",
+  "order_status_rejected": "Rejected",
+  "order_status_delivery_failed": "Delivery failed",
+  "order_step_placed": "Placed",
+  "order_step_delivered": "Delivered",
+  "order_failure_cancelled": "You cancelled this order.",
+  "order_failure_rejected": "The restaurant could not accept this order.",
+  "order_failure_delivery_failed": "We could not deliver this order.",
+  "orders_load_failed": "Couldn't load your orders",
+  "order_detail_load_failed": "Couldn't load this order",
+  "orders_empty_description": "Orders you place will show up here.",
+  "orders_group_today": "Today",
+  "orders_group_yesterday": "Yesterday",
+  "orders_group_earlier": "Earlier",
+  "od_summary": "Summary",
+  "od_delivery_and_payment": "Delivery & payment",
+  "order_item_count": "{count, plural, =1{1 item} other{{count} items}}",
+  "@order_item_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "orders_empty_on_page": "Nothing here on this page. Try another page."
 }

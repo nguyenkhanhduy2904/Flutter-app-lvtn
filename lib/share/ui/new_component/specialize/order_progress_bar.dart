@@ -1,23 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:restaurant_app_fe/feature/order/data/order_enum.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
-// import OrderStatus
 
 class OrderProgressBar extends StatelessWidget {
   const OrderProgressBar({super.key, required this.status});
 
   final OrderStatus status;
 
-  static const _steps = <({String label, IconData icon})>[
-    (label: 'Placed', icon: LucideIcons.receipt),
-    (label: 'Preparing', icon: LucideIcons.chefHat),
-    (label: 'Delivering', icon: LucideIcons.bike),
-    (label: 'Delivered', icon: LucideIcons.packageCheck),
+  static const _icons = <IconData>[
+    LucideIcons.receipt,
+    LucideIcons.chefHat,
+    LucideIcons.bike,
+    LucideIcons.packageCheck,
   ];
 
   @override
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
+    final l10n = context.l10n;
+    final labels = [
+      l10n.order_step_placed,
+      l10n.order_status_preparing,
+      l10n.order_status_delivering,
+      l10n.order_step_delivered,
+    ];
 
     // No default branch: a new OrderStatus gives a compile error here.
     final current = switch (status) {
@@ -30,22 +37,23 @@ class OrderProgressBar extends StatelessWidget {
       OrderStatus.DELIVERY_FAILED => -1,
     };
 
-    if (current == -1) return _FailureNotice(status: status);
+    // failed orders have no progress; the page explains them instead
+    if (current == -1) return const SizedBox.shrink();
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        for (var i = 0; i < _steps.length; i++)
+        for (var i = 0; i < _icons.length; i++)
           Expanded(
             child: _Step(
-              icon: _steps[i].icon,
-              label: _steps[i].label,
+              icon: _icons[i],
+              label: labels[i],
               done: i < current || current == 3, // all done once completed
               active: i == current && current != 3,
               lineBeforeActive: i > 0 && i <= current,
               lineAfterActive: i < current,
               isFirst: i == 0,
-              isLast: i == _steps.length - 1,
+              isLast: i == _icons.length - 1,
               theme: theme,
             ),
           ),
@@ -124,34 +132,6 @@ class _Step extends StatelessWidget {
               : theme.textTheme.muted,
         ),
       ],
-    );
-  }
-}
-
-class _FailureNotice extends StatelessWidget {
-  const _FailureNotice({required this.status});
-
-  final OrderStatus status;
-
-  @override
-  Widget build(BuildContext context) {
-    final (title, description) = switch (status) {
-      OrderStatus.CANCELLED => ('Order cancelled', 'You cancelled this order.'),
-      OrderStatus.REJECTED => (
-        'Order rejected',
-        'The restaurant could not accept this order.',
-      ),
-      OrderStatus.DELIVERY_FAILED => (
-        'Delivery failed',
-        'We could not deliver this order.',
-      ),
-      _ => ('', ''), // unreachable: only failure statuses get here
-    };
-
-    return ShadAlert.destructive(
-      icon: const Icon(LucideIcons.circleAlert),
-      title: Text(title),
-      description: Text(description),
     );
   }
 }

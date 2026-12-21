@@ -1,7 +1,7 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:restaurant_app_fe/feature/order/data/dto/response/order2_item_dto.dart';
 import 'package:restaurant_app_fe/feature/order/data/dto/response/order_detail_response.dart';
 import 'package:restaurant_app_fe/feature/order/data/dto/response/payment_dto.dart';
@@ -10,22 +10,25 @@ import 'package:restaurant_app_fe/feature/order/presentation/state/order_cancel_
 import 'package:restaurant_app_fe/feature/order/presentation/state/order_detail_state.dart';
 import 'package:restaurant_app_fe/feature/order/presentation/view_model/order_cancel_view_model.dart';
 import 'package:restaurant_app_fe/feature/order/presentation/view_model/order_detail_view_model.dart';
+import 'package:restaurant_app_fe/feature/order/presentation/view_page/order_status_label.dart';
 import 'package:restaurant_app_fe/feature/voucher/data/dto/response/voucher_response.dart';
 import 'package:restaurant_app_fe/l10n/app_localizations.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 import 'package:restaurant_app_fe/share/converter/currency_formatter.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_app_bar.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_back_button.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_button.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_dialog.dart';
-import 'package:restaurant_app_fe/share/ui/new_component/app_loading_overlay.dart';
-import 'package:restaurant_app_fe/share/ui/new_component/app_section.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_separator.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_toast.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/specialize/order_progress_bar.dart';
-import 'package:restaurant_app_fe/share/ui/new_component/specialize/product_cart_item.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
-import 'package:go_router/go_router.dart';
-import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
+
+/// Content stays readable on tablets and web instead of stretching.
+const double _kMaxContentWidth = 560;
+
+String _shortId(String id) =>
+    id.length <= 8 ? id.toUpperCase() : id.substring(0, 8).toUpperCase();
 
 class OrderDetailPage extends ConsumerStatefulWidget {
   const OrderDetailPage({super.key, required this.orderId});
@@ -38,31 +41,24 @@ class OrderDetailPage extends ConsumerStatefulWidget {
 
 class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
   AppLocalizations get l10n => AppLocalizations.of(context)!;
-  // String _vnd(Decimal? v) => v == null
-  //     ? '—'
-  //     : '${NumberFormat.decimalPattern('vi').format(v.toDouble())}đ';
-
-  //use currency formatter instead
-
-  String _date(DateTime? d) =>
-      d == null ? '--/--' : "${DateFormat('dd/MM/yyyy · HH:mm')}";
 
   bool _hasReviewed = false;
 
   @override
   void initState() {
-    Future.microtask(() {
-      ref
-          .read(orderDetailViewModelProvider.notifier)
-          .getMyOrderDetail(id: widget.orderId);
-    });
+    Future.microtask(_load);
     super.initState();
+  }
+
+  void _load() {
+    ref
+        .read(orderDetailViewModelProvider.notifier)
+        .getMyOrderDetail(id: widget.orderId);
   }
 
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(orderDetailViewModelProvider);
-    final vm = ref.read(orderDetailViewModelProvider.notifier);
     final cancelState = ref.watch(orderCancelViewModelProvider);
 
     ref.listen(orderCancelViewModelProvider, (previous, next) {
@@ -86,12 +82,17 @@ class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
       }
     });
 
+    final order = state.orderResponse;
+
     return Scaffold(
       appBar: AppAppBar(
-        title: context.l10n.order('${widget.orderId}'),
+        title: context.l10n.order('#${_shortId(widget.orderId)}'),
         leading: AppBackButton(),
       ),
       body: _buildBody(state, cancelState),
+      bottomNavigationBar: order == null
+          ? null
+          : _buildActionBar(order, cancelState),
     );
   }
 
@@ -100,103 +101,106 @@ class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
 
     if (order == null) {
       if (state.loadStatus == OrderDetailLoadStatus.failure) {
-        return Center(child: Text(state.error ?? "Can't load this order"));
+        return _DetailError(onRetry: _load);
       }
-      return const Center(child: CircularProgressIndicator());
+      return const _DetailSkeleton();
     }
 
     return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 16,
-          children: [
-            OrderProgressBar(status: order.status),
-            _itemsSection(order.items),
-            _deliveryInfoSection(order),
-            if (order.userOrderVoucher != null || order.deliveryVoucher != null)
-              _voucherSection(order.userOrderVoucher, order.deliveryVoucher),
-            _priceAndDiscountSection(order),
-            _paymentInfoSection(order.paymentDto),
-            if (order.status == OrderStatus.PENDING)
-              _cancelOrderSection(cancelState),
-            if (order.status == OrderStatus.COMPLETED)
-              _buildAfterCompletedOrderSection(order.items),
-          ],
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: _kMaxContentWidth),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _StatusHeader(order: order),
+                const SizedBox(height: 32),
+                _itemsSection(order.items),
+                const SizedBox(height: 32),
+                _summarySection(order),
+                if (order.userOrderVoucher != null ||
+                    order.deliveryVoucher != null) ...[
+                  const SizedBox(height: 32),
+                  _voucherSection(
+                    order.userOrderVoucher,
+                    order.deliveryVoucher,
+                  ),
+                ],
+                const SizedBox(height: 32),
+                _deliveryAndPaymentSection(order),
+              ],
+            ),
+          ),
         ),
       ),
     );
   }
 
+  /// Pinned so the one action that matters is always reachable.
+  Widget? _buildActionBar(
+    OrderDetailResponse order,
+    OrderCancelState cancelState,
+  ) {
+    final Widget button;
+    if (order.status == OrderStatus.PENDING) {
+      button = _cancelButton(cancelState);
+    } else if (order.status == OrderStatus.COMPLETED) {
+      button = AppButton(
+        variant: AppButtonVariant.primary,
+        onPressed: () => _openReview(order.items),
+        child: Text(l10n.order_review),
+      );
+    } else {
+      return null;
+    }
+
+    return SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const AppSeparator(
+            direction: SeparatorDirection.horizontal,
+            margin: EdgeInsets.zero,
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: _kMaxContentWidth),
+              child: SizedBox(width: double.infinity, child: button),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _itemsSection(List<Order2ItemDto> items) {
-    return AppSection(
+    return _Section(
       title: l10n.items,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 8,
-        children: [for (final i in items) _OrderItemTile(item: i)],
-      ),
-    );
-  }
-
-  Widget _deliveryInfoSection(OrderDetailResponse order) {
-    return AppSection(
-      title: l10n.info,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 12,
         children: [
-          _InfoRow(
-            icon: LucideIcons.mapPin,
-            label: l10n.od_address,
-            value: '${order.address}',
-          ),
-          _InfoRow(
-            icon: LucideIcons.phone,
-            label: l10n.od_phone,
-            value: '${order.contactPhone}',
-          ),
-          _InfoRow(
-            icon: LucideIcons.user,
-            label: l10n.od_contact,
-            value: '${order.contactName}',
-          ),
+          for (var i = 0; i < items.length; i++) ...[
+            if (i > 0)
+              const AppSeparator(
+                direction: SeparatorDirection.horizontal,
+                margin: EdgeInsets.symmetric(vertical: 12),
+              ),
+            _OrderItemRow(item: items[i]),
+          ],
         ],
       ),
     );
   }
 
-  Widget _voucherSection(
-    VoucherResponse? orderVoucher,
-    VoucherResponse? deliveryVoucher,
-  ) {
-    return AppSection(
-      title: l10n.od_vouchers,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 8,
-        children: [
-          if (orderVoucher != null)
-            ShadItem.outline(
-              media: const Icon(Icons.shopping_bag_outlined),
-              title: Text(orderVoucher.voucherName),
-            ),
-          if (deliveryVoucher != null)
-            ShadItem.outline(
-              media: const Icon(Icons.local_shipping_outlined),
-              title: Text(deliveryVoucher.voucherName),
-            ),
-        ],
-      ),
-    );
-  }
+  Widget _summarySection(OrderDetailResponse order) {
+    final theme = ShadTheme.of(context);
 
-  Widget _priceAndDiscountSection(OrderDetailResponse order) {
-    final discountColor = Colors.green.shade600;
-
-    return AppSection(
-      title: l10n.pricing,
+    return _Section(
+      title: l10n.od_summary,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 8,
@@ -209,7 +213,6 @@ class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
             _PriceRow(
               label: l10n.od_order_discount,
               value: '-${CurrencyFormatter.format(order.orderDiscount)}',
-              color: discountColor,
             ),
           _PriceRow(
             label: l10n.od_delivery_fee,
@@ -219,20 +222,98 @@ class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
             _PriceRow(
               label: l10n.od_delivery_discount,
               value: '-${CurrencyFormatter.format(order.deliveryDiscount)}',
-              color: discountColor,
             ),
-          const AppSeparator(direction: SeparatorDirection.horizontal),
-          _PriceRow(
-            label: l10n.od_total,
-            value: CurrencyFormatter.format(order.finalPrice),
-            bold: true,
+          const AppSeparator(
+            direction: SeparatorDirection.horizontal,
+            margin: EdgeInsets.symmetric(vertical: 4),
+          ),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              Expanded(
+                child: Text(
+                  l10n.od_total,
+                  style: theme.textTheme.p.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              Text(
+                CurrencyFormatter.format(order.finalPrice),
+                style: theme.textTheme.large.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
           ),
         ],
       ),
     );
   }
 
-  Widget _paymentInfoSection(PaymentDto payment) {
+  Widget _voucherSection(
+    VoucherResponse? orderVoucher,
+    VoucherResponse? deliveryVoucher,
+  ) {
+    return _Section(
+      title: l10n.od_vouchers,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 12,
+        children: [
+          if (orderVoucher != null)
+            _InfoRow(
+              icon: LucideIcons.shoppingBag,
+              value: orderVoucher.voucherName,
+            ),
+          if (deliveryVoucher != null)
+            _InfoRow(
+              icon: LucideIcons.truck,
+              value: deliveryVoucher.voucherName,
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _deliveryAndPaymentSection(OrderDetailResponse order) {
+    final address = order.address?.trim();
+
+    return _Section(
+      title: l10n.od_delivery_and_payment,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 12,
+        children: [
+          if (address != null && address.isNotEmpty)
+            _InfoRow(
+              icon: LucideIcons.mapPin,
+              label: l10n.od_address,
+              value: address,
+            ),
+          _InfoRow(
+            icon: LucideIcons.phone,
+            label: l10n.od_phone,
+            value: order.contactPhone,
+          ),
+          _InfoRow(
+            icon: LucideIcons.user,
+            label: l10n.od_contact,
+            value: order.contactName,
+          ),
+          const AppSeparator(
+            direction: SeparatorDirection.horizontal,
+            margin: EdgeInsets.symmetric(vertical: 4),
+          ),
+          _paymentRows(order.paymentDto),
+        ],
+      ),
+    );
+  }
+
+  Widget _paymentRows(PaymentDto payment) {
+    final theme = ShadTheme.of(context);
     final statusText = switch (payment.paymentStatus) {
       PaymentStatus.PENDING => l10n.od_pay_pending,
       PaymentStatus.COMPLETED => l10n.od_pay_completed,
@@ -243,34 +324,28 @@ class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
       PaymentMethod.VN_PAY => 'VN PAY',
     };
 
-    return AppSection(
-      title: l10n.payment,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 8,
-        children: [
-          _PriceRow(label: l10n.od_payment_method, value: methodText),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  l10n.od_payment_status,
-                  style: ShadTheme.of(context).textTheme.muted,
-                ),
-              ),
-              payment.paymentStatus == PaymentStatus.COMPLETED
-                  ? ShadBadge(child: Text(statusText))
-                  : payment.paymentStatus == PaymentStatus.CANCELLED
-                  ? ShadBadge.destructive(child: Text(statusText))
-                  : ShadBadge.secondary(child: Text(statusText)),
-            ],
-          ),
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 8,
+      children: [
+        _PriceRow(label: l10n.od_payment_method, value: methodText),
+        Row(
+          children: [
+            Expanded(
+              child: Text(l10n.od_payment_status, style: theme.textTheme.muted),
+            ),
+            payment.paymentStatus == PaymentStatus.COMPLETED
+                ? ShadBadge(child: Text(statusText))
+                : payment.paymentStatus == PaymentStatus.CANCELLED
+                ? ShadBadge.destructive(child: Text(statusText))
+                : ShadBadge.secondary(child: Text(statusText)),
+          ],
+        ),
+      ],
     );
   }
 
-  Widget _cancelOrderSection(OrderCancelState cancelState) {
+  Widget _cancelButton(OrderCancelState cancelState) {
     final submitting = cancelState.cancelStatus == OrderCancelStatus.submitting;
 
     return AppButton(
@@ -288,37 +363,13 @@ class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
     );
   }
 
-  Widget _buildAfterCompletedOrderSection(List<Order2ItemDto> orderItems) {
-    return Row(
-      children: [
-        // Expanded(
-        //   child: AppButton(
-        //     variant: AppButtonVariant.outline,
-        //     onPressed: () {},
-        //     child: Text(l10n.order_complaint),
-        //   ),
-        // ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: AppButton(
-            variant: AppButtonVariant.primary,
-            onPressed: () {
-              _openReview(orderItems);
-            },
-            child: Text(l10n.order_review),
-          ),
-        ),
-      ],
-    );
-  }
-
   Future<void> _confirmCancel() async {
     final confirmed = await AppDialog.show<bool>(
       context: context,
       builder: (dialogContext) => ShadDialog.alert(
         title: Text(context.l10n.areYouSureYou),
         description: Padding(
-          padding: EdgeInsets.only(bottom: 8),
+          padding: const EdgeInsets.only(bottom: 8),
           child: Text(context.l10n.thisActionCanNot),
         ),
         actions: [
@@ -360,114 +411,166 @@ class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
 String _cap(String s, {int max = 16}) =>
     s.length <= max ? s : '${s.substring(0, max - 1)}…';
 
-class _OrderItemTile extends StatelessWidget {
-  const _OrderItemTile({required this.item});
+/// Status as the page title, then date and size of the order, then progress.
+class _StatusHeader extends StatelessWidget {
+  const _StatusHeader({required this.order});
+
+  final OrderDetailResponse order;
+
+  static final _dateFormat = DateFormat('dd/MM/yyyy · HH:mm');
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = ShadTheme.of(context);
+    final l10n = context.l10n;
+    final failure = order.status.failureDescription(l10n);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          order.status.label(l10n),
+          style: theme.textTheme.h3.copyWith(
+            color: failure == null ? null : theme.colorScheme.destructive,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          '${_dateFormat.format(order.createdAt.toLocal())}'
+          ' · ${l10n.order_item_count(order.totalItemCount)}',
+          style: theme.textTheme.muted,
+        ),
+        if (failure != null) ...[
+          const SizedBox(height: 12),
+          Text(failure, style: theme.textTheme.p),
+        ] else ...[
+          const SizedBox(height: 24),
+          OrderProgressBar(status: order.status),
+        ],
+      ],
+    );
+  }
+}
+
+class _Section extends StatelessWidget {
+  const _Section({required this.title, required this.child});
+
+  final String title;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = ShadTheme.of(context);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          title,
+          style: theme.textTheme.p.copyWith(fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: 12),
+        child,
+      ],
+    );
+  }
+}
+
+class _OrderItemRow extends StatelessWidget {
+  const _OrderItemRow({required this.item});
 
   final Order2ItemDto item;
 
   @override
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
-    final note = item.note?.trim(); // TODO: your real field name
+    final note = item.note?.trim();
     final options = [
       for (final o in item.optionItemNames)
-        if (o != null && o.isNotEmpty) o,
+        if (o.isNotEmpty) o,
     ];
     final hasSurcharge = item.additionPrice != Decimal.zero;
     final sizeText = hasSurcharge
         ? '${item.size} (+${CurrencyFormatter.format(item.additionPrice)})'
         : item.size;
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        border: Border.all(color: theme.colorScheme.border),
-        borderRadius: theme.radius,
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _Thumb(url: item.thumbnailUrl),
+        const SizedBox(width: 12),
+        // Expanded is what stops long names and badges overflowing
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                item.name,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.p.copyWith(fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 2),
+              Text(sizeText, style: theme.textTheme.muted),
+              if (options.isNotEmpty) ...[
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 4,
+                  runSpacing: 4,
+                  children: [
+                    for (final o in options)
+                      ShadBadge.secondary(
+                        child: Text(
+                          _cap(o),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                  ],
+                ),
+              ],
+              if (note != null && note.isNotEmpty) ...[
+                const SizedBox(height: 6),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      LucideIcons.messageSquare,
+                      size: 14,
+                      color: theme.colorScheme.mutedForeground,
+                    ),
+                    const SizedBox(width: 4),
+                    Expanded(
+                      child: Text(
+                        note,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.muted.copyWith(
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(width: 12),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            _Thumb(url: item.thumbnailUrl),
-            const SizedBox(width: 12),
-            // Expanded is what stops long names and badges overflowing
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    item.name,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.p.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(sizeText, style: theme.textTheme.muted),
-                  if (options.isNotEmpty) ...[
-                    const SizedBox(height: 6),
-                    Wrap(
-                      spacing: 4,
-                      runSpacing: 4,
-                      children: [
-                        for (final o in options)
-                          ShadBadge.secondary(
-                            child: Text(
-                              _cap(o),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                      ],
-                    ),
-                  ],
-                  if (note != null && note.isNotEmpty) ...[
-                    const SizedBox(height: 6),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Icon(
-                          LucideIcons.messageSquare,
-                          size: 14,
-                          color: theme.colorScheme.mutedForeground,
-                        ),
-                        const SizedBox(width: 4),
-                        Expanded(
-                          child: Text(
-                            note,
-                            maxLines: 3,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.muted.copyWith(
-                              fontStyle: FontStyle.italic,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      Text(
-                        'x${item.quantity}', // TODO: your real field name
-                        style: theme.textTheme.muted,
-                      ),
-                      const Spacer(),
-                      Text(
-                        CurrencyFormatter.format(item.subTotal),
-                        style: theme.textTheme.small.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
+            Text(
+              CurrencyFormatter.format(item.subTotal),
+              style: theme.textTheme.small.copyWith(
+                fontWeight: FontWeight.w600,
               ),
             ),
+            const SizedBox(height: 2),
+            Text('x${item.quantity}', style: theme.textTheme.muted),
           ],
         ),
-      ),
+      ],
     );
   }
 }
@@ -495,7 +598,7 @@ class _Thumb extends StatelessWidget {
             : Image.network(
                 url!,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => placeholder,
+                errorBuilder: (_, _, _) => placeholder,
               ),
       ),
     );
@@ -503,14 +606,10 @@ class _Thumb extends StatelessWidget {
 }
 
 class _InfoRow extends StatelessWidget {
-  const _InfoRow({
-    required this.icon,
-    required this.label,
-    required this.value,
-  });
+  const _InfoRow({required this.icon, required this.value, this.label});
 
   final IconData icon;
-  final String label;
+  final String? label;
   final String value;
 
   @override
@@ -526,7 +625,7 @@ class _InfoRow extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(label, style: theme.textTheme.muted),
+              if (label != null) Text(label!, style: theme.textTheme.muted),
               Text(value, style: theme.textTheme.p),
             ],
           ),
@@ -537,39 +636,113 @@ class _InfoRow extends StatelessWidget {
 }
 
 class _PriceRow extends StatelessWidget {
-  const _PriceRow({
-    required this.label,
-    required this.value,
-    this.bold = false,
-    this.color,
-  });
+  const _PriceRow({required this.label, required this.value});
 
   final String label;
   final String value;
-  final bool bold;
-  final Color? color;
 
   @override
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
-    final weight = bold ? FontWeight.w700 : FontWeight.w400;
 
     return Row(
       children: [
-        Expanded(
-          child: Text(
-            label,
-            style: (bold ? theme.textTheme.p : theme.textTheme.muted).copyWith(
-              fontWeight: weight,
+        Expanded(child: Text(label, style: theme.textTheme.muted)),
+        const SizedBox(width: 12),
+        Text(value, style: theme.textTheme.p),
+      ],
+    );
+  }
+}
+
+class _DetailError extends StatelessWidget {
+  const _DetailError({required this.onRetry});
+
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = ShadTheme.of(context);
+
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              LucideIcons.circleAlert,
+              size: 32,
+              color: theme.colorScheme.mutedForeground,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              context.l10n.order_detail_load_failed,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.p.copyWith(fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: 24),
+            AppButton(
+              variant: AppButtonVariant.outline,
+              onPressed: onRetry,
+              child: Text(context.l10n.retry),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DetailSkeleton extends StatelessWidget {
+  const _DetailSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: _kMaxContentWidth),
+          child: const Padding(
+            padding: EdgeInsets.fromLTRB(16, 8, 16, 32),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _SkeletonBar(width: 160, height: 28),
+                SizedBox(height: 8),
+                _SkeletonBar(width: 200, height: 14),
+                SizedBox(height: 32),
+                _SkeletonBar(width: double.infinity, height: 64),
+                SizedBox(height: 12),
+                _SkeletonBar(width: double.infinity, height: 64),
+                SizedBox(height: 32),
+                _SkeletonBar(width: double.infinity, height: 96),
+              ],
             ),
           ),
         ),
-        const SizedBox(width: 12),
-        Text(
-          value,
-          style: theme.textTheme.p.copyWith(fontWeight: weight, color: color),
-        ),
-      ],
+      ),
+    );
+  }
+}
+
+class _SkeletonBar extends StatelessWidget {
+  const _SkeletonBar({required this.width, required this.height});
+
+  final double width;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = ShadTheme.of(context);
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: theme.colorScheme.muted,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: SizedBox(width: width, height: height),
     );
   }
 }

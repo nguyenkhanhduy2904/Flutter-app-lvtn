@@ -7,7 +7,7 @@ const String onlineUrl = "https://restaurant-v5-be-2-p9z3.onrender.com/api/v1";
 final plainDioProvider = Provider<Dio>((ref) {
   return Dio(
     BaseOptions(
-      baseUrl: onlineUrl,
+      baseUrl: emulatorUrl,
       connectTimeout: Duration(seconds: 60),
       receiveTimeout: Duration(seconds: 60),
       sendTimeout: const Duration(seconds: 60),
