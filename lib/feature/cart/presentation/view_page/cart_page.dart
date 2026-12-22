@@ -1,14 +1,18 @@
+import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:restaurant_app_fe/feature/auth/presentation/vm/auth_view_model.dart';
+import 'package:restaurant_app_fe/feature/cart/data/entity/cart_item.dart';
 import 'package:restaurant_app_fe/feature/cart/presentation/view_model/cart_view_model.dart';
 import 'package:restaurant_app_fe/feature/order/data/dto/request/cart_item_request_dto.dart';
 import 'package:restaurant_app_fe/feature/order/data/dto/request/order_preview_request.dart';
+import 'package:restaurant_app_fe/share/converter/currency_formatter.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_app_bar.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_back_button.dart';
+import 'package:restaurant_app_fe/share/ui/new_component/app_button.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/specialize/product_cart_item.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
 class CartPage extends ConsumerStatefulWidget {
@@ -25,26 +29,15 @@ class _CartPageState extends ConsumerState<CartPage> {
 
     return Scaffold(
       appBar: AppAppBar(title: context.l10n.yourCart, leading: AppBackButton()),
-      bottomNavigationBar: _buildBottomNav(),
+      bottomNavigationBar: items.isEmpty
+          ? null
+          : _CheckoutBar(items: items, onCheckout: _goToPreview),
       body: items.isEmpty
-          ? Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  // Icon(
-                  //   LucideIcons.shoppingCart,
-                  //   size: 48,
-                  //   color: theme.colorScheme.mutedForeground,
-                  // ),
-                  const SizedBox(height: 12),
-                  Text(context.l10n.yourCartIsEmpty),
-                ],
-              ),
-            )
+          ? const _EmptyCart()
           : ListView.separated(
               padding: const EdgeInsets.all(16),
               itemCount: items.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 12),
+              separatorBuilder: (_, _) => const SizedBox(height: 12),
               itemBuilder: (_, i) {
                 final item = items[i];
                 return ProductCartItem(
@@ -59,23 +52,6 @@ class _CartPageState extends ConsumerState<CartPage> {
     );
   }
 
-  Widget _buildBottomNav() {
-    final items = ref.watch(cartViewModelProvider);
-
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: SizedBox(
-          width: double.infinity,
-          child: ElevatedButton(
-            onPressed: items.isEmpty ? null : _goToPreview,
-            child: Text(context.l10n.proceedToCheckout),
-          ),
-        ),
-      ),
-    );
-  }
-
   void _goToPreview() {
     final items = ref.read(cartViewModelProvider);
     final user = ref.read(authViewModelProvider).userInfo; // UserInfoResponse?
@@ -85,20 +61,14 @@ class _CartPageState extends ConsumerState<CartPage> {
         .where((a) => a.isDefault)
         .firstOrNull;
 
-    // only send address if we have coordinates too, since delivery
-    // fee/distance can't be computed from text alone
-    // final hasUsableAddress =
-    //     defaultAddress != null &&
-    //     defaultAddress.longitude != null &&
-    //     defaultAddress.latitude != null;
-
     final phone = user?.phone?.trim();
     final contactName = user?.displayName.trim();
 
-    final lng = defaultAddress?.longitude?.toDouble();
-    final lat = defaultAddress?.latitude?.toDouble();
+    final lng = defaultAddress?.longitude.toDouble();
+    final lat = defaultAddress?.latitude.toDouble();
 
-    // only send address if we have coordinates too
+    // only send address if we have coordinates too, since delivery
+    // fee/distance can't be computed from text alone
     final hasUsableAddress =
         defaultAddress != null && lng != null && lat != null;
 
@@ -118,6 +88,7 @@ class _CartPageState extends ConsumerState<CartPage> {
             lineId: item.lineKey,
             productId: item.productId,
             quantity: item.quantity,
+            note: item.note,
             sizeId: item.sizeId ?? "",
             optionItemIds: [for (final id in item.ls) id.itemId],
           ),
@@ -126,28 +97,94 @@ class _CartPageState extends ConsumerState<CartPage> {
 
     context.push('/order_preview', extra: request);
   }
+}
 
-  // void _goToPreview() {
-  //   final items = ref.read(cartViewModelProvider);
-  //   final user = ref.read(authViewModelProvider).userInfo; // UserInfoResponse?
+class _EmptyCart extends StatelessWidget {
+  const _EmptyCart();
 
-  //   // Convert cart items into OrderPreviewRequest here
+  @override
+  Widget build(BuildContext context) {
+    final theme = ShadTheme.of(context);
 
-  //   OrderPreviewRequest request = OrderPreviewRequest(
-  //     userOrderVoucherId: null,
-  //     userDeliveryVoucherId: null,
-  //     items: [
-  //       for (final item in items)
-  //         CartItemRequestDto(
-  //           lineId: item.lineKey,
-  //           productId: item.productId,
-  //           quantity: item.quantity,
-  //           sizeId: item.sizeId ?? "",
-  //           optionItemIds: [for (final id in item.ls) id.itemId],
-  //         ),
-  //     ],
-  //   );
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 12,
+          children: [
+            Icon(
+              LucideIcons.shoppingCart,
+              size: 48,
+              color: theme.colorScheme.mutedForeground,
+            ),
+            Text(
+              context.l10n.yourCartIsEmpty,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.muted,
+            ),
+            AppButton(
+              variant: AppButtonVariant.outline,
+              onPressed: () => context.go('/customer-home'),
+              child: Text(context.l10n.cartBrowseMenu),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
-  //   context.push('/order_preview', extra: request);
-  // }
+class _CheckoutBar extends StatelessWidget {
+  const _CheckoutBar({required this.items, required this.onCheckout});
+
+  final List<CartItem> items;
+  final VoidCallback onCheckout;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = ShadTheme.of(context);
+    final subtotal = items.fold(
+      Decimal.zero,
+      (sum, item) =>
+          sum +
+          (Decimal.parse(item.unitPrice) + item.additionPrice) *
+              Decimal.fromInt(item.quantity),
+    );
+
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              spacing: 12,
+              children: [
+                Expanded(
+                  child: Text(
+                    context.l10n.od_subtotal,
+                    style: theme.textTheme.large,
+                  ),
+                ),
+                Text(
+                  CurrencyFormatter.format(subtotal),
+                  style: theme.textTheme.large,
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(context.l10n.cartSubtotalHint, style: theme.textTheme.muted),
+            const SizedBox(height: 12),
+            AppButton(
+              variant: AppButtonVariant.primary,
+              onPressed: onCheckout,
+              child: Text(context.l10n.proceedToCheckout),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

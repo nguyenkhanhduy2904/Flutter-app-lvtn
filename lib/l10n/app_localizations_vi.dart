@@ -325,6 +325,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String get yourCartIsEmpty => 'Giỏ hàng của bạn đang trống';
 
   @override
+  String get cartAddNote => 'Thêm ghi chú';
+
+  @override
+  String get cartBrowseMenu => 'Xem thực đơn';
+
+  @override
+  String get cartSubtotalHint => 'Chưa gồm phí giao hàng và giảm giá';
+
+  @override
   String get proceedToCheckout => 'Tiến hành thanh toán';
 
   @override

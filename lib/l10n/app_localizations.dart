@@ -698,6 +698,24 @@ abstract class AppLocalizations {
   /// **'Your cart is empty'**
   String get yourCartIsEmpty;
 
+  /// No description provided for @cartAddNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add note'**
+  String get cartAddNote;
+
+  /// No description provided for @cartBrowseMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse menu'**
+  String get cartBrowseMenu;
+
+  /// No description provided for @cartSubtotalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Before delivery fee and discounts'**
+  String get cartSubtotalHint;
+
   /// No description provided for @proceedToCheckout.
   ///
   /// In en, this message translates to:

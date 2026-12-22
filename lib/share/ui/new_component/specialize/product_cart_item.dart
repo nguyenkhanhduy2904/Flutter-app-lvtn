@@ -5,6 +5,9 @@ import 'package:restaurant_app_fe/feature/cart/data/entity/cart_item.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
+/// Most of one item a customer can pick.
+const maxItemQuantity = 99;
+
 class ProductCartItem extends StatelessWidget {
   const ProductCartItem({
     super.key,
@@ -100,7 +103,9 @@ class ProductCartItem extends StatelessWidget {
                     ),
                     _smallButton(
                       icon: LucideIcons.plus,
-                      onPressed: onIncrement,
+                      onPressed: cartItem.quantity < maxItemQuantity
+                          ? onIncrement
+                          : null,
                     ),
                     const Spacer(),
                     Text(
@@ -136,15 +141,18 @@ class ProductCartItem extends StatelessWidget {
         children: [
           if (hasSize)
             ShadBadge.secondary(
-              child: Text("${sizeName} + ${_format(additionPrice)}"),
+              child: Text(
+                additionPrice > Decimal.zero
+                    ? '$sizeName + ${_format(additionPrice)}'
+                    : sizeName,
+              ),
             ),
           for (final c in cartItem.ls)
             ShadBadge.outline(
               child: Text(
                 '${c.optionName}: ${c.itemName}',
-                style: TextStyle(
+                style: theme.textTheme.small.copyWith(
                   color: theme.colorScheme.foreground,
-                  fontSize: 11,
                 ),
               ),
             ),
@@ -165,11 +173,13 @@ class ProductCartItem extends StatelessWidget {
       child: ghost
           ? ShadIconButton.ghost(
               padding: EdgeInsets.zero,
+              enabled: onPressed != null,
               icon: iconWidget,
               onPressed: onPressed,
             )
           : ShadIconButton.outline(
               padding: EdgeInsets.zero,
+              enabled: onPressed != null,
               icon: iconWidget,
               onPressed: onPressed,
             ),
@@ -195,11 +205,10 @@ class ProductCartItem extends StatelessWidget {
             const SizedBox(width: 6),
             Expanded(
               child: Text(
-                hasNote ? cartItem.note! : 'Add note',
+                hasNote ? cartItem.note! : context.l10n.cartAddNote,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.muted.copyWith(
-                  fontSize: 12,
                   fontStyle: hasNote ? FontStyle.normal : FontStyle.italic,
                 ),
               ),

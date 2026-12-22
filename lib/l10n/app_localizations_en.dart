@@ -325,6 +325,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yourCartIsEmpty => 'Your cart is empty';
 
   @override
+  String get cartAddNote => 'Add note';
+
+  @override
+  String get cartBrowseMenu => 'Browse menu';
+
+  @override
+  String get cartSubtotalHint => 'Before delivery fee and discounts';
+
+  @override
   String get proceedToCheckout => 'Proceed to checkout';
 
   @override
