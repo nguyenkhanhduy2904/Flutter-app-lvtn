@@ -6,11 +6,11 @@ import 'package:restaurant_app_fe/feature/auth/presentation/vm/auth_view_model.d
 import 'package:restaurant_app_fe/feature/auth/presentation/vm/login_view_model.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:restaurant_app_fe/share/ui/new_component/app_app_bar.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_button.dart';
+import 'package:restaurant_app_fe/share/validator/auth_validators.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_card.dart';
+import 'package:restaurant_app_fe/share/ui/new_component/app_form.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_input_field.dart';
-import 'package:restaurant_app_fe/share/ui/new_component/app_separator.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_toast.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
@@ -26,8 +26,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
 
+  final _formKey = GlobalKey<ShadFormState>();
+
   bool hidePassword = true;
-  // bool loading = false;
 
   @override
   void dispose() {
@@ -46,7 +47,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           next.errorMessage != previous?.errorMessage) {
         AppToast.error(
           context,
-          title: next.errorMessage ?? "Something when wrong",
+          title: next.errorMessage ?? context.l10n.somethingWentWrong,
         ); // your toast API
       }
     });
@@ -57,166 +58,173 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           next.userInfo!.role == "CUSTOMER") {
         context.go('/customer-home');
       }
-       if (previous?.authStatus != AuthStatus.authenticate &&
+      if (previous?.authStatus != AuthStatus.authenticate &&
           next.authStatus == AuthStatus.authenticate &&
           next.userInfo!.role == "ADMIN") {
         context.go('/admin-home');
       }
     });
 
-    // _listenToLoginState();
-
     return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: _buildBody(state),
-        ),
-      ),
-
       backgroundColor: ShadTheme.of(context).colorScheme.background,
+      body: SafeArea(child: _buildBody(state)),
     );
   }
 
   Widget _buildBody(LoginState state) {
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 300, maxHeight: 500),
-        child: AppCard(
-          title: SizedBox(
-            width: double.infinity,
-            child: Text(context.l10n.login, textAlign: TextAlign.center),
+    final theme = ShadTheme.of(context);
+
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: ConstrainedBox(
+          // Fill the viewport (minus padding) so the form sits in the middle.
+          constraints: BoxConstraints(
+            minHeight: (constraints.maxHeight - 32).clamp(0, double.infinity),
           ),
-          footer: Center(
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(context.l10n.donTHaveAn),
-                AppButton(
-                  variant: AppButtonVariant.link,
-
-                  enable: !state.isLoading,
-                  onPressed: () {
-                    // Navigate to register page
-                    context.go("/register");
-                  },
-                  child: Text(
-                    context.l10n.register,
-                    style: TextStyle(
-                      color: Color(0xFF0000EE),
-                      fontWeight: FontWeight.w500,
-                    ),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 380),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    context.l10n.auth_welcome_back,
+                    style: theme.textTheme.h3,
+                    textAlign: TextAlign.center,
                   ),
-                ),
-              ],
-            ),
-          ),
-
-          borderRadius: BorderRadius.circular(12),
-          child: Column(
-            children: [
-              AppInputField(
-                controller: emailController,
-                label: context.l10n.email,
-                placeholder: "Enter your email...",
-                enable: !state.isLoading,
-              ),
-              SizedBox(height: 10),
-              AppInputField(
-                controller: passwordController,
-                label: context.l10n.password,
-                hideText: hidePassword,
-                placeholder: "Enter your password",
-                enable: !state.isLoading,
-                trailingIcon: SizedBox(
-                  width: 24,
-                  height: 24,
-                  child: IconButton(
-                    padding: EdgeInsets.zero,
-                    constraints: const BoxConstraints(),
-                    onPressed: () {
-                      setState(() {
-                        hidePassword = !hidePassword;
-                      });
-                    },
-                    iconSize: 18,
-                    icon: Icon(
-                      hidePassword ? Icons.visibility_off : Icons.visibility,
-                    ),
+                  const SizedBox(height: 4),
+                  Text(
+                    context.l10n.auth_sign_in_subtitle,
+                    style: theme.textTheme.muted,
+                    textAlign: TextAlign.center,
                   ),
-                ),
-              ),
-              SizedBox(height: 10),
-
-              Align(
-                alignment: Alignment.centerRight,
-                child: AppButton(
-                  variant: AppButtonVariant.link,
-                  enable: !state.isLoading,
-                  onPressed: () {},
-                  child: Text(
-                    context.l10n.forgotPassword,
-                    style: TextStyle(
-                      color: const Color(0xFF0000EE),
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ),
-              ),
-
-              SizedBox(
-                width: 500,
-                child: AppButton(
-                  variant: AppButtonVariant.primary,
-
-                  onPressed: () {
-                    _login();
-                  },
-                  child: state.isLoading
-                      ? SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: ShadTheme.of(
-                              context,
-                            ).colorScheme.primaryForeground,
+                  const SizedBox(height: 24),
+                  AppForm(
+                    formKey: _formKey,
+                    child: AppCard(
+                      width: double.infinity,
+                      borderRadius: BorderRadius.circular(12),
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          AppInputField(
+                            id: 'email',
+                            controller: emailController,
+                            label: context.l10n.email,
+                            placeholder: context.l10n.auth_email_hint,
+                            enable: !state.isLoading,
+                            keyboardInputType: TextInputType.emailAddress,
+                            validator: (value) =>
+                                AuthValidators.email(context.l10n, value),
                           ),
-                        )
-                      : Text(context.l10n.login),
-                ),
+                          const SizedBox(height: 16),
+                          AppInputField(
+                            id: 'password',
+                            controller: passwordController,
+                            label: context.l10n.password,
+                            placeholder: context.l10n.auth_password_hint,
+                            enable: !state.isLoading,
+                            hideText: hidePassword,
+                            trailingIcon: _PasswordToggle(
+                              hidden: hidePassword,
+                              onPressed: _togglePassword,
+                            ),
+                            validator: (value) =>
+                                AuthValidators.required(context.l10n, value),
+                          ),
+                          const SizedBox(height: 4),
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: AppButton(
+                              variant: AppButtonVariant.link,
+                              enable: !state.isLoading,
+                              onPressed: () => context.push('/forgot-password'),
+                              child: Text(context.l10n.forgotPassword),
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          AppButton(
+                            variant: AppButtonVariant.primary,
+                            enable: !state.isLoading,
+                            onPressed: _login,
+                            child: state.isLoading
+                                ? SizedBox(
+                                    width: 20,
+                                    height: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color:
+                                          theme.colorScheme.primaryForeground,
+                                    ),
+                                  )
+                                : Text(context.l10n.login),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        context.l10n.donTHaveAn,
+                        style: theme.textTheme.muted,
+                      ),
+                      AppButton(
+                        variant: AppButtonVariant.link,
+                        enable: !state.isLoading,
+                        onPressed: () => context.go('/register'),
+                        child: Text(context.l10n.register),
+                      ),
+                    ],
+                  ),
+                ],
               ),
-              // AppSeparator(direction: SeparatorDirection.horizontal),
-              // SizedBox(
-              //   width: 500,
-              //   child: AppButton(
-              //     variant: AppButtonVariant.secondary,
-
-              //     onPressed: () {},
-              //     child: state.isLoading
-              //         ? SizedBox(
-              //             width: 20,
-              //             height: 20,
-              //             child: CircularProgressIndicator(
-              //               strokeWidth: 2,
-              //               color: ShadTheme.of(
-              //                 context,
-              //               ).colorScheme.secondaryForeground,
-              //             ),
-              //           )
-              //         : Text(context.l10n.loginWithGoogle),
-              //   ),
-              // ),
-            ],
+            ),
           ),
         ),
       ),
     );
   }
 
+  void _togglePassword() {
+    setState(() => hidePassword = !hidePassword);
+  }
+
   void _login() {
+    if (!_formKey.currentState!.validate()) return;
     ref
         .read(loginViewModelProvider.notifier)
-        .login(email: emailController.text, password: passwordController.text);
+        .login(
+          email: emailController.text.trim(),
+          password: passwordController.text,
+        );
+  }
+}
+
+class _PasswordToggle extends StatelessWidget {
+  const _PasswordToggle({required this.hidden, required this.onPressed});
+
+  final bool hidden;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 24,
+      height: 24,
+      child: IconButton(
+        padding: EdgeInsets.zero,
+        constraints: const BoxConstraints(),
+        onPressed: onPressed,
+        iconSize: 18,
+        icon: Icon(hidden ? Icons.visibility_off : Icons.visibility),
+      ),
+    );
   }
 }

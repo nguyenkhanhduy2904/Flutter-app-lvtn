@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:restaurant_app_fe/feature/address/presentation/state/address_autocomplete_state.dart';
 import 'package:restaurant_app_fe/feature/address/presentation/view_model/address_auto_complete_view_model.dart';
@@ -13,10 +12,16 @@ class AddressAutoCompleteSearch extends ConsumerStatefulWidget {
     super.key,
     required this.onAddressSelected,
     this.initialText,
+    this.errorText,
+    this.onPendingChanged,
   });
 
   final ValueChanged<Address> onAddressSelected;
   final String? initialText;
+  final String? errorText;
+
+  /// True while the field holds text that was not picked from the list.
+  final ValueChanged<bool>? onPendingChanged;
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() =>
@@ -27,6 +32,11 @@ class _AddressAutoCompleteSearchState
     extends ConsumerState<AddressAutoCompleteSearch> {
   final textSearchController = TextEditingController();
   final focusNode = FocusNode();
+
+  /// The text of the address currently in use.
+  late String _selected = widget.initialText ?? '';
+
+  bool get _pending => textSearchController.text.trim() != _selected.trim();
 
   @override
   void initState() {
@@ -39,9 +49,30 @@ class _AddressAutoCompleteSearchState
     setState(() {});
   }
 
+  void _onChanged(String query) {
+    ref
+        .read(addressAutocompleteViewModelProvider.notifier)
+        .onQueryChanged(query);
+    setState(() {});
+    widget.onPendingChanged?.call(_pending);
+  }
+
+  void _clear() {
+    textSearchController.clear();
+    _onChanged('');
+    focusNode.requestFocus();
+  }
+
+  void _select(Address address) {
+    _selected = address.fullAddress;
+    textSearchController.text = address.fullAddress;
+    focusNode.unfocus();
+    widget.onPendingChanged?.call(false);
+    widget.onAddressSelected(address);
+  }
+
   @override
   void dispose() {
-    // TODO: implement dispose
     focusNode.removeListener(_onFocusChanged);
     textSearchController.dispose();
     focusNode.dispose();
@@ -51,19 +82,47 @@ class _AddressAutoCompleteSearchState
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(addressAutocompleteViewModelProvider);
-    final vm = ref.read(addressAutocompleteViewModelProvider.notifier);
+    final theme = ShadTheme.of(context);
+    final l10n = context.l10n;
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         AppInputField(
+          label: l10n.address_label,
           controller: textSearchController,
           focusNode: focusNode,
-          placeholder: "Enter Adddress...",
-          onChanged: vm.onQueryChanged,
+          placeholder: l10n.address_search_hint,
+          onChanged: _onChanged,
+          errorText: !focusNode.hasFocus && _pending
+              ? l10n.address_pick_suggestion
+              : widget.errorText,
+          leadingIcon: const Icon(LucideIcons.mapPin, size: 16),
+          trailingIcon: textSearchController.text.isEmpty
+              ? null
+              : ShadIconButton.ghost(
+                  width: 24,
+                  height: 24,
+                  padding: EdgeInsets.zero,
+                  icon: Icon(
+                    LucideIcons.x,
+                    size: 16,
+                    semanticLabel: l10n.address_clear,
+                  ),
+                  onPressed: _clear,
+                ),
         ),
-        if (focusNode.hasFocus) ...[
+        if (focusNode.hasFocus &&
+            state.status != AddressSearchStatus.initial) ...[
           const SizedBox(height: 4),
-          _buildSuggestions(state),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: theme.colorScheme.card,
+              border: Border.all(color: theme.colorScheme.border),
+              borderRadius: theme.radius,
+            ),
+            child: _buildSuggestions(state),
+          ),
         ],
       ],
     );
@@ -72,7 +131,7 @@ class _AddressAutoCompleteSearchState
   Widget _buildSuggestions(AddressAutocompleteState state) {
     switch (state.status) {
       case AddressSearchStatus.initial:
-        return SizedBox.shrink();
+        return const SizedBox.shrink();
 
       case AddressSearchStatus.loading:
         return const Padding(
@@ -83,13 +142,13 @@ class _AddressAutoCompleteSearchState
       case AddressSearchStatus.failure:
         return Padding(
           padding: const EdgeInsets.all(12),
-          child: Text(state.errorMessage ?? 'Something went wrong.'),
+          child: Text(context.l10n.address_search_failed),
         );
 
       case AddressSearchStatus.success:
         if (state.addresses.isEmpty) {
           return Padding(
-            padding: EdgeInsets.all(12),
+            padding: const EdgeInsets.all(12),
             child: Text(context.l10n.noAddressesFound),
           );
         }
@@ -102,21 +161,11 @@ class _AddressAutoCompleteSearchState
             children: [
               for (final address in state.addresses)
                 InkWell(
-                  onTap: () {
-                    textSearchController.text = address.fullAddress;
-                    // vm.clearSearch();
-                    focusNode.unfocus();
-                    widget.onAddressSelected(address);
-                  },
+                  onTap: () => _select(address),
                   child: ShadItem(
+                    media: const Icon(LucideIcons.mapPin, size: 16),
                     title: Text(address.name),
-                    description: Text(
-                      address.fullAddress,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w500,
-                        fontSize: 13,
-                      ),
-                    ),
+                    description: Text(address.fullAddress),
                   ),
                 ),
             ],

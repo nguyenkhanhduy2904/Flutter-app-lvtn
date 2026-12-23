@@ -7,3 +7,12 @@ enum VoucherType {
 }
 
 enum VoucherTarget { ORDER, DELIVERY }
+
+/// Values of `VoucherResponse.userVoucherStatus`.
+enum UserVoucherStatus {
+  UNUSED,
+  USED;
+
+  /// Null for a missing or unknown value.
+  static UserVoucherStatus? parse(String? value) => values.asNameMap()[value];
+}

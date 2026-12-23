@@ -26,7 +26,7 @@ final interceptorDioProvider = Provider<Dio>((ref) {
     ),
   );
   dio.interceptors.add(
-    LogInterceptor(request: true, requestHeader: false, responseBody: false),
+   LogInterceptor(request: true, requestHeader: false, requestBody: true, responseBody: true),
   );
   return dio;
 });

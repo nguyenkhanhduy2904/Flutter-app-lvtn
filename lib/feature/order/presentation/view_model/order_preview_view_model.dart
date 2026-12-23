@@ -140,7 +140,17 @@ class OrderPreviewViewModel extends Notifier<OrderPreviewState> {
     );
 
     _updateRequest(updated);
-    
+  }
+
+  void removeVoucher({required bool isOrderVoucher}) {
+    final request = state.request;
+    if (request == null) return;
+
+    _updateRequest(
+      isOrderVoucher
+          ? request.copyWith(userOrderVoucherId: null)
+          : request.copyWith(userDeliveryVoucherId: null),
+    );
   }
 
   Future<void> sendCreateOrder(OrderCreateRequest request) async {

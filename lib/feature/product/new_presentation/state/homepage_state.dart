@@ -7,6 +7,8 @@ part 'homepage_state.freezed.dart';
 
 @freezed
 abstract class HomepageState with _$HomepageState {
+  const HomepageState._();
+
   const factory HomepageState({
     @Default(ProductListLoadStatus.initial)
     ProductListLoadStatus productListStatus,
@@ -28,5 +30,24 @@ abstract class HomepageState with _$HomepageState {
 
     String? productsError,
     String? tagsError,
+
+    // Pagination of `tags`. Pages are 1-based; 0 means nothing loaded yet.
+    @Default(0) int tagsPage,
+    @Default(1) int tagsTotalPages,
+    @Default(TagListLoadStatus.initial) TagListLoadStatus tagsLoadMoreStatus,
+
+    // Pagination of `products`. Pages are 1-based; 0 means nothing loaded yet.
+    @Default(0) int productsPage,
+    @Default(1) int productsTotalPages,
+    @Default(ProductListLoadStatus.initial)
+    ProductListLoadStatus productsLoadMoreStatus,
+
+    /// Tags the `products` list is currently filtered by; empty means all.
+    @Default([]) List<String> selectedTagIds,
   }) = _HomepageState;
+
+  bool get hasMoreTags => tagsPage > 0 && tagsPage < tagsTotalPages;
+
+  bool get hasMoreProducts =>
+      productsPage > 0 && productsPage < productsTotalPages;
 }

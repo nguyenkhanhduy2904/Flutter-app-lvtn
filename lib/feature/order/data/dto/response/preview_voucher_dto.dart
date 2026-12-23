@@ -17,6 +17,8 @@ enum VoucherRejectReason {
   INACTIVE,
   NOT_STARTED,
   WRONG_TARGET,
+  REJECTED,
+  FAILED_TO_APPLY,
 }
 
 @freezed

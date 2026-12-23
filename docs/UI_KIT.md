@@ -9,6 +9,7 @@
 
 ## Colors and text (names used in the code)
 - `theme.colorScheme`: `primary`, `primaryForeground`, `mutedForeground`, `muted`, `foreground`, `background`, `border`, `destructive`, `card`.
+- Added by the app (`lib/share/theme/app_colors.dart`, import it to use them), each with a `...Foreground` for content on a fill: `warning` (needs attention, nothing failed), `positive` (success, healthy), `special` (rare: only when no other color fits). Errors stay `destructive`.
 - `theme.textTheme`: `muted` (most used), `small`, `large`, `p`, `h4`, `h3`. Add weight with `copyWith(fontWeight: ...)`.
 - Do not use Material `titleMedium`, `bodySmall` etc. in new code (see Known gaps).
 
@@ -61,7 +62,7 @@ Domain widgets (`specialize/`): `ProductCard` (grid), `ProductItem` (row, `ShadI
 
 ## Known gaps (do not copy; no replacement defined yet)
 - Legacy `ui/component/` still imported by 12 files, incl. `new_presentation/product_form_page.dart`, `tag_form_dialog.dart`, `ingredient_form_dialog.dart`.
-- No spacing, radius, success or warning tokens. Hardcoded colors: status `Colors.green/grey` (`product_management_page.dart:137`, `ingredient_manage_page.dart:110`), `Colors.red` (`order_preview_page.dart:192,430`, `profile_page.dart:134`), `Colors.green.shade600` (`order_detail_page.dart:196`), `Colors.grey.shade800` (`product_item.dart`), `Colors.black26` (`app_loading_overlay.dart`).
+- No spacing or radius tokens. Hardcoded colors (not yet moved to theme colors): status `Colors.green/grey` (`product_management_page.dart:137`, `ingredient_manage_page.dart:110`), `Colors.red` (`order_preview_page.dart:192,430`, `profile_page.dart:134`), `Colors.green.shade600` (`order_detail_page.dart:196`), `Colors.grey.shade800` (`product_item.dart`), `Colors.black26` (`app_loading_overlay.dart`).
 - Hardcoded `fontSize` (9 places): `order_preview_page.dart:498`, `product_cart_item.dart:147,202`, `app_section.dart`, others.
 - Hardcoded English text: status labels in `order_summary_item.dart` and `order_progress_bar.dart`; select placeholders in `app_single_select.dart`, `app_multiple_select.dart`.
 - Mixed APIs: `Theme.of` (30 files) vs `ShadTheme.of` (26). `ShadCard` direct (9) vs `AppCard` (3). `ShadButton` direct (20) vs `AppButton`.

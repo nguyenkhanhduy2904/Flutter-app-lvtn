@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:restaurant_app_fe/feature/voucher/presentation/state/claim_voucher_state.dart';
 import 'package:restaurant_app_fe/feature/voucher/presentation/view_model/claim_voucher_view_model.dart';
@@ -44,11 +43,7 @@ class _ClaimVoucherDialogState extends ConsumerState<ClaimVoucherDialog> {
       }
       if (previous?.claimStatus != ClaimVoucherStatus.failure &&
           next.claimStatus == ClaimVoucherStatus.failure) {
-        AppToast.error(
-          context,
-          title: context.l10n.errorClaimVoucher,
-          description: next.errorMessage,
-        );
+        AppToast.error(context, title: context.l10n.errorClaimVoucher);
       }
     });
 
@@ -69,10 +64,12 @@ class _ClaimVoucherDialogState extends ConsumerState<ClaimVoucherDialog> {
           key: formKey,
           child: AppInputField(
             id: "code",
+            label: context.l10n.voucherCode,
             controller: controller,
+            onSubmitted: (_) => _submit(vm),
             validator: (v) {
-              if (v == null || v.isEmpty) {
-                return "Please enter a valid value";
+              if (v == null || v.trim().isEmpty) {
+                return context.l10n.voucher_code_required;
               }
               return null;
             },
@@ -83,6 +80,9 @@ class _ClaimVoucherDialogState extends ConsumerState<ClaimVoucherDialog> {
   }
 
   void _submit(ClaimVoucherViewModel vm) {
+    // the keyboard can submit again while a claim is still in flight
+    final status = ref.read(claimVoucherViewModelProvider).claimStatus;
+    if (status == ClaimVoucherStatus.submitting) return;
     if (!formKey.currentState!.saveAndValidate()) return;
     final values = formKey.currentState!.value;
 

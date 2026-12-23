@@ -19,6 +19,8 @@ class AppInputField extends StatelessWidget {
     this.focusNode,
     this.onChanged,
     this.inputFormatters,
+    this.errorText,
+    this.onSubmitted,
   });
 
   final String? id;
@@ -35,6 +37,10 @@ class AppInputField extends StatelessWidget {
   final FocusNode? focusNode;
   final ValueChanged<String>? onChanged;
   final List<TextInputFormatter>? inputFormatters;
+  final ValueChanged<String>? onSubmitted;
+
+  /// Shown as the field's error whatever [validator] says.
+  final String? errorText;
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +59,8 @@ class AppInputField extends StatelessWidget {
       focusNode: focusNode,
       onChanged: onChanged,
       inputFormatters: inputFormatters,
+      forceErrorText: errorText,
+      onSubmitted: onSubmitted,
     );
   }
 }

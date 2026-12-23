@@ -14,6 +14,7 @@ abstract class ProductDetailResponse with _$ProductDetailResponse {
   const factory ProductDetailResponse({
     required String id,
     required String name,
+    String? description,
     @DecimalConverter() required Decimal unitPrice,
     required List<ProductOptionResponse> options,
     required List<ProductSizeResponse> sizes,

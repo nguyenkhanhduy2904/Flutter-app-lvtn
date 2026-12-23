@@ -27,6 +27,7 @@ class AppPaginate extends StatelessWidget {
       children: [
         AppButton(
           variant: AppButtonVariant.secondary,
+          enable: canGoPrevious,
           onPressed: canGoPrevious
               ? () => onPageChanged(currentPage - 1)
               : null,
@@ -41,6 +42,7 @@ class AppPaginate extends StatelessWidget {
         ),
         AppButton(
           variant: AppButtonVariant.secondary,
+          enable: canGoNext,
           onPressed: canGoNext ? () => onPageChanged(currentPage + 1) : null,
           child: const Icon(LucideIcons.chevronRight),
         ),

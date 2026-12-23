@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:restaurant_app_fe/feature/address/presentation/widget/test_widget_page.dart';
 import 'package:restaurant_app_fe/feature/admin/admin_homepage.dart';
 import 'package:restaurant_app_fe/feature/auth/presentation/state/auth_state.dart';
+import 'package:restaurant_app_fe/feature/auth/presentation/view/forgot_password_page.dart';
 import 'package:restaurant_app_fe/feature/auth/presentation/view/login_page.dart';
 import 'package:restaurant_app_fe/feature/auth/presentation/view/register_page.dart';
 import 'package:restaurant_app_fe/feature/auth/presentation/vm/auth_view_model.dart';
@@ -42,6 +43,8 @@ import 'package:restaurant_app_fe/feature/user/presentation/view_page/create_new
 import 'package:restaurant_app_fe/feature/user/presentation/view_page/language_setting_page.dart';
 import 'package:restaurant_app_fe/feature/user/presentation/view_page/profile_edit_page.dart';
 import 'package:restaurant_app_fe/feature/user/presentation/view_page/profile_page.dart';
+import 'package:restaurant_app_fe/feature/user/presentation/view_page/change_password_page.dart';
+import 'package:restaurant_app_fe/feature/user/presentation/view_page/verify_email_page.dart';
 import 'package:restaurant_app_fe/feature/user/presentation/view_page/staff_management_page.dart';
 import 'package:restaurant_app_fe/feature/user/presentation/view_page/theme_setting_page.dart';
 import 'package:restaurant_app_fe/feature/voucher/presentation/view_page/choose_voucher_list_view_page.dart';
@@ -69,7 +72,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       }
 
       if (auth.authStatus == AuthStatus.unauthenticate) {
-        if (location == '/login' || location == '/register') {
+        if (location == '/login' ||
+            location == '/register' ||
+            location == '/forgot-password') {
           return null;
         }
 
@@ -115,6 +120,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const RegisterPage(),
       ),
       GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
+      GoRoute(
+        path: '/forgot-password',
+        builder: (context, state) => const ForgotPasswordPage(),
+      ),
       GoRoute(path: '/tag', builder: (context, state) => const TagPage()),
       GoRoute(
         path: '/branch',
@@ -228,6 +237,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const ChooseVoucherListViewPage(),
       ),
 
+      GoRoute(
+        path: '/verify-email',
+        builder: (context, state) => const VerifyEmailPage(),
+      ),
+      GoRoute(
+        path: '/change-password',
+        builder: (context, state) => const ChangePasswordPage(),
+      ),
       GoRoute(
         path: '/language-setting',
         builder: (context, state) => const LanguageSettingPage(),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:restaurant_app_fe/feature/order/data/dto/response/order_summary_response.dart';
 import 'package:restaurant_app_fe/feature/order/data/order_enum.dart';
+import 'package:restaurant_app_fe/feature/order/presentation/view_page/order_status_label.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 // import your OrderSummaryResponse, OrderStatus files
 
@@ -37,7 +38,7 @@ class OrderSummaryItem extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  _statusBadge(order.status),
+                  _statusBadge(order.status, theme.colorScheme),
                 ],
               ),
               const SizedBox(height: 4),
@@ -82,27 +83,25 @@ class OrderSummaryItem extends StatelessWidget {
     );
   }
 
-  Widget _statusBadge(OrderStatus status) {
+  Widget _statusBadge(OrderStatus status, ShadColorScheme scheme) {
     // No default branch: a new OrderStatus gives a compile error here.
-    return switch (status) {
-      OrderStatus.PENDING => const ShadBadge.secondary(child: Text('Pending')),
-      OrderStatus.PREPARING => const ShadBadge.outline(
-        child: Text('Preparing'),
-      ),
-      OrderStatus.DELIVERING => const ShadBadge.outline(
-        child: Text('Delivering'),
-      ),
-      OrderStatus.COMPLETED => const ShadBadge(child: Text('Completed')),
-      OrderStatus.CANCELLED => const ShadBadge.secondary(
-        child: Text('Cancelled'),
-      ),
-      OrderStatus.REJECTED => const ShadBadge.destructive(
-        child: Text('Rejected'),
-      ),
-      OrderStatus.DELIVERY_FAILED => const ShadBadge.destructive(
-        child: Text('Delivery failed'),
-      ),
+    final label = switch (status) {
+      OrderStatus.PENDING => 'Pending',
+      OrderStatus.PREPARING => 'Preparing',
+      OrderStatus.DELIVERING => 'Delivering',
+      OrderStatus.COMPLETED => 'Completed',
+      OrderStatus.CANCELLED => 'Cancelled',
+      OrderStatus.REJECTED => 'Rejected',
+      OrderStatus.DELIVERY_FAILED => 'Delivery failed',
     };
+    final colors = status.colors(scheme);
+
+    return ShadBadge(
+      backgroundColor: colors.background,
+      hoverBackgroundColor: colors.background,
+      foregroundColor: colors.foreground,
+      child: Text(label),
+    );
   }
 
   String _shortId(String id) =>

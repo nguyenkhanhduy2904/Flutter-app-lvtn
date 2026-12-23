@@ -721,7 +721,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get percentage => 'Percentage: ';
 
   @override
-  String get theme_system => 'Theme system';
+  String get theme_system => 'Follow system';
 
   @override
   String get theme_light => 'Light';
@@ -909,4 +909,387 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get orders_empty_on_page =>
       'Nothing here on this page. Try another page.';
+
+  @override
+  String get home_welcome => 'Welcome';
+
+  @override
+  String home_welcome_user(String name) {
+    return 'Welcome, $name';
+  }
+
+  @override
+  String get home_tag_all => 'All';
+
+  @override
+  String get home_more_tags => 'Show more tags';
+
+  @override
+  String get home_more_tags_failed => 'Couldn\'t load more tags';
+
+  @override
+  String get home_more_products_failed => 'Couldn\'t load more products';
+
+  @override
+  String get user_account => 'Account';
+
+  @override
+  String get user_preferences => 'Preferences';
+
+  @override
+  String get role_customer => 'Customer';
+
+  @override
+  String get role_staff => 'Staff';
+
+  @override
+  String get role_admin => 'Admin';
+
+  @override
+  String get email_verified => 'Email verified';
+
+  @override
+  String get email_not_verified => 'Email not verified';
+
+  @override
+  String get logout_confirm_title => 'Log out?';
+
+  @override
+  String get logout_confirm_description =>
+      'You will need to sign in again to use your account.';
+
+  @override
+  String get user_security => 'Security';
+
+  @override
+  String get verify_email_title => 'Verify email';
+
+  @override
+  String get verify_email_intro =>
+      'We\'ll send a code to the email you log in with.';
+
+  @override
+  String get verify_email_send => 'Send code';
+
+  @override
+  String get verify_email_enter_code =>
+      'Enter the 8-character code from your email.';
+
+  @override
+  String get verify_email_verify => 'Verify';
+
+  @override
+  String get verify_email_resend => 'Resend code';
+
+  @override
+  String verify_email_resend_in(int seconds) {
+    return 'Resend code (${seconds}s)';
+  }
+
+  @override
+  String get verify_email_sent => 'Code sent. Check your email.';
+
+  @override
+  String get verify_email_send_failed => 'Couldn\'t send the code';
+
+  @override
+  String get verify_email_incomplete => 'Enter the whole code';
+
+  @override
+  String get verify_email_success => 'Email verified';
+
+  @override
+  String get verify_email_failed => 'Couldn\'t verify your email';
+
+  @override
+  String get change_password => 'Change password';
+
+  @override
+  String get current_password => 'Current password';
+
+  @override
+  String get new_password => 'New password';
+
+  @override
+  String get confirm_new_password => 'Confirm new password';
+
+  @override
+  String get password_same_as_current =>
+      'The new password must differ from the current one';
+
+  @override
+  String get password_changed => 'Password changed';
+
+  @override
+  String get password_change_failed => 'Couldn\'t change your password';
+
+  @override
+  String get auth_welcome_back => 'Welcome back';
+
+  @override
+  String get auth_sign_in_subtitle => 'Sign in to continue';
+
+  @override
+  String get auth_create_account => 'Create account';
+
+  @override
+  String get auth_email_hint => 'Enter your email';
+
+  @override
+  String get auth_password_hint => 'Enter your password';
+
+  @override
+  String get auth_confirm_password_hint => 'Enter your password again';
+
+  @override
+  String get auth_display_name_hint => 'Enter a display name';
+
+  @override
+  String get forgot_password_title => 'Forgot password';
+
+  @override
+  String get forgot_password_intro =>
+      'Enter your email and we\'ll send you a code.';
+
+  @override
+  String forgot_password_enter_code(String email) {
+    return 'Enter the 8-character code sent to $email';
+  }
+
+  @override
+  String get forgot_password_reset => 'Reset password';
+
+  @override
+  String get forgot_password_change_email => 'Change email';
+
+  @override
+  String get forgot_password_success => 'Password changed. Please log in.';
+
+  @override
+  String get forgot_password_failed => 'Couldn\'t reset your password';
+
+  @override
+  String product_contains(String ingredients) {
+    return 'Contains: $ingredients';
+  }
+
+  @override
+  String product_more_ingredients(int count) {
+    return '+$count more';
+  }
+
+  @override
+  String product_quantity_range(int max) {
+    return 'Quantity must be from 1 to $max';
+  }
+
+  @override
+  String get review_load_failed => 'Couldn\'t load reviews';
+
+  @override
+  String review_stars(int rating) {
+    return '$rating out of 5 stars';
+  }
+
+  @override
+  String get preview_total => 'Total';
+
+  @override
+  String get preview_estimate => 'Estimate';
+
+  @override
+  String get preview_select_branch => 'Select a branch';
+
+  @override
+  String get preview_branch_required => 'Please choose a branch';
+
+  @override
+  String get preview_phone_required => 'Please enter a phone number';
+
+  @override
+  String get preview_item_unavailable => 'Can\'t be ordered';
+
+  @override
+  String get preview_remove => 'Remove';
+
+  @override
+  String get preview_no_order_voucher => 'No order voucher';
+
+  @override
+  String get preview_no_delivery_voucher => 'No delivery voucher';
+
+  @override
+  String get preview_fix_items => 'Remove the highlighted items to continue';
+
+  @override
+  String get preview_error_address_required =>
+      'Please choose a delivery address';
+
+  @override
+  String get preview_error_out_of_range =>
+      'This address is outside the delivery range';
+
+  @override
+  String get preview_error_branch_not_found =>
+      'This branch is no longer available';
+
+  @override
+  String get preview_error_branch_closed => 'This branch is closed';
+
+  @override
+  String get preview_error_product_unavailable =>
+      'This product is no longer available';
+
+  @override
+  String get preview_error_invalid_size => 'This size is no longer available';
+
+  @override
+  String get preview_error_invalid_option => 'An option is no longer available';
+
+  @override
+  String get preview_error_empty_cart => 'There are no items in this order';
+
+  @override
+  String get preview_error_invalid_quantity => 'This quantity isn\'t allowed';
+
+  @override
+  String get preview_error_size_required => 'A size needs to be chosen';
+
+  @override
+  String get preview_error_option_required => 'A required option is missing';
+
+  @override
+  String get preview_error_delivery_fee =>
+      'Couldn\'t calculate the delivery fee';
+
+  @override
+  String get preview_error_user_not_found => 'Couldn\'t find your account';
+
+  @override
+  String get preview_error_unknown => 'Something needs attention';
+
+  @override
+  String get preview_voucher_expired => 'This voucher has expired';
+
+  @override
+  String get preview_voucher_used => 'This voucher was already used';
+
+  @override
+  String get preview_voucher_not_owned => 'This voucher isn\'t in your account';
+
+  @override
+  String get preview_voucher_conflict =>
+      'Can\'t be combined with the other voucher';
+
+  @override
+  String get preview_voucher_inactive => 'This voucher is inactive';
+
+  @override
+  String get preview_voucher_not_started => 'This voucher isn\'t active yet';
+
+  @override
+  String get preview_voucher_wrong_target =>
+      'This order doesn\'t meet the voucher\'s conditions';
+
+  @override
+  String get preview_voucher_rejected =>
+      'This order doesn\'t meet the voucher\'s conditions';
+
+  @override
+  String get preview_delivery_section => 'Delivery';
+
+  @override
+  String get preview_delivery_fee => 'Delivery fee';
+
+  @override
+  String get preview_delivery_fee_pending =>
+      'Choose a branch and address to see it';
+
+  @override
+  String get preview_branches_failed => 'Couldn\'t load branches';
+
+  @override
+  String get address_label => 'Delivery address';
+
+  @override
+  String get address_search_hint => 'Search for an address';
+
+  @override
+  String get address_pick_suggestion => 'Choose an address from the list';
+
+  @override
+  String get address_clear => 'Clear';
+
+  @override
+  String get address_search_failed => 'Couldn\'t search addresses';
+
+  @override
+  String preview_distance(String km) {
+    return 'Distance: $km km';
+  }
+
+  @override
+  String get preview_order_failed =>
+      'Couldn\'t place your order. Check your order history before trying again.';
+
+  @override
+  String preview_you_save(String amount) {
+    return 'You save $amount';
+  }
+
+  @override
+  String get preview_voucher_failed =>
+      'Couldn\'t apply this voucher. Please try again later.';
+
+  @override
+  String get voucher_status_unused => 'Unused';
+
+  @override
+  String get voucher_status_used => 'Used';
+
+  @override
+  String get voucher_status_expired => 'Expired';
+
+  @override
+  String voucher_valid_until(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String voucher_starts(String date) {
+    return 'Starts $date';
+  }
+
+  @override
+  String get voucher_copy_code => 'Copy code';
+
+  @override
+  String get voucher_code_copied => 'Code copied';
+
+  @override
+  String get voucher_code_required => 'Enter a voucher code';
+
+  @override
+  String get voucher_load_failed => 'Couldn\'t load your vouchers';
+
+  @override
+  String get voucher_empty_unused => 'No unused vouchers';
+
+  @override
+  String get voucher_empty_used => 'No used vouchers';
+
+  @override
+  String get gender_male => 'Male';
+
+  @override
+  String get gender_female => 'Female';
+
+  @override
+  String get gender_other => 'Other';
+
+  @override
+  String get language_system => 'System default';
+
+  @override
+  String get delete_address => 'Delete address';
 }

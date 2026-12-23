@@ -15,6 +15,7 @@ import 'package:restaurant_app_fe/feature/voucher/data/dto/response/voucher_resp
 import 'package:restaurant_app_fe/l10n/app_localizations.dart';
 import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 import 'package:restaurant_app_fe/share/converter/currency_formatter.dart';
+import 'package:restaurant_app_fe/share/theme/app_colors.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_app_bar.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_back_button.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_button.dart';
@@ -334,11 +335,23 @@ class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
             Expanded(
               child: Text(l10n.od_payment_status, style: theme.textTheme.muted),
             ),
-            payment.paymentStatus == PaymentStatus.COMPLETED
-                ? ShadBadge(child: Text(statusText))
-                : payment.paymentStatus == PaymentStatus.CANCELLED
-                ? ShadBadge.destructive(child: Text(statusText))
-                : ShadBadge.secondary(child: Text(statusText)),
+            switch (payment.paymentStatus) {
+              PaymentStatus.COMPLETED => ShadBadge(
+                backgroundColor: theme.colorScheme.positive,
+                hoverBackgroundColor: theme.colorScheme.positive,
+                foregroundColor: theme.colorScheme.positiveForeground,
+                child: Text(statusText),
+              ),
+              PaymentStatus.CANCELLED => ShadBadge.destructive(
+                child: Text(statusText),
+              ),
+              PaymentStatus.PENDING => ShadBadge(
+                backgroundColor: theme.colorScheme.warning,
+                hoverBackgroundColor: theme.colorScheme.warning,
+                foregroundColor: theme.colorScheme.warningForeground,
+                child: Text(statusText),
+              ),
+            },
           ],
         ),
       ],

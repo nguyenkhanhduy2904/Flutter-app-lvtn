@@ -1403,7 +1403,7 @@ abstract class AppLocalizations {
   /// No description provided for @theme_system.
   ///
   /// In en, this message translates to:
-  /// **'Theme system'**
+  /// **'Follow system'**
   String get theme_system;
 
   /// No description provided for @theme_light.
@@ -1753,6 +1753,696 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing here on this page. Try another page.'**
   String get orders_empty_on_page;
+
+  /// No description provided for @home_welcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get home_welcome;
+
+  /// No description provided for @home_welcome_user.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome, {name}'**
+  String home_welcome_user(String name);
+
+  /// No description provided for @home_tag_all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get home_tag_all;
+
+  /// No description provided for @home_more_tags.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more tags'**
+  String get home_more_tags;
+
+  /// No description provided for @home_more_tags_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load more tags'**
+  String get home_more_tags_failed;
+
+  /// No description provided for @home_more_products_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load more products'**
+  String get home_more_products_failed;
+
+  /// No description provided for @user_account.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get user_account;
+
+  /// No description provided for @user_preferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get user_preferences;
+
+  /// No description provided for @role_customer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get role_customer;
+
+  /// No description provided for @role_staff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get role_staff;
+
+  /// No description provided for @role_admin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get role_admin;
+
+  /// No description provided for @email_verified.
+  ///
+  /// In en, this message translates to:
+  /// **'Email verified'**
+  String get email_verified;
+
+  /// No description provided for @email_not_verified.
+  ///
+  /// In en, this message translates to:
+  /// **'Email not verified'**
+  String get email_not_verified;
+
+  /// No description provided for @logout_confirm_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out?'**
+  String get logout_confirm_title;
+
+  /// No description provided for @logout_confirm_description.
+  ///
+  /// In en, this message translates to:
+  /// **'You will need to sign in again to use your account.'**
+  String get logout_confirm_description;
+
+  /// No description provided for @user_security.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get user_security;
+
+  /// No description provided for @verify_email_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify email'**
+  String get verify_email_title;
+
+  /// No description provided for @verify_email_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll send a code to the email you log in with.'**
+  String get verify_email_intro;
+
+  /// No description provided for @verify_email_send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get verify_email_send;
+
+  /// No description provided for @verify_email_enter_code.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 8-character code from your email.'**
+  String get verify_email_enter_code;
+
+  /// No description provided for @verify_email_verify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get verify_email_verify;
+
+  /// No description provided for @verify_email_resend.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get verify_email_resend;
+
+  /// No description provided for @verify_email_resend_in.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code ({seconds}s)'**
+  String verify_email_resend_in(int seconds);
+
+  /// No description provided for @verify_email_sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Code sent. Check your email.'**
+  String get verify_email_sent;
+
+  /// No description provided for @verify_email_send_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send the code'**
+  String get verify_email_send_failed;
+
+  /// No description provided for @verify_email_incomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the whole code'**
+  String get verify_email_incomplete;
+
+  /// No description provided for @verify_email_success.
+  ///
+  /// In en, this message translates to:
+  /// **'Email verified'**
+  String get verify_email_success;
+
+  /// No description provided for @verify_email_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t verify your email'**
+  String get verify_email_failed;
+
+  /// No description provided for @change_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get change_password;
+
+  /// No description provided for @current_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get current_password;
+
+  /// No description provided for @new_password.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get new_password;
+
+  /// No description provided for @confirm_new_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get confirm_new_password;
+
+  /// No description provided for @password_same_as_current.
+  ///
+  /// In en, this message translates to:
+  /// **'The new password must differ from the current one'**
+  String get password_same_as_current;
+
+  /// No description provided for @password_changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed'**
+  String get password_changed;
+
+  /// No description provided for @password_change_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t change your password'**
+  String get password_change_failed;
+
+  /// No description provided for @auth_welcome_back.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get auth_welcome_back;
+
+  /// No description provided for @auth_sign_in_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to continue'**
+  String get auth_sign_in_subtitle;
+
+  /// No description provided for @auth_create_account.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get auth_create_account;
+
+  /// No description provided for @auth_email_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email'**
+  String get auth_email_hint;
+
+  /// No description provided for @auth_password_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get auth_password_hint;
+
+  /// No description provided for @auth_confirm_password_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password again'**
+  String get auth_confirm_password_hint;
+
+  /// No description provided for @auth_display_name_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a display name'**
+  String get auth_display_name_hint;
+
+  /// No description provided for @forgot_password_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password'**
+  String get forgot_password_title;
+
+  /// No description provided for @forgot_password_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email and we\'ll send you a code.'**
+  String get forgot_password_intro;
+
+  /// No description provided for @forgot_password_enter_code.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 8-character code sent to {email}'**
+  String forgot_password_enter_code(String email);
+
+  /// No description provided for @forgot_password_reset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get forgot_password_reset;
+
+  /// No description provided for @forgot_password_change_email.
+  ///
+  /// In en, this message translates to:
+  /// **'Change email'**
+  String get forgot_password_change_email;
+
+  /// No description provided for @forgot_password_success.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed. Please log in.'**
+  String get forgot_password_success;
+
+  /// No description provided for @forgot_password_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reset your password'**
+  String get forgot_password_failed;
+
+  /// No description provided for @product_contains.
+  ///
+  /// In en, this message translates to:
+  /// **'Contains: {ingredients}'**
+  String product_contains(String ingredients);
+
+  /// No description provided for @product_more_ingredients.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String product_more_ingredients(int count);
+
+  /// No description provided for @product_quantity_range.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity must be from 1 to {max}'**
+  String product_quantity_range(int max);
+
+  /// No description provided for @review_load_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load reviews'**
+  String get review_load_failed;
+
+  /// No description provided for @review_stars.
+  ///
+  /// In en, this message translates to:
+  /// **'{rating} out of 5 stars'**
+  String review_stars(int rating);
+
+  /// No description provided for @preview_total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get preview_total;
+
+  /// No description provided for @preview_estimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate'**
+  String get preview_estimate;
+
+  /// No description provided for @preview_select_branch.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a branch'**
+  String get preview_select_branch;
+
+  /// No description provided for @preview_branch_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose a branch'**
+  String get preview_branch_required;
+
+  /// No description provided for @preview_phone_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a phone number'**
+  String get preview_phone_required;
+
+  /// No description provided for @preview_item_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t be ordered'**
+  String get preview_item_unavailable;
+
+  /// No description provided for @preview_remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get preview_remove;
+
+  /// No description provided for @preview_no_order_voucher.
+  ///
+  /// In en, this message translates to:
+  /// **'No order voucher'**
+  String get preview_no_order_voucher;
+
+  /// No description provided for @preview_no_delivery_voucher.
+  ///
+  /// In en, this message translates to:
+  /// **'No delivery voucher'**
+  String get preview_no_delivery_voucher;
+
+  /// No description provided for @preview_fix_items.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the highlighted items to continue'**
+  String get preview_fix_items;
+
+  /// No description provided for @preview_error_address_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose a delivery address'**
+  String get preview_error_address_required;
+
+  /// No description provided for @preview_error_out_of_range.
+  ///
+  /// In en, this message translates to:
+  /// **'This address is outside the delivery range'**
+  String get preview_error_out_of_range;
+
+  /// No description provided for @preview_error_branch_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'This branch is no longer available'**
+  String get preview_error_branch_not_found;
+
+  /// No description provided for @preview_error_branch_closed.
+  ///
+  /// In en, this message translates to:
+  /// **'This branch is closed'**
+  String get preview_error_branch_closed;
+
+  /// No description provided for @preview_error_product_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This product is no longer available'**
+  String get preview_error_product_unavailable;
+
+  /// No description provided for @preview_error_invalid_size.
+  ///
+  /// In en, this message translates to:
+  /// **'This size is no longer available'**
+  String get preview_error_invalid_size;
+
+  /// No description provided for @preview_error_invalid_option.
+  ///
+  /// In en, this message translates to:
+  /// **'An option is no longer available'**
+  String get preview_error_invalid_option;
+
+  /// No description provided for @preview_error_empty_cart.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no items in this order'**
+  String get preview_error_empty_cart;
+
+  /// No description provided for @preview_error_invalid_quantity.
+  ///
+  /// In en, this message translates to:
+  /// **'This quantity isn\'t allowed'**
+  String get preview_error_invalid_quantity;
+
+  /// No description provided for @preview_error_size_required.
+  ///
+  /// In en, this message translates to:
+  /// **'A size needs to be chosen'**
+  String get preview_error_size_required;
+
+  /// No description provided for @preview_error_option_required.
+  ///
+  /// In en, this message translates to:
+  /// **'A required option is missing'**
+  String get preview_error_option_required;
+
+  /// No description provided for @preview_error_delivery_fee.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t calculate the delivery fee'**
+  String get preview_error_delivery_fee;
+
+  /// No description provided for @preview_error_user_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t find your account'**
+  String get preview_error_user_not_found;
+
+  /// No description provided for @preview_error_unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Something needs attention'**
+  String get preview_error_unknown;
+
+  /// No description provided for @preview_voucher_expired.
+  ///
+  /// In en, this message translates to:
+  /// **'This voucher has expired'**
+  String get preview_voucher_expired;
+
+  /// No description provided for @preview_voucher_used.
+  ///
+  /// In en, this message translates to:
+  /// **'This voucher was already used'**
+  String get preview_voucher_used;
+
+  /// No description provided for @preview_voucher_not_owned.
+  ///
+  /// In en, this message translates to:
+  /// **'This voucher isn\'t in your account'**
+  String get preview_voucher_not_owned;
+
+  /// No description provided for @preview_voucher_conflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t be combined with the other voucher'**
+  String get preview_voucher_conflict;
+
+  /// No description provided for @preview_voucher_inactive.
+  ///
+  /// In en, this message translates to:
+  /// **'This voucher is inactive'**
+  String get preview_voucher_inactive;
+
+  /// No description provided for @preview_voucher_not_started.
+  ///
+  /// In en, this message translates to:
+  /// **'This voucher isn\'t active yet'**
+  String get preview_voucher_not_started;
+
+  /// No description provided for @preview_voucher_wrong_target.
+  ///
+  /// In en, this message translates to:
+  /// **'This order doesn\'t meet the voucher\'s conditions'**
+  String get preview_voucher_wrong_target;
+
+  /// No description provided for @preview_voucher_rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'This order doesn\'t meet the voucher\'s conditions'**
+  String get preview_voucher_rejected;
+
+  /// No description provided for @preview_delivery_section.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery'**
+  String get preview_delivery_section;
+
+  /// No description provided for @preview_delivery_fee.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery fee'**
+  String get preview_delivery_fee;
+
+  /// No description provided for @preview_delivery_fee_pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a branch and address to see it'**
+  String get preview_delivery_fee_pending;
+
+  /// No description provided for @preview_branches_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load branches'**
+  String get preview_branches_failed;
+
+  /// No description provided for @address_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery address'**
+  String get address_label;
+
+  /// No description provided for @address_search_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for an address'**
+  String get address_search_hint;
+
+  /// No description provided for @address_pick_suggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an address from the list'**
+  String get address_pick_suggestion;
+
+  /// No description provided for @address_clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get address_clear;
+
+  /// No description provided for @address_search_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t search addresses'**
+  String get address_search_failed;
+
+  /// No description provided for @preview_distance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance: {km} km'**
+  String preview_distance(String km);
+
+  /// No description provided for @preview_order_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t place your order. Check your order history before trying again.'**
+  String get preview_order_failed;
+
+  /// No description provided for @preview_you_save.
+  ///
+  /// In en, this message translates to:
+  /// **'You save {amount}'**
+  String preview_you_save(String amount);
+
+  /// No description provided for @preview_voucher_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t apply this voucher. Please try again later.'**
+  String get preview_voucher_failed;
+
+  /// No description provided for @voucher_status_unused.
+  ///
+  /// In en, this message translates to:
+  /// **'Unused'**
+  String get voucher_status_unused;
+
+  /// No description provided for @voucher_status_used.
+  ///
+  /// In en, this message translates to:
+  /// **'Used'**
+  String get voucher_status_used;
+
+  /// No description provided for @voucher_status_expired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get voucher_status_expired;
+
+  /// No description provided for @voucher_valid_until.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {date}'**
+  String voucher_valid_until(String date);
+
+  /// No description provided for @voucher_starts.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts {date}'**
+  String voucher_starts(String date);
+
+  /// No description provided for @voucher_copy_code.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get voucher_copy_code;
+
+  /// No description provided for @voucher_code_copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get voucher_code_copied;
+
+  /// No description provided for @voucher_code_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a voucher code'**
+  String get voucher_code_required;
+
+  /// No description provided for @voucher_load_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your vouchers'**
+  String get voucher_load_failed;
+
+  /// No description provided for @voucher_empty_unused.
+  ///
+  /// In en, this message translates to:
+  /// **'No unused vouchers'**
+  String get voucher_empty_unused;
+
+  /// No description provided for @voucher_empty_used.
+  ///
+  /// In en, this message translates to:
+  /// **'No used vouchers'**
+  String get voucher_empty_used;
+
+  /// No description provided for @gender_male.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get gender_male;
+
+  /// No description provided for @gender_female.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get gender_female;
+
+  /// No description provided for @gender_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get gender_other;
+
+  /// No description provided for @language_system.
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
+  String get language_system;
+
+  /// No description provided for @delete_address.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete address'**
+  String get delete_address;
 }
 
 class _AppLocalizationsDelegate

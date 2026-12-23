@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:restaurant_app_fe/feature/auth/data/dto/request/forgot_password_request.dart';
 import 'package:restaurant_app_fe/feature/auth/data/dto/request/login_request.dart';
 import 'package:restaurant_app_fe/feature/auth/data/dto/request/refresh_token_request.dart';
 import 'package:restaurant_app_fe/feature/auth/data/dto/request/register_request.dart';
@@ -22,12 +23,22 @@ abstract class AuthApi {
     @Body() RefreshTokenRequest request,
   );
 
+  @GET('/auth/forgot-password')
+  Future<ApiResponse<String>> requestForgotPassword(
+    @Query('email') String email,
+  );
+
+  @POST('/auth/forgot-password')
+  Future<ApiResponse<String>> confirmForgotPassword(
+    @Body() ForgotPasswordRequest request,
+  );
+
   @POST('/auth/login')
   Future<ApiResponse<AuthResponse>> login(@Body() LoginRequest request);
 
   @POST("/auth/{branchId}/register-staff")
-Future<ApiResponse<UserInfoResponse>> registerStaff(
-  @Path("branchId") String branchId,   // must match {branchId} exactly
-  @Body() RegisterRequest request,
-);
+  Future<ApiResponse<UserInfoResponse>> registerStaff(
+    @Path("branchId") String branchId, // must match {branchId} exactly
+    @Body() RegisterRequest request,
+  );
 }

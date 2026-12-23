@@ -1,5 +1,8 @@
+import 'package:flutter/material.dart';
 import 'package:restaurant_app_fe/feature/order/data/order_enum.dart';
 import 'package:restaurant_app_fe/l10n/app_localizations.dart';
+import 'package:restaurant_app_fe/share/theme/app_colors.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
 
 /// Localized, frontend-owned text for [OrderStatus].
 extension OrderStatusLabel on OrderStatus {
@@ -24,4 +27,35 @@ extension OrderStatusLabel on OrderStatus {
     OrderStatus.DELIVERING ||
     OrderStatus.COMPLETED => null,
   };
+}
+
+/// Badge colors for [OrderStatus], shared by every list that shows one.
+extension OrderStatusColors on OrderStatus {
+  ({Color background, Color foreground}) colors(ShadColorScheme scheme) =>
+      switch (this) {
+        OrderStatus.PENDING => (
+          background: scheme.warning,
+          foreground: scheme.warningForeground,
+        ),
+        OrderStatus.PREPARING => (
+          background: scheme.special,
+          foreground: scheme.specialForeground,
+        ),
+        OrderStatus.DELIVERING => (
+          background: scheme.primary,
+          foreground: scheme.primaryForeground,
+        ),
+        OrderStatus.COMPLETED => (
+          background: scheme.positive,
+          foreground: scheme.positiveForeground,
+        ),
+        OrderStatus.CANCELLED => (
+          background: scheme.secondary,
+          foreground: scheme.secondaryForeground,
+        ),
+        OrderStatus.REJECTED || OrderStatus.DELIVERY_FAILED => (
+          background: scheme.destructive,
+          foreground: scheme.destructiveForeground,
+        ),
+      };
 }

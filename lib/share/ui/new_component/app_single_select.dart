@@ -13,6 +13,8 @@ class AppSingleSelect<T> extends StatelessWidget {
     this.selectedValue,
     this.onChanged,
     this.validator,
+    this.errorText,
+    this.enabled = true,
   });
 
   final String? id;
@@ -24,17 +26,44 @@ class AppSingleSelect<T> extends StatelessWidget {
   final FormFieldValidator<T>? validator;
   final ValueChanged<T?>? onChanged;
 
+  /// Shown as the field's error whatever [validator] says.
+  final String? errorText;
+  final bool enabled;
+
   @override
   Widget build(BuildContext context) {
     return ShadSelectFormField<T>(
       id: id,
+      enabled: enabled,
       label: Text(label),
       placeholder: Text(placeholder),
       initialValue: initialValue,
       onChanged: onChanged,
       validator: validator,
+      forceErrorText: errorText,
       options: options.map((option) {
-        return ShadOption<T>(value: option.value, child: Text(option.label));
+        final description = option.description;
+        return ShadOption<T>(
+          value: option.value,
+          child: description == null
+              ? Text(option.label)
+              : ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 260),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(option.label),
+                      Text(
+                        description,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: ShadTheme.of(context).textTheme.muted,
+                      ),
+                    ],
+                  ),
+                ),
+        );
       }).toList(),
       selectedOptionBuilder: (context, value) {
         final option = options.firstWhere((option) => option.value == value);

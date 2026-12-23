@@ -22,6 +22,8 @@ abstract class OrderPreviewResponse with _$OrderPreviewResponse {
      PreviewVoucherDto? deliveryVoucher,
     List<PreviewErrorDto?>? errors,
     required bool readyToPlaceOrder,
+     @DecimalConverter() Decimal? km,
+
   }) = _OrderPreviewResponse;
 
   factory OrderPreviewResponse.fromJson(Map<String, dynamic> json) =>

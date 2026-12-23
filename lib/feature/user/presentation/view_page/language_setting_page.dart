@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:restaurant_app_fe/l10n/app_localizations.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 import 'package:restaurant_app_fe/share/provider/app_locale_provider.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_app_bar.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_back_button.dart';
@@ -12,36 +11,36 @@ class LanguageSettingPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = context.l10n;
     final locale = ref.watch(appLocaleProvider);
-    final selectedLanguage = locale?.languageCode ?? 'system';
 
     return Scaffold(
       appBar: AppAppBar(title: l10n.user_language, leading: AppBackButton()),
-      body: _buildLanguageOptions(selectedLanguage, (value) {
-        if (value == null) return;
-
-        final newLocale = value == 'system' ? null : Locale(value);
-
-        ref.read(appLocaleProvider.notifier).setLocale(newLocale);
-      }),
-    );
-  }
-
-  Widget _buildLanguageOptions(
-    String selectedLanguage,
-    ValueChanged<String?> onChanged,
-  ) {
-    return SafeArea(
-      child: SingleChildScrollView(
-        child: ShadRadioGroup<String>(
-          initialValue: selectedLanguage,
-          onChanged: onChanged,
-          items: const [
-            ShadRadio(value: 'system', label: Text('System default')),
-            ShadRadio(value: 'en', label: Text('English')),
-            ShadRadio(value: 'vi', label: Text('Tiếng Việt')),
-          ],
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: ShadCard(
+            width: double.infinity,
+            title: Text(l10n.user_language),
+            child: Padding(
+              padding: const EdgeInsets.only(top: 16),
+              child: ShadRadioGroup<String>(
+                initialValue: locale?.languageCode ?? 'system',
+                spacing: 16,
+                onChanged: (value) {
+                  if (value == null) return;
+                  ref
+                      .read(appLocaleProvider.notifier)
+                      .setLocale(value == 'system' ? null : Locale(value));
+                },
+                items: [
+                  ShadRadio(value: 'system', label: Text(l10n.language_system)),
+                  const ShadRadio(value: 'en', label: Text('English')),
+                  const ShadRadio(value: 'vi', label: Text('Tiếng Việt')),
+                ],
+              ),
+            ),
+          ),
         ),
       ),
     );

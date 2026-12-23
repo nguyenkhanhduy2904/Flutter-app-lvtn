@@ -721,7 +721,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get percentage => 'Phần trăm: ';
 
   @override
-  String get theme_system => 'Chủ đề hệ thống';
+  String get theme_system => 'Theo hệ thống';
 
   @override
   String get theme_light => 'Sáng';
@@ -901,4 +901,386 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get orders_empty_on_page =>
       'Trang này không có đơn hàng nào. Hãy thử trang khác.';
+
+  @override
+  String get home_welcome => 'Chào mừng';
+
+  @override
+  String home_welcome_user(String name) {
+    return 'Chào mừng, $name';
+  }
+
+  @override
+  String get home_tag_all => 'Tất cả';
+
+  @override
+  String get home_more_tags => 'Xem thêm thẻ';
+
+  @override
+  String get home_more_tags_failed => 'Không thể tải thêm thẻ';
+
+  @override
+  String get home_more_products_failed => 'Không thể tải thêm món';
+
+  @override
+  String get user_account => 'Tài khoản';
+
+  @override
+  String get user_preferences => 'Tùy chọn';
+
+  @override
+  String get role_customer => 'Khách hàng';
+
+  @override
+  String get role_staff => 'Nhân viên';
+
+  @override
+  String get role_admin => 'Quản trị viên';
+
+  @override
+  String get email_verified => 'Email đã xác minh';
+
+  @override
+  String get email_not_verified => 'Email chưa xác minh';
+
+  @override
+  String get logout_confirm_title => 'Đăng xuất?';
+
+  @override
+  String get logout_confirm_description =>
+      'Bạn sẽ cần đăng nhập lại để sử dụng tài khoản.';
+
+  @override
+  String get user_security => 'Bảo mật';
+
+  @override
+  String get verify_email_title => 'Xác minh email';
+
+  @override
+  String get verify_email_intro =>
+      'Chúng tôi sẽ gửi mã đến email bạn dùng để đăng nhập.';
+
+  @override
+  String get verify_email_send => 'Gửi mã';
+
+  @override
+  String get verify_email_enter_code => 'Nhập mã 8 ký tự trong email.';
+
+  @override
+  String get verify_email_verify => 'Xác minh';
+
+  @override
+  String get verify_email_resend => 'Gửi lại mã';
+
+  @override
+  String verify_email_resend_in(int seconds) {
+    return 'Gửi lại mã (${seconds}s)';
+  }
+
+  @override
+  String get verify_email_sent => 'Đã gửi mã. Hãy kiểm tra email.';
+
+  @override
+  String get verify_email_send_failed => 'Không thể gửi mã';
+
+  @override
+  String get verify_email_incomplete => 'Hãy nhập đủ mã';
+
+  @override
+  String get verify_email_success => 'Đã xác minh email';
+
+  @override
+  String get verify_email_failed => 'Không thể xác minh email';
+
+  @override
+  String get change_password => 'Đổi mật khẩu';
+
+  @override
+  String get current_password => 'Mật khẩu hiện tại';
+
+  @override
+  String get new_password => 'Mật khẩu mới';
+
+  @override
+  String get confirm_new_password => 'Xác nhận mật khẩu mới';
+
+  @override
+  String get password_same_as_current =>
+      'Mật khẩu mới phải khác mật khẩu hiện tại';
+
+  @override
+  String get password_changed => 'Đã đổi mật khẩu';
+
+  @override
+  String get password_change_failed => 'Không thể đổi mật khẩu';
+
+  @override
+  String get auth_welcome_back => 'Chào mừng trở lại';
+
+  @override
+  String get auth_sign_in_subtitle => 'Đăng nhập để tiếp tục';
+
+  @override
+  String get auth_create_account => 'Tạo tài khoản';
+
+  @override
+  String get auth_email_hint => 'Nhập email của bạn';
+
+  @override
+  String get auth_password_hint => 'Nhập mật khẩu';
+
+  @override
+  String get auth_confirm_password_hint => 'Nhập lại mật khẩu';
+
+  @override
+  String get auth_display_name_hint => 'Nhập tên hiển thị';
+
+  @override
+  String get forgot_password_title => 'Quên mật khẩu';
+
+  @override
+  String get forgot_password_intro =>
+      'Nhập email của bạn, chúng tôi sẽ gửi mã.';
+
+  @override
+  String forgot_password_enter_code(String email) {
+    return 'Nhập mã 8 ký tự đã gửi đến $email';
+  }
+
+  @override
+  String get forgot_password_reset => 'Đặt lại mật khẩu';
+
+  @override
+  String get forgot_password_change_email => 'Đổi email';
+
+  @override
+  String get forgot_password_success => 'Đã đổi mật khẩu. Vui lòng đăng nhập.';
+
+  @override
+  String get forgot_password_failed => 'Không thể đặt lại mật khẩu';
+
+  @override
+  String product_contains(String ingredients) {
+    return 'Thành phần: $ingredients';
+  }
+
+  @override
+  String product_more_ingredients(int count) {
+    return '+$count món khác';
+  }
+
+  @override
+  String product_quantity_range(int max) {
+    return 'Số lượng phải từ 1 đến $max';
+  }
+
+  @override
+  String get review_load_failed => 'Không thể tải đánh giá';
+
+  @override
+  String review_stars(int rating) {
+    return '$rating trên 5 sao';
+  }
+
+  @override
+  String get preview_total => 'Tổng cộng';
+
+  @override
+  String get preview_estimate => 'Tạm tính';
+
+  @override
+  String get preview_select_branch => 'Chọn chi nhánh';
+
+  @override
+  String get preview_branch_required => 'Vui lòng chọn chi nhánh';
+
+  @override
+  String get preview_phone_required => 'Vui lòng nhập số điện thoại';
+
+  @override
+  String get preview_item_unavailable => 'Không thể đặt';
+
+  @override
+  String get preview_remove => 'Xóa';
+
+  @override
+  String get preview_no_order_voucher => 'Chưa có voucher đơn hàng';
+
+  @override
+  String get preview_no_delivery_voucher => 'Chưa có voucher giao hàng';
+
+  @override
+  String get preview_fix_items => 'Xóa các món được đánh dấu để tiếp tục';
+
+  @override
+  String get preview_error_address_required =>
+      'Vui lòng chọn địa chỉ giao hàng';
+
+  @override
+  String get preview_error_out_of_range =>
+      'Địa chỉ nằm ngoài phạm vi giao hàng';
+
+  @override
+  String get preview_error_branch_not_found =>
+      'Chi nhánh này không còn khả dụng';
+
+  @override
+  String get preview_error_branch_closed => 'Chi nhánh đang đóng cửa';
+
+  @override
+  String get preview_error_product_unavailable => 'Sản phẩm không còn bán';
+
+  @override
+  String get preview_error_invalid_size => 'Kích cỡ này không còn bán';
+
+  @override
+  String get preview_error_invalid_option => 'Có tùy chọn không còn bán';
+
+  @override
+  String get preview_error_empty_cart => 'Đơn hàng không có món nào';
+
+  @override
+  String get preview_error_invalid_quantity => 'Số lượng không hợp lệ';
+
+  @override
+  String get preview_error_size_required => 'Cần chọn kích cỡ';
+
+  @override
+  String get preview_error_option_required => 'Thiếu tùy chọn bắt buộc';
+
+  @override
+  String get preview_error_delivery_fee => 'Không tính được phí giao hàng';
+
+  @override
+  String get preview_error_user_not_found => 'Không tìm thấy tài khoản của bạn';
+
+  @override
+  String get preview_error_unknown => 'Có lỗi cần kiểm tra';
+
+  @override
+  String get preview_voucher_expired => 'Voucher đã hết hạn';
+
+  @override
+  String get preview_voucher_used => 'Voucher đã được sử dụng';
+
+  @override
+  String get preview_voucher_not_owned =>
+      'Voucher không thuộc tài khoản của bạn';
+
+  @override
+  String get preview_voucher_conflict =>
+      'Không dùng chung được với voucher còn lại';
+
+  @override
+  String get preview_voucher_inactive => 'Voucher đang bị tạm ngưng';
+
+  @override
+  String get preview_voucher_not_started =>
+      'Voucher chưa đến thời gian sử dụng';
+
+  @override
+  String get preview_voucher_wrong_target =>
+      'Đơn hàng chưa đủ điều kiện áp dụng voucher';
+
+  @override
+  String get preview_voucher_rejected =>
+      'Đơn hàng chưa đủ điều kiện áp dụng voucher';
+
+  @override
+  String get preview_delivery_section => 'Giao hàng';
+
+  @override
+  String get preview_delivery_fee => 'Phí giao hàng';
+
+  @override
+  String get preview_delivery_fee_pending =>
+      'Chọn chi nhánh và địa chỉ để xem phí';
+
+  @override
+  String get preview_branches_failed => 'Không tải được danh sách chi nhánh';
+
+  @override
+  String get address_label => 'Địa chỉ giao hàng';
+
+  @override
+  String get address_search_hint => 'Tìm địa chỉ';
+
+  @override
+  String get address_pick_suggestion => 'Chọn một địa chỉ trong danh sách';
+
+  @override
+  String get address_clear => 'Xóa';
+
+  @override
+  String get address_search_failed => 'Không tìm được địa chỉ';
+
+  @override
+  String preview_distance(String km) {
+    return 'Khoảng cách: $km km';
+  }
+
+  @override
+  String get preview_order_failed =>
+      'Không thể đặt hàng. Hãy kiểm tra lịch sử đơn hàng trước khi thử lại.';
+
+  @override
+  String preview_you_save(String amount) {
+    return 'Bạn tiết kiệm $amount';
+  }
+
+  @override
+  String get preview_voucher_failed =>
+      'Không thể áp dụng voucher lúc này. Vui lòng thử lại sau.';
+
+  @override
+  String get voucher_status_unused => 'Chưa dùng';
+
+  @override
+  String get voucher_status_used => 'Đã dùng';
+
+  @override
+  String get voucher_status_expired => 'Hết hạn';
+
+  @override
+  String voucher_valid_until(String date) {
+    return 'Có hiệu lực đến $date';
+  }
+
+  @override
+  String voucher_starts(String date) {
+    return 'Bắt đầu từ $date';
+  }
+
+  @override
+  String get voucher_copy_code => 'Sao chép mã';
+
+  @override
+  String get voucher_code_copied => 'Đã sao chép mã';
+
+  @override
+  String get voucher_code_required => 'Vui lòng nhập mã voucher';
+
+  @override
+  String get voucher_load_failed => 'Không tải được voucher của bạn';
+
+  @override
+  String get voucher_empty_unused => 'Không có voucher chưa dùng';
+
+  @override
+  String get voucher_empty_used => 'Không có voucher đã dùng';
+
+  @override
+  String get gender_male => 'Nam';
+
+  @override
+  String get gender_female => 'Nữ';
+
+  @override
+  String get gender_other => 'Khác';
+
+  @override
+  String get language_system => 'Mặc định hệ thống';
+
+  @override
+  String get delete_address => 'Xóa địa chỉ';
 }

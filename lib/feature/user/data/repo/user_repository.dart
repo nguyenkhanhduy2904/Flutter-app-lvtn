@@ -1,4 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:restaurant_app_fe/feature/auth/data/dto/request/change_password_request.dart';
+import 'package:restaurant_app_fe/feature/auth/data/dto/request/verify_email_request.dart';
 import 'package:restaurant_app_fe/core/network/interceptor_dio_provider.dart';
 import 'package:restaurant_app_fe/feature/user/data/api/user_api.dart';
 import 'package:restaurant_app_fe/feature/user/data/dto/avatar_change_response.dart';
@@ -19,6 +21,23 @@ class UserRepository {
   UserRepository(this._userApi);
 
   final UserApi _userApi;
+
+  Future<ApiResponse<String>> requestEmailVerification() {
+    return _userApi.requestEmailVerification();
+  }
+
+  Future<ApiResponse<UserInfoResponse>> verifyEmail(String otp) {
+    return _userApi.verifyEmail(VerifyEmailRequest(otp: otp));
+  }
+
+  Future<ApiResponse<String>> changePassword({
+    required String oldPass,
+    required String newPass,
+  }) {
+    return _userApi.changePassword(
+      ChangePasswordRequest(oldPass: oldPass, newPass: newPass),
+    );
+  }
 
   Future<ApiResponse<UserInfoResponse>> getMe() {
     return _userApi.getMe();

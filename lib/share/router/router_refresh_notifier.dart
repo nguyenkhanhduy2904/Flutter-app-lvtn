@@ -4,8 +4,10 @@ import 'package:restaurant_app_fe/feature/auth/presentation/vm/auth_view_model.d
 
 class RouterRefreshNotifier extends ChangeNotifier {
   RouterRefreshNotifier(Ref ref) {
-    ref.listen(authViewModelProvider, (_, _) {
-      notifyListeners();
-    });
+    ref.listen(
+      // Only what the router's redirect reads.
+      authViewModelProvider.select((s) => (s.authStatus, s.userInfo?.role)),
+      (_, _) => notifyListeners(),
+    );
   }
 }

@@ -57,4 +57,6 @@ const _$VoucherRejectReasonEnumMap = {
   VoucherRejectReason.INACTIVE: 'INACTIVE',
   VoucherRejectReason.NOT_STARTED: 'NOT_STARTED',
   VoucherRejectReason.WRONG_TARGET: 'WRONG_TARGET',
+  VoucherRejectReason.REJECTED: 'REJECTED',
+  VoucherRejectReason.FAILED_TO_APPLY: 'FAILED_TO_APPLY',
 };

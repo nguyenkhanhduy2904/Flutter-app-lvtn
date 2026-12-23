@@ -42,6 +42,10 @@ _OrderPreviewResponse _$OrderPreviewResponseFromJson(
       )
       .toList(),
   readyToPlaceOrder: json['readyToPlaceOrder'] as bool,
+  km: _$JsonConverterFromJson<num, Decimal>(
+    json['km'],
+    const DecimalConverter().fromJson,
+  ),
 );
 
 Map<String, dynamic> _$OrderPreviewResponseToJson(
@@ -62,6 +66,10 @@ Map<String, dynamic> _$OrderPreviewResponseToJson(
   'deliveryVoucher': instance.deliveryVoucher,
   'errors': instance.errors,
   'readyToPlaceOrder': instance.readyToPlaceOrder,
+  'km': _$JsonConverterToJson<num, Decimal>(
+    instance.km,
+    const DecimalConverter().toJson,
+  ),
 };
 
 Value? _$JsonConverterFromJson<Json, Value>(

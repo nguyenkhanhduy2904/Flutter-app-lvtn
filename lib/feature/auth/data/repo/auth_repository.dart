@@ -4,6 +4,7 @@ import 'package:restaurant_app_fe/core/network/plain_dio_provider.dart';
 import 'package:restaurant_app_fe/core/storage/token_storage.dart';
 import 'package:restaurant_app_fe/feature/auth/data/api/auth_api.dart';
 
+import 'package:restaurant_app_fe/feature/auth/data/dto/request/forgot_password_request.dart';
 import 'package:restaurant_app_fe/feature/auth/data/dto/request/login_request.dart';
 import 'package:restaurant_app_fe/feature/auth/data/dto/request/refresh_token_request.dart';
 import 'package:restaurant_app_fe/feature/auth/data/dto/request/register_request.dart';
@@ -81,6 +82,24 @@ class AuthRepository {
       print('Backend response: ${e.response?.data}');
       rethrow;
     }
+  }
+
+  Future<ApiResponse<String>> requestForgotPassword(String email) {
+    return _authApi.requestForgotPassword(email);
+  }
+
+  Future<ApiResponse<String>> confirmForgotPassword({
+    required String email,
+    required String otp,
+    required String newPassword,
+  }) {
+    return _authApi.confirmForgotPassword(
+      ForgotPasswordRequest(
+        email: email,
+        newPass: newPassword,
+        verifyRequest: ForgotPasswordCode(otp: otp),
+      ),
+    );
   }
 
   Future<ApiResponse<UserInfoResponse>> registerStaff(

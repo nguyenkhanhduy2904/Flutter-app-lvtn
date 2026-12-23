@@ -11,6 +11,7 @@ _ProductDetailResponse _$ProductDetailResponseFromJson(
 ) => _ProductDetailResponse(
   id: json['id'] as String,
   name: json['name'] as String,
+  description: json['description'] as String?,
   unitPrice: const DecimalConverter().fromJson(json['unitPrice'] as num),
   options: (json['options'] as List<dynamic>)
       .map((e) => ProductOptionResponse.fromJson(e as Map<String, dynamic>))
@@ -31,6 +32,7 @@ Map<String, dynamic> _$ProductDetailResponseToJson(
 ) => <String, dynamic>{
   'id': instance.id,
   'name': instance.name,
+  'description': instance.description,
   'unitPrice': const DecimalConverter().toJson(instance.unitPrice),
   'options': instance.options,
   'sizes': instance.sizes,

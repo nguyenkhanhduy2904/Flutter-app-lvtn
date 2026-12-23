@@ -14,7 +14,7 @@ class MyVoucherListViewModel extends Notifier<MyVoucherListState> {
     return MyVoucherListState();
   }
 
-  Future<void> getMyVouchers(String? status, int page) async {
+  Future<void> getMyVouchers(String? status, {int page = 1}) async {
     state = state.copyWith(
       listStatus: MyVoucherListLoadStatus.loading,
       errorMessage: null,
@@ -22,11 +22,15 @@ class MyVoucherListViewModel extends Notifier<MyVoucherListState> {
 
     try {
       final repo = ref.read(voucherRepositoryProvider);
-      final response = await repo.getMyVouchers(status, page, state.pageSize);
+      final response = await repo.getMyVouchers(
+        status,
+        page - 1,
+        state.pageSize,
+      );
 
       state = state.copyWith(
         myVouchers: response.data?.content ?? [],
-        currentPage: response.data!.number,
+        currentPage: page,
         totalPage: response.data!.totalPages,
         listStatus: MyVoucherListLoadStatus.success,
         status: status,

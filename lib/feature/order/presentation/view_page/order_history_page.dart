@@ -122,7 +122,7 @@ class _OrderHistoryPageState extends ConsumerState<OrderHistoryPage> {
     return Scaffold(
       appBar: AppAppBar(
         title: context.l10n.orderHistory,
-        leading: AppBackButton(),
+       
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -455,21 +455,21 @@ class _StatusLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = Text(status.label(context.l10n));
+    final theme = ShadTheme.of(context);
+    final label = status.label(context.l10n);
 
-    // No default branch: a new OrderStatus gives a compile error here.
-    return switch (status) {
-      OrderStatus.PENDING ||
-      OrderStatus.CANCELLED => ShadBadge.secondary(child: text),
-      OrderStatus.PREPARING ||
-      OrderStatus.DELIVERING => ShadBadge.outline(child: text),
-      OrderStatus.REJECTED ||
-      OrderStatus.DELIVERY_FAILED => ShadBadge.destructive(child: text),
-      OrderStatus.COMPLETED => Text(
-        status.label(context.l10n),
-        style: ShadTheme.of(context).textTheme.muted,
-      ),
-    };
+    if (status == OrderStatus.COMPLETED) {
+      return Text(label, style: theme.textTheme.muted);
+    }
+
+    final colors = status.colors(theme.colorScheme);
+
+    return ShadBadge(
+      backgroundColor: colors.background,
+      hoverBackgroundColor: colors.background,
+      foregroundColor: colors.foreground,
+      child: Text(label),
+    );
   }
 }
 

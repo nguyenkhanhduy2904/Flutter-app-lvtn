@@ -1,4 +1,6 @@
 import 'package:dio/dio.dart';
+import 'package:restaurant_app_fe/feature/auth/data/dto/request/change_password_request.dart';
+import 'package:restaurant_app_fe/feature/auth/data/dto/request/verify_email_request.dart';
 import 'package:restaurant_app_fe/feature/user/data/dto/avatar_change_response.dart';
 import 'package:restaurant_app_fe/feature/user/data/dto/request/address_request.dart';
 import 'package:restaurant_app_fe/feature/user/data/dto/request/avatar_change_request.dart';
@@ -15,6 +17,19 @@ part 'user_api.g.dart';
 @RestApi()
 abstract class UserApi {
   factory UserApi(Dio dio, {String baseUrl}) = _UserApi;
+
+  @GET("/auth/verify-email")
+  Future<ApiResponse<String>> requestEmailVerification();
+
+  @POST("/auth/verify-email")
+  Future<ApiResponse<UserInfoResponse>> verifyEmail(
+    @Body() VerifyEmailRequest request,
+  );
+
+  @POST("/auth/change-pass")
+  Future<ApiResponse<String>> changePassword(
+    @Body() ChangePasswordRequest request,
+  );
 
   @GET("/user/me")
   Future<ApiResponse<UserInfoResponse>> getMe();

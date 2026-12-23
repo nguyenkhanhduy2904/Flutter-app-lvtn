@@ -6,6 +6,7 @@ import 'package:restaurant_app_fe/share/provider/app_locale_provider.dart';
 import 'package:restaurant_app_fe/share/provider/app_theme_mode_provider.dart';
 import 'package:restaurant_app_fe/share/router/app_router.dart';
 import 'package:restaurant_app_fe/share/shared_pref/shared_preferences_provider.dart';
+import 'package:restaurant_app_fe/share/theme/app_colors.dart';
 
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -53,11 +54,11 @@ class _RestaurantAppFEState extends ConsumerState<RestaurantAppFE> {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       theme: ShadThemeData(
         brightness: Brightness.light,
-        colorScheme: const ShadSlateColorScheme.light(),
+        colorScheme: const ShadSlateColorScheme.light(custom: AppColors.light),
       ),
       darkTheme: ShadThemeData(
         brightness: Brightness.dark,
-        colorScheme: const ShadSlateColorScheme.dark(),
+        colorScheme: const ShadSlateColorScheme.dark(custom: AppColors.dark),
       ),
       builder: (context, child) => ShadToaster(child: child!),
     );

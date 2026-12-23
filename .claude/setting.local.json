@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "additionalDirectories": ["D:/Java-project/restaurant-application"],
+    "deny": ["Edit(//d/Java-project/restaurant-application/**)"]
+  }
+}
