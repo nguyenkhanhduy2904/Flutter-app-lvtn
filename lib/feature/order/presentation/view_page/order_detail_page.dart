@@ -358,6 +358,20 @@ class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
             },
           ],
         ),
+        // only shown when money is owed back; unknown values stay hidden
+        if (RefundStatus.values.asNameMap()[payment.refundStatus] ==
+            RefundStatus.REQUIRED) ...[
+          AppLabelValueRow(
+            label: l10n.od_refund,
+            value: ShadBadge(
+              backgroundColor: theme.colorScheme.warning,
+              hoverBackgroundColor: theme.colorScheme.warning,
+              foregroundColor: theme.colorScheme.warningForeground,
+              child: Text(l10n.od_refund_pending),
+            ),
+          ),
+          Text(l10n.od_refund_note, style: theme.textTheme.muted),
+        ],
       ],
     );
   }

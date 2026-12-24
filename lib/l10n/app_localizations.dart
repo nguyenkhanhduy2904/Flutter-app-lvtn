@@ -1652,6 +1652,24 @@ abstract class AppLocalizations {
   /// **'Payment failed'**
   String get od_pay_failed;
 
+  /// No description provided for @od_refund.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get od_refund;
+
+  /// No description provided for @od_refund_pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get od_refund_pending;
+
+  /// No description provided for @od_refund_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payment will be refunded by the restaurant.'**
+  String get od_refund_note;
+
   /// No description provided for @order_status_pending.
   ///
   /// In en, this message translates to:

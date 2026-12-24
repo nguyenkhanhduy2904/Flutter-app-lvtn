@@ -847,6 +847,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String get od_pay_failed => 'Thanh toán thất bại';
 
   @override
+  String get od_refund => 'Hoàn tiền';
+
+  @override
+  String get od_refund_pending => 'Đang chờ';
+
+  @override
+  String get od_refund_note => 'Nhà hàng sẽ hoàn lại tiền cho bạn.';
+
+  @override
   String get order_status_pending => 'Chờ xác nhận';
 
   @override

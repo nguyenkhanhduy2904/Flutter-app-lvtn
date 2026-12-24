@@ -33,10 +33,10 @@ class UploadRepository {
     return _uploadApi.requestProductUpload(request);
   }
 
-   Future<ApiResponse<PresignedUploadResponse>> requestAvatarUpload(
+  Future<ApiResponse<PresignedUploadResponse>> requestAvatarUpload(
     PresignedUploadRequest request,
   ) {
-    return _uploadApi.requestProductUpload(request);
+    return _uploadApi.requestAvatarUpload(request);
   }
 
   Future<ApiResponse<CompleteUploadResponse>> confirmUpload(

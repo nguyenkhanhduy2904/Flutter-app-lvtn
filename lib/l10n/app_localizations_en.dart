@@ -849,6 +849,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get od_pay_failed => 'Payment failed';
 
   @override
+  String get od_refund => 'Refund';
+
+  @override
+  String get od_refund_pending => 'Pending';
+
+  @override
+  String get od_refund_note =>
+      'Your payment will be refunded by the restaurant.';
+
+  @override
   String get order_status_pending => 'Pending';
 
   @override
