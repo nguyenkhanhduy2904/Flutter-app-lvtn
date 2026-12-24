@@ -9,18 +9,26 @@ class AppPaginate extends StatelessWidget {
     required this.currentPage,
     required this.totalPage,
     required this.onPageChanged,
+    this.enabled = true,
   });
 
-  final currentPage;
-  final totalPage;
+  /// 1-based.
+  final int currentPage;
+  final int totalPage;
+
+  /// False greys out both buttons. The row itself is never hidden.
+  final bool enabled;
   final ValueChanged<int> onPageChanged;
 
   @override
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
 
-    final canGoPrevious = currentPage > 1;
-    final canGoNext = currentPage < totalPage;
+    // states hold 0 before anything has loaded; show that as "1 / 1"
+    final total = totalPage < 1 ? 1 : totalPage;
+    final current = currentPage.clamp(1, total);
+    final canGoPrevious = enabled && current > 1;
+    final canGoNext = enabled && current < total;
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -28,22 +36,17 @@ class AppPaginate extends StatelessWidget {
         AppButton(
           variant: AppButtonVariant.secondary,
           enable: canGoPrevious,
-          onPressed: canGoPrevious
-              ? () => onPageChanged(currentPage - 1)
-              : null,
+          onPressed: canGoPrevious ? () => onPageChanged(current - 1) : null,
           child: const Icon(LucideIcons.chevronLeft),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: Text(
-            '$currentPage / $totalPage',
-            style: theme.textTheme.small,
-          ),
+          child: Text('$current / $total', style: theme.textTheme.small),
         ),
         AppButton(
           variant: AppButtonVariant.secondary,
           enable: canGoNext,
-          onPressed: canGoNext ? () => onPageChanged(currentPage + 1) : null,
+          onPressed: canGoNext ? () => onPageChanged(current + 1) : null,
           child: const Icon(LucideIcons.chevronRight),
         ),
       ],

@@ -1,5 +1,4 @@
 import 'package:decimal/decimal.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:restaurant_app_fe/feature/ingredient/data/dto/request/import_ingredient_request.dart';
@@ -50,22 +49,12 @@ class ImportIngredientViewModel extends Notifier<ImportIngredientState> {
 
       state = state.copyWith(
         importStatus: ImportIngredientSubmitStatus.failure,
-        errorMessage: _messageFrom(error),
+        errorMessage: error,
       );
     }
   }
 
   void reset() {
     state = const ImportIngredientState();
-  }
-
-  String _messageFrom(Object error) {
-    if (error is DioException) {
-      final data = error.response?.data;
-      if (data is Map && data['message'] is String) {
-        return data['message'] as String;
-      }
-    }
-    return 'Error importing ingredient';
   }
 }

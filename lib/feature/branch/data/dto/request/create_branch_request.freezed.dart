@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CreateBranchRequest {
 
- String get name; String get address; double get longitude; double get latitude; bool get haveEveryProduct; Set<String>? get excludedProductIds;
+ String get name; String get address; double get longitude; double get latitude;
 /// Create a copy of CreateBranchRequest
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $CreateBranchRequestCopyWith<CreateBranchRequest> get copyWith => _$CreateBranch
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateBranchRequest&&(identical(other.name, name) || other.name == name)&&(identical(other.address, address) || other.address == address)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.haveEveryProduct, haveEveryProduct) || other.haveEveryProduct == haveEveryProduct)&&const DeepCollectionEquality().equals(other.excludedProductIds, excludedProductIds));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateBranchRequest&&(identical(other.name, name) || other.name == name)&&(identical(other.address, address) || other.address == address)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.latitude, latitude) || other.latitude == latitude));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,address,longitude,latitude,haveEveryProduct,const DeepCollectionEquality().hash(excludedProductIds));
+int get hashCode => Object.hash(runtimeType,name,address,longitude,latitude);
 
 @override
 String toString() {
-  return 'CreateBranchRequest(name: $name, address: $address, longitude: $longitude, latitude: $latitude, haveEveryProduct: $haveEveryProduct, excludedProductIds: $excludedProductIds)';
+  return 'CreateBranchRequest(name: $name, address: $address, longitude: $longitude, latitude: $latitude)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $CreateBranchRequestCopyWith<$Res>  {
   factory $CreateBranchRequestCopyWith(CreateBranchRequest value, $Res Function(CreateBranchRequest) _then) = _$CreateBranchRequestCopyWithImpl;
 @useResult
 $Res call({
- String name, String address, double longitude, double latitude, bool haveEveryProduct, Set<String>? excludedProductIds
+ String name, String address, double longitude, double latitude
 });
 
 
@@ -65,15 +65,13 @@ class _$CreateBranchRequestCopyWithImpl<$Res>
 
 /// Create a copy of CreateBranchRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? address = null,Object? longitude = null,Object? latitude = null,Object? haveEveryProduct = null,Object? excludedProductIds = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? address = null,Object? longitude = null,Object? latitude = null,}) {
   return _then(_self.copyWith(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,address: null == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
 as String,longitude: null == longitude ? _self.longitude : longitude // ignore: cast_nullable_to_non_nullable
 as double,latitude: null == latitude ? _self.latitude : latitude // ignore: cast_nullable_to_non_nullable
-as double,haveEveryProduct: null == haveEveryProduct ? _self.haveEveryProduct : haveEveryProduct // ignore: cast_nullable_to_non_nullable
-as bool,excludedProductIds: freezed == excludedProductIds ? _self.excludedProductIds : excludedProductIds // ignore: cast_nullable_to_non_nullable
-as Set<String>?,
+as double,
   ));
 }
 
@@ -158,10 +156,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String address,  double longitude,  double latitude,  bool haveEveryProduct,  Set<String>? excludedProductIds)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String address,  double longitude,  double latitude)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CreateBranchRequest() when $default != null:
-return $default(_that.name,_that.address,_that.longitude,_that.latitude,_that.haveEveryProduct,_that.excludedProductIds);case _:
+return $default(_that.name,_that.address,_that.longitude,_that.latitude);case _:
   return orElse();
 
 }
@@ -179,10 +177,10 @@ return $default(_that.name,_that.address,_that.longitude,_that.latitude,_that.ha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String address,  double longitude,  double latitude,  bool haveEveryProduct,  Set<String>? excludedProductIds)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String address,  double longitude,  double latitude)  $default,) {final _that = this;
 switch (_that) {
 case _CreateBranchRequest():
-return $default(_that.name,_that.address,_that.longitude,_that.latitude,_that.haveEveryProduct,_that.excludedProductIds);case _:
+return $default(_that.name,_that.address,_that.longitude,_that.latitude);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -199,10 +197,10 @@ return $default(_that.name,_that.address,_that.longitude,_that.latitude,_that.ha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String address,  double longitude,  double latitude,  bool haveEveryProduct,  Set<String>? excludedProductIds)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String address,  double longitude,  double latitude)?  $default,) {final _that = this;
 switch (_that) {
 case _CreateBranchRequest() when $default != null:
-return $default(_that.name,_that.address,_that.longitude,_that.latitude,_that.haveEveryProduct,_that.excludedProductIds);case _:
+return $default(_that.name,_that.address,_that.longitude,_that.latitude);case _:
   return null;
 
 }
@@ -214,23 +212,13 @@ return $default(_that.name,_that.address,_that.longitude,_that.latitude,_that.ha
 @JsonSerializable()
 
 class _CreateBranchRequest implements CreateBranchRequest {
-  const _CreateBranchRequest({required this.name, required this.address, required this.longitude, required this.latitude, required this.haveEveryProduct, final  Set<String>? excludedProductIds}): _excludedProductIds = excludedProductIds;
+  const _CreateBranchRequest({required this.name, required this.address, required this.longitude, required this.latitude});
   factory _CreateBranchRequest.fromJson(Map<String, dynamic> json) => _$CreateBranchRequestFromJson(json);
 
 @override final  String name;
 @override final  String address;
 @override final  double longitude;
 @override final  double latitude;
-@override final  bool haveEveryProduct;
- final  Set<String>? _excludedProductIds;
-@override Set<String>? get excludedProductIds {
-  final value = _excludedProductIds;
-  if (value == null) return null;
-  if (_excludedProductIds is EqualUnmodifiableSetView) return _excludedProductIds;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableSetView(value);
-}
-
 
 /// Create a copy of CreateBranchRequest
 /// with the given fields replaced by the non-null parameter values.
@@ -245,16 +233,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateBranchRequest&&(identical(other.name, name) || other.name == name)&&(identical(other.address, address) || other.address == address)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.haveEveryProduct, haveEveryProduct) || other.haveEveryProduct == haveEveryProduct)&&const DeepCollectionEquality().equals(other._excludedProductIds, _excludedProductIds));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateBranchRequest&&(identical(other.name, name) || other.name == name)&&(identical(other.address, address) || other.address == address)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.latitude, latitude) || other.latitude == latitude));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,address,longitude,latitude,haveEveryProduct,const DeepCollectionEquality().hash(_excludedProductIds));
+int get hashCode => Object.hash(runtimeType,name,address,longitude,latitude);
 
 @override
 String toString() {
-  return 'CreateBranchRequest(name: $name, address: $address, longitude: $longitude, latitude: $latitude, haveEveryProduct: $haveEveryProduct, excludedProductIds: $excludedProductIds)';
+  return 'CreateBranchRequest(name: $name, address: $address, longitude: $longitude, latitude: $latitude)';
 }
 
 
@@ -265,7 +253,7 @@ abstract mixin class _$CreateBranchRequestCopyWith<$Res> implements $CreateBranc
   factory _$CreateBranchRequestCopyWith(_CreateBranchRequest value, $Res Function(_CreateBranchRequest) _then) = __$CreateBranchRequestCopyWithImpl;
 @override @useResult
 $Res call({
- String name, String address, double longitude, double latitude, bool haveEveryProduct, Set<String>? excludedProductIds
+ String name, String address, double longitude, double latitude
 });
 
 
@@ -282,15 +270,13 @@ class __$CreateBranchRequestCopyWithImpl<$Res>
 
 /// Create a copy of CreateBranchRequest
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? address = null,Object? longitude = null,Object? latitude = null,Object? haveEveryProduct = null,Object? excludedProductIds = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? address = null,Object? longitude = null,Object? latitude = null,}) {
   return _then(_CreateBranchRequest(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,address: null == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
 as String,longitude: null == longitude ? _self.longitude : longitude // ignore: cast_nullable_to_non_nullable
 as double,latitude: null == latitude ? _self.latitude : latitude // ignore: cast_nullable_to_non_nullable
-as double,haveEveryProduct: null == haveEveryProduct ? _self.haveEveryProduct : haveEveryProduct // ignore: cast_nullable_to_non_nullable
-as bool,excludedProductIds: freezed == excludedProductIds ? _self._excludedProductIds : excludedProductIds // ignore: cast_nullable_to_non_nullable
-as Set<String>?,
+as double,
   ));
 }
 

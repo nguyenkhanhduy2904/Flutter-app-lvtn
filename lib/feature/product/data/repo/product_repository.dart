@@ -1,10 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:restaurant_app_fe/core/network/plain_dio_provider.dart';
+import 'package:restaurant_app_fe/core/network/interceptor_dio_provider.dart';
 import 'package:restaurant_app_fe/feature/product/data/api/product_api.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/request/create_product_request.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/request/create_tag_request.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/request/tag_list_request.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/request/update_product_request.dart';
+import 'package:restaurant_app_fe/feature/product/data/dto/request/update_product_section_requests.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/request/update_tag_request.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/response/create_product_response.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/response/product_detail_response.dart';
@@ -16,7 +17,7 @@ import 'package:restaurant_app_fe/share/api_response.dart';
 import 'package:restaurant_app_fe/share/page_response.dart';
 
 final productRepositoryProvider = Provider<ProductRepository>((ref) {
-  return ProductRepository(ProductApi(ref.watch(plainDioProvider)));
+  return ProductRepository(ProductApi(ref.watch(interceptorDioProvider)));
 });
 
 class ProductRepository {
@@ -68,6 +69,34 @@ class ProductRepository {
     UpdateProductRequest request,
   ) {
     return _productApi.updateProduct(id, request);
+  }
+
+  Future<ApiResponse<ProductDetailResponse>> updateProductMetaData(
+    String id,
+    UpdateProductMetaRequest request,
+  ) {
+    return _productApi.updateProductMetaData(id, request);
+  }
+
+  Future<ApiResponse<ProductDetailResponse>> updateProductImages(
+    String id,
+    UpdateProductImagesRequest request,
+  ) {
+    return _productApi.updateProductImages(id, request);
+  }
+
+  Future<ApiResponse<ProductDetailResponse>> updateProductOptions(
+    String id,
+    UpdateProductOptionsRequest request,
+  ) {
+    return _productApi.updateProductOptions(id, request);
+  }
+
+  Future<ApiResponse<ProductDetailResponse>> updateProductSizes(
+    String id,
+    UpdateProductSizesRequest request,
+  ) {
+    return _productApi.updateProductSizes(id, request);
   }
 
   Future<ApiResponse<ProductDetailResponse>> getProductDetail(String id) {

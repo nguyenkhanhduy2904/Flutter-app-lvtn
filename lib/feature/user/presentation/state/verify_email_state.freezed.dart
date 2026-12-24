@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$VerifyEmailState {
 
- bool get isSending; bool get isVerifying; bool get codeSent; String? get error;
+ bool get isSending; bool get isVerifying; bool get codeSent; Object? get error;
 /// Create a copy of VerifyEmailState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,12 +25,12 @@ $VerifyEmailStateCopyWith<VerifyEmailState> get copyWith => _$VerifyEmailStateCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is VerifyEmailState&&(identical(other.isSending, isSending) || other.isSending == isSending)&&(identical(other.isVerifying, isVerifying) || other.isVerifying == isVerifying)&&(identical(other.codeSent, codeSent) || other.codeSent == codeSent)&&(identical(other.error, error) || other.error == error));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VerifyEmailState&&(identical(other.isSending, isSending) || other.isSending == isSending)&&(identical(other.isVerifying, isVerifying) || other.isVerifying == isVerifying)&&(identical(other.codeSent, codeSent) || other.codeSent == codeSent)&&const DeepCollectionEquality().equals(other.error, error));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isSending,isVerifying,codeSent,error);
+int get hashCode => Object.hash(runtimeType,isSending,isVerifying,codeSent,const DeepCollectionEquality().hash(error));
 
 @override
 String toString() {
@@ -45,7 +45,7 @@ abstract mixin class $VerifyEmailStateCopyWith<$Res>  {
   factory $VerifyEmailStateCopyWith(VerifyEmailState value, $Res Function(VerifyEmailState) _then) = _$VerifyEmailStateCopyWithImpl;
 @useResult
 $Res call({
- bool isSending, bool isVerifying, bool codeSent, String? error
+ bool isSending, bool isVerifying, bool codeSent, Object? error
 });
 
 
@@ -67,8 +67,7 @@ class _$VerifyEmailStateCopyWithImpl<$Res>
 isSending: null == isSending ? _self.isSending : isSending // ignore: cast_nullable_to_non_nullable
 as bool,isVerifying: null == isVerifying ? _self.isVerifying : isVerifying // ignore: cast_nullable_to_non_nullable
 as bool,codeSent: null == codeSent ? _self.codeSent : codeSent // ignore: cast_nullable_to_non_nullable
-as bool,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
-as String?,
+as bool,error: freezed == error ? _self.error : error ,
   ));
 }
 
@@ -153,7 +152,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isSending,  bool isVerifying,  bool codeSent,  String? error)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isSending,  bool isVerifying,  bool codeSent,  Object? error)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _VerifyEmailState() when $default != null:
 return $default(_that.isSending,_that.isVerifying,_that.codeSent,_that.error);case _:
@@ -174,7 +173,7 @@ return $default(_that.isSending,_that.isVerifying,_that.codeSent,_that.error);ca
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isSending,  bool isVerifying,  bool codeSent,  String? error)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isSending,  bool isVerifying,  bool codeSent,  Object? error)  $default,) {final _that = this;
 switch (_that) {
 case _VerifyEmailState():
 return $default(_that.isSending,_that.isVerifying,_that.codeSent,_that.error);case _:
@@ -194,7 +193,7 @@ return $default(_that.isSending,_that.isVerifying,_that.codeSent,_that.error);ca
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isSending,  bool isVerifying,  bool codeSent,  String? error)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isSending,  bool isVerifying,  bool codeSent,  Object? error)?  $default,) {final _that = this;
 switch (_that) {
 case _VerifyEmailState() when $default != null:
 return $default(_that.isSending,_that.isVerifying,_that.codeSent,_that.error);case _:
@@ -215,7 +214,7 @@ class _VerifyEmailState implements VerifyEmailState {
 @override@JsonKey() final  bool isSending;
 @override@JsonKey() final  bool isVerifying;
 @override@JsonKey() final  bool codeSent;
-@override final  String? error;
+@override final  Object? error;
 
 /// Create a copy of VerifyEmailState
 /// with the given fields replaced by the non-null parameter values.
@@ -227,12 +226,12 @@ _$VerifyEmailStateCopyWith<_VerifyEmailState> get copyWith => __$VerifyEmailStat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _VerifyEmailState&&(identical(other.isSending, isSending) || other.isSending == isSending)&&(identical(other.isVerifying, isVerifying) || other.isVerifying == isVerifying)&&(identical(other.codeSent, codeSent) || other.codeSent == codeSent)&&(identical(other.error, error) || other.error == error));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _VerifyEmailState&&(identical(other.isSending, isSending) || other.isSending == isSending)&&(identical(other.isVerifying, isVerifying) || other.isVerifying == isVerifying)&&(identical(other.codeSent, codeSent) || other.codeSent == codeSent)&&const DeepCollectionEquality().equals(other.error, error));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isSending,isVerifying,codeSent,error);
+int get hashCode => Object.hash(runtimeType,isSending,isVerifying,codeSent,const DeepCollectionEquality().hash(error));
 
 @override
 String toString() {
@@ -247,7 +246,7 @@ abstract mixin class _$VerifyEmailStateCopyWith<$Res> implements $VerifyEmailSta
   factory _$VerifyEmailStateCopyWith(_VerifyEmailState value, $Res Function(_VerifyEmailState) _then) = __$VerifyEmailStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool isSending, bool isVerifying, bool codeSent, String? error
+ bool isSending, bool isVerifying, bool codeSent, Object? error
 });
 
 
@@ -269,8 +268,7 @@ class __$VerifyEmailStateCopyWithImpl<$Res>
 isSending: null == isSending ? _self.isSending : isSending // ignore: cast_nullable_to_non_nullable
 as bool,isVerifying: null == isVerifying ? _self.isVerifying : isVerifying // ignore: cast_nullable_to_non_nullable
 as bool,codeSent: null == codeSent ? _self.codeSent : codeSent // ignore: cast_nullable_to_non_nullable
-as bool,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
-as String?,
+as bool,error: freezed == error ? _self.error : error ,
   ));
 }
 

@@ -34,7 +34,7 @@ class CreateVoucherViewModel extends Notifier<CreateVoucherState> {
     } catch (error, stackTrace) {
       state = state.copyWith(
         createStatus: CreateVoucherStatus.failure,
-        errorMessage: "Error create voucher",
+        errorMessage: error,
       );
       debugPrint('Error: $error');
       debugPrintStack(stackTrace: stackTrace);
@@ -55,7 +55,7 @@ class CreateVoucherViewModel extends Notifier<CreateVoucherState> {
     } catch (error, stackTrace) {
       state = state.copyWith(
         branchesStatus: BranchListLoadStatus.failure,
-        errorMessage: "Error load branch for voucher",
+        errorMessage: error,
       );
       debugPrint('Error: $error');
       debugPrintStack(stackTrace: stackTrace);

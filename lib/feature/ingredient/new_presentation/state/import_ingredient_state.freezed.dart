@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ImportIngredientState {
 
- ImportIngredientSubmitStatus get importStatus; String? get errorMessage; IngredientDto? get response;
+ ImportIngredientSubmitStatus get importStatus; Object? get errorMessage; IngredientDto? get response;
 /// Create a copy of ImportIngredientState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,12 +28,12 @@ $ImportIngredientStateCopyWith<ImportIngredientState> get copyWith => _$ImportIn
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ImportIngredientState&&(identical(other.importStatus, importStatus) || other.importStatus == importStatus)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.response, response) || other.response == response));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ImportIngredientState&&(identical(other.importStatus, importStatus) || other.importStatus == importStatus)&&const DeepCollectionEquality().equals(other.errorMessage, errorMessage)&&(identical(other.response, response) || other.response == response));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,importStatus,errorMessage,response);
+int get hashCode => Object.hash(runtimeType,importStatus,const DeepCollectionEquality().hash(errorMessage),response);
 
 @override
 String toString() {
@@ -48,7 +48,7 @@ abstract mixin class $ImportIngredientStateCopyWith<$Res>  {
   factory $ImportIngredientStateCopyWith(ImportIngredientState value, $Res Function(ImportIngredientState) _then) = _$ImportIngredientStateCopyWithImpl;
 @useResult
 $Res call({
- ImportIngredientSubmitStatus importStatus, String? errorMessage, IngredientDto? response
+ ImportIngredientSubmitStatus importStatus, Object? errorMessage, IngredientDto? response
 });
 
 
@@ -68,8 +68,7 @@ class _$ImportIngredientStateCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') @override $Res call({Object? importStatus = null,Object? errorMessage = freezed,Object? response = freezed,}) {
   return _then(_self.copyWith(
 importStatus: null == importStatus ? _self.importStatus : importStatus // ignore: cast_nullable_to_non_nullable
-as ImportIngredientSubmitStatus,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
-as String?,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
+as ImportIngredientSubmitStatus,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage ,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
 as IngredientDto?,
   ));
 }
@@ -167,7 +166,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ImportIngredientSubmitStatus importStatus,  String? errorMessage,  IngredientDto? response)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ImportIngredientSubmitStatus importStatus,  Object? errorMessage,  IngredientDto? response)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ImportIngredientState() when $default != null:
 return $default(_that.importStatus,_that.errorMessage,_that.response);case _:
@@ -188,7 +187,7 @@ return $default(_that.importStatus,_that.errorMessage,_that.response);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ImportIngredientSubmitStatus importStatus,  String? errorMessage,  IngredientDto? response)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ImportIngredientSubmitStatus importStatus,  Object? errorMessage,  IngredientDto? response)  $default,) {final _that = this;
 switch (_that) {
 case _ImportIngredientState():
 return $default(_that.importStatus,_that.errorMessage,_that.response);case _:
@@ -208,7 +207,7 @@ return $default(_that.importStatus,_that.errorMessage,_that.response);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ImportIngredientSubmitStatus importStatus,  String? errorMessage,  IngredientDto? response)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ImportIngredientSubmitStatus importStatus,  Object? errorMessage,  IngredientDto? response)?  $default,) {final _that = this;
 switch (_that) {
 case _ImportIngredientState() when $default != null:
 return $default(_that.importStatus,_that.errorMessage,_that.response);case _:
@@ -227,7 +226,7 @@ class _ImportIngredientState implements ImportIngredientState {
   factory _ImportIngredientState.fromJson(Map<String, dynamic> json) => _$ImportIngredientStateFromJson(json);
 
 @override@JsonKey() final  ImportIngredientSubmitStatus importStatus;
-@override final  String? errorMessage;
+@override final  Object? errorMessage;
 @override final  IngredientDto? response;
 
 /// Create a copy of ImportIngredientState
@@ -243,12 +242,12 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ImportIngredientState&&(identical(other.importStatus, importStatus) || other.importStatus == importStatus)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.response, response) || other.response == response));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ImportIngredientState&&(identical(other.importStatus, importStatus) || other.importStatus == importStatus)&&const DeepCollectionEquality().equals(other.errorMessage, errorMessage)&&(identical(other.response, response) || other.response == response));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,importStatus,errorMessage,response);
+int get hashCode => Object.hash(runtimeType,importStatus,const DeepCollectionEquality().hash(errorMessage),response);
 
 @override
 String toString() {
@@ -263,7 +262,7 @@ abstract mixin class _$ImportIngredientStateCopyWith<$Res> implements $ImportIng
   factory _$ImportIngredientStateCopyWith(_ImportIngredientState value, $Res Function(_ImportIngredientState) _then) = __$ImportIngredientStateCopyWithImpl;
 @override @useResult
 $Res call({
- ImportIngredientSubmitStatus importStatus, String? errorMessage, IngredientDto? response
+ ImportIngredientSubmitStatus importStatus, Object? errorMessage, IngredientDto? response
 });
 
 
@@ -283,8 +282,7 @@ class __$ImportIngredientStateCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? importStatus = null,Object? errorMessage = freezed,Object? response = freezed,}) {
   return _then(_ImportIngredientState(
 importStatus: null == importStatus ? _self.importStatus : importStatus // ignore: cast_nullable_to_non_nullable
-as ImportIngredientSubmitStatus,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
-as String?,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
+as ImportIngredientSubmitStatus,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage ,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
 as IngredientDto?,
   ));
 }

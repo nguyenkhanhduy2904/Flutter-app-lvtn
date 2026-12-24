@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:restaurant_app_fe/core/network/plain_dio_provider.dart';
+import 'package:restaurant_app_fe/core/network/interceptor_dio_provider.dart';
 import 'package:restaurant_app_fe/feature/ingredient/data/api/ingredient_api.dart';
 import 'package:restaurant_app_fe/feature/ingredient/data/dto/request/create_ingredient_request.dart';
 import 'package:restaurant_app_fe/feature/ingredient/data/dto/request/import_ingredient_request.dart';
@@ -13,7 +13,7 @@ import 'package:restaurant_app_fe/share/api_response.dart';
 import 'package:restaurant_app_fe/share/page_response.dart';
 
 final ingredientRepositoryProvider = Provider<IngredientRepository>((ref) {
-  return IngredientRepository(IngredientApi(ref.watch(plainDioProvider)));
+  return IngredientRepository(IngredientApi(ref.watch(interceptorDioProvider)));
 });
 
 class IngredientRepository {

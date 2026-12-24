@@ -6,6 +6,8 @@ part 'tag_list_state.freezed.dart';
 
 @freezed
 abstract class TagListState with _$TagListState {
+  const TagListState._();
+
   const factory TagListState({
     @Default(TagListLoadStatus.initial) TagListLoadStatus status,
     @Default([]) List<TagResponse> tags,
@@ -15,5 +17,9 @@ abstract class TagListState with _$TagListState {
     @Default(1) int totalPage,
     String? searchName,
     String? errorMessage,
+    // separate from status, so loading more doesn't hide the current list
+    @Default(TagListLoadStatus.initial) TagListLoadStatus loadMoreStatus,
   }) = _TagListState;
+
+  bool get hasMore => page < totalPage;
 }

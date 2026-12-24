@@ -22,6 +22,8 @@ abstract class BranchApi {
   @GET('/branch/branches')
   Future<ApiResponse<PageResponse<BranchInfoResponse>>> getBranchList(
     @Query('status') String? status,
+    // NON-UI CHANGE: branch name search
+    @Query('name') String? name,
     @Query('page') int page,
     @Query('size') int size,
   );

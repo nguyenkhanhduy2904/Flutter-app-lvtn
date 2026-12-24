@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:restaurant_app_fe/feature/user/data/repo/user_repository.dart';
 import 'package:restaurant_app_fe/feature/user/presentation/state/change_password_state.dart';
-import 'package:restaurant_app_fe/share/api_error_message.dart';
 
 final changePasswordViewModelProvider =
     NotifierProvider.autoDispose<ChangePasswordViewModel, ChangePasswordState>(
@@ -32,14 +31,11 @@ class ChangePasswordViewModel extends Notifier<ChangePasswordState> {
       );
       return response.success;
     } catch (error) {
-      // The request holds passwords, so only the server message is kept.
+      // The request holds passwords, so the error is not logged.
       debugPrint('Change password failed');
       if (!ref.mounted) return false;
 
-      state = state.copyWith(
-        isSubmitting: false,
-        error: apiErrorMessage(error),
-      );
+      state = state.copyWith(isSubmitting: false, error: error);
       return false;
     }
   }

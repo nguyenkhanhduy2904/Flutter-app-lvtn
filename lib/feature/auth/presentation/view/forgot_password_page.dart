@@ -1,3 +1,4 @@
+import 'package:restaurant_app_fe/share/api_error_text.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -179,6 +180,11 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
     );
   }
 
+  String? _errorText() {
+    final error = ref.read(forgotPasswordViewModelProvider).error;
+    return error == null ? null : apiErrorText(context.l10n, error);
+  }
+
   Future<void> _submitEmail() async {
     if (!_emailFormKey.currentState!.validate()) return;
     await _sendCode(_emailController.text.trim());
@@ -197,7 +203,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
       AppToast.error(
         context,
         title: context.l10n.verify_email_send_failed,
-        description: ref.read(forgotPasswordViewModelProvider).error,
+        description: _errorText(),
       );
       return;
     }
@@ -227,7 +233,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
       AppToast.error(
         context,
         title: context.l10n.forgot_password_failed,
-        description: ref.read(forgotPasswordViewModelProvider).error,
+        description: _errorText(),
       );
       return;
     }

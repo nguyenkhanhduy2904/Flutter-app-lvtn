@@ -123,6 +123,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get review_rate_at_least_one => 'Hãy đánh giá ít nhất một item';
 
   @override
+  String get review_submitted => 'Đã gửi đánh giá';
+
+  @override
+  String get review_submit_failed => 'Không thể gửi đánh giá';
+
+  @override
   String get submit => 'Gửi';
 
   @override
@@ -252,7 +258,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get invalid_quantity => 'Nhập số lượng lớn hơn 0';
 
   @override
+  String get quantity_not_a_number => 'Số lượng phải là số';
+
+  @override
   String get import_ingredient_success => 'Đã cập nhật kho';
+
+  @override
+  String get stock_status_in_stock => 'Còn hàng';
+
+  @override
+  String get stock_status_out_of_stock => 'Hết hàng';
 
   @override
   String error_import_ingredient(String message) {
@@ -494,7 +509,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get eGMedium => 'VD: Vừa';
 
   @override
-  String get addItem => 'Thêm mục';
+  String get addItem => 'Thêm lựa chọn';
 
   @override
   String get productCreated => 'Đã tạo sản phẩm';
@@ -506,9 +521,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get back => 'Quay lại';
-
-  @override
-  String get couldNotLoadTags => 'Không thể tải nhãn và nguyên liệu';
 
   @override
   String get basics => 'Thông tin cơ bản';
@@ -832,6 +844,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get od_pay_cancelled => 'Đã hủy';
 
   @override
+  String get od_pay_failed => 'Thanh toán thất bại';
+
+  @override
   String get order_status_pending => 'Chờ xác nhận';
 
   @override
@@ -914,10 +929,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get home_tag_all => 'Tất cả';
 
   @override
-  String get home_more_tags => 'Xem thêm thẻ';
+  String get home_more_tags => 'Xem thêm nhãn';
 
   @override
-  String get home_more_tags_failed => 'Không thể tải thêm thẻ';
+  String get home_more_tags_failed => 'Không thể tải thêm nhãn';
 
   @override
   String get home_more_products_failed => 'Không thể tải thêm món';
@@ -1283,4 +1298,813 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get delete_address => 'Xóa địa chỉ';
+
+  @override
+  String get staff_tab_new => 'Mới';
+
+  @override
+  String get staff_tab_in_progress => 'Đang xử lý';
+
+  @override
+  String get staff_tab_done => 'Hoàn thành';
+
+  @override
+  String get staff_tab_closed => 'Đã đóng';
+
+  @override
+  String staff_refresh_in(int seconds) {
+    return 'Làm mới sau $seconds giây';
+  }
+
+  @override
+  String get staff_refreshing => 'Đang làm mới...';
+
+  @override
+  String get staff_default_name => 'Nhân viên';
+
+  @override
+  String get staff_action_reject => 'Từ chối';
+
+  @override
+  String get staff_action_prepare => 'Chuẩn bị';
+
+  @override
+  String get staff_action_deliver => 'Giao hàng';
+
+  @override
+  String get staff_action_delivery_failed => 'Giao thất bại';
+
+  @override
+  String get staff_action_delivery_success => 'Giao thành công';
+
+  @override
+  String get staff_confirm_reject_title => 'Từ chối đơn này?';
+
+  @override
+  String get staff_confirm_delivery_failed_title => 'Đánh dấu giao thất bại?';
+
+  @override
+  String get staff_confirm_delivery_success_title => 'Xác nhận đã giao đơn?';
+
+  @override
+  String get staff_confirm_description => 'Không thể hoàn tác thao tác này.';
+
+  @override
+  String get staff_status_update_failed => 'Không thể cập nhật trạng thái đơn';
+
+  @override
+  String get staff_shortage_warning =>
+      'Chưa thể chuẩn bị: một số món thiếu nguyên liệu.';
+
+  @override
+  String staff_missing_ingredients(String ingredients) {
+    return 'Thiếu: $ingredients';
+  }
+
+  @override
+  String get staff_not_enough_ingredients => 'Không đủ nguyên liệu';
+
+  @override
+  String staff_item_note(String note) {
+    return 'Ghi chú: $note';
+  }
+
+  @override
+  String get staff_no_order_voucher => 'Không dùng voucher đơn hàng';
+
+  @override
+  String get staff_no_delivery_voucher => 'Không dùng voucher giao hàng';
+
+  @override
+  String get staff_failure_cancelled => 'Khách hàng đã hủy đơn này.';
+
+  @override
+  String get staff_failure_rejected => 'Đơn này đã bị từ chối.';
+
+  @override
+  String get staff_failure_delivery_failed => 'Đơn này giao không thành công.';
+
+  @override
+  String get staff_total_discount => 'Tổng giảm giá';
+
+  @override
+  String get staff_refund => 'Hoàn tiền';
+
+  @override
+  String get staff_refund_required => 'Cần hoàn tiền';
+
+  @override
+  String get staff_refund_not_required => 'Không cần hoàn tiền';
+
+  @override
+  String get staff_pay_cod => 'Thanh toán khi nhận hàng';
+
+  @override
+  String get staff_payment_updated => 'Cập nhật';
+
+  @override
+  String get staff_copy => 'Sao chép';
+
+  @override
+  String get staff_copied => 'Đã sao chép';
+
+  @override
+  String get stats_pick_range => 'Chọn khoảng ngày';
+
+  @override
+  String get stats_revenue => 'Doanh thu';
+
+  @override
+  String get stats_completed_orders => 'Đơn hoàn thành';
+
+  @override
+  String get stats_cancelled_orders => 'Đơn đã hủy';
+
+  @override
+  String stats_cancel_rate(int percent) {
+    return '$percent% số đơn đã kết thúc';
+  }
+
+  @override
+  String get stats_items_sold => 'Sản phẩm đã bán';
+
+  @override
+  String get stats_average_order => 'Giá trị đơn trung bình';
+
+  @override
+  String get stats_top_products => 'Sản phẩm bán chạy';
+
+  @override
+  String get stats_best_branch => 'Chi nhánh tốt nhất';
+
+  @override
+  String get stats_no_orders =>
+      'Không có đơn hoàn thành hoặc đã hủy trong khoảng này';
+
+  @override
+  String get stats_load_failed => 'Không thể tải thống kê';
+
+  @override
+  String get filter_search => 'Tìm kiếm';
+
+  @override
+  String get filter_search_name => 'Tìm theo tên';
+
+  @override
+  String get filter_all_tags => 'Tất cả nhãn';
+
+  @override
+  String get filter_all_branches => 'Tất cả chi nhánh';
+
+  @override
+  String get branch_load_more_failed => 'Không thể tải thêm chi nhánh';
+
+  @override
+  String get filter_load_more => 'Tải thêm';
+
+  @override
+  String get inactive2 => 'Ngừng hoạt động';
+
+  @override
+  String get create_step_images => 'Hình ảnh';
+
+  @override
+  String get create_step_options => 'Tùy chọn';
+
+  @override
+  String get create_step_sizes => 'Kích cỡ';
+
+  @override
+  String get create_step_review => 'Xem lại';
+
+  @override
+  String get create_submit => 'Tạo sản phẩm';
+
+  @override
+  String get create_failed => 'Không thể tạo sản phẩm';
+
+  @override
+  String get create_name_required => 'Vui lòng nhập tên';
+
+  @override
+  String get create_price_invalid => 'Nhập giá hợp lệ';
+
+  @override
+  String get create_price_digits_only => 'Chỉ nhập chữ số, không dùng . hoặc ,';
+
+  @override
+  String get create_additional_invalid => 'Nhập 0 hoặc số dương';
+
+  @override
+  String get create_option_name_required => 'Vui lòng nhập tên tùy chọn';
+
+  @override
+  String get create_item_name_required => 'Vui lòng nhập tên lựa chọn';
+
+  @override
+  String get create_size_name_required => 'Vui lòng nhập tên kích cỡ';
+
+  @override
+  String get create_pick_ingredient => 'Chọn một nguyên liệu';
+
+  @override
+  String get create_quantity_invalid => 'Phải lớn hơn 0';
+
+  @override
+  String get create_no_options_hint =>
+      'Chưa có tùy chọn. Không bắt buộc, ví dụ \"Độ cay\" hoặc \"Thêm sốt\".';
+
+  @override
+  String get create_no_sizes_hint =>
+      'Chưa có kích cỡ. Thêm các cỡ như Nhỏ, Vừa, Lớn kèm giá thêm và nguyên liệu của từng cỡ.';
+
+  @override
+  String get create_no_tags => 'Chưa có nhãn nào';
+
+  @override
+  String get create_no_ingredients => 'Chưa có nguyên liệu nào để chọn.';
+
+  @override
+  String get create_thumbnail => 'Ảnh đại diện';
+
+  @override
+  String get create_discard_title => 'Bỏ sản phẩm này?';
+
+  @override
+  String get create_discard_body => 'Thông tin đã nhập sẽ bị mất.';
+
+  @override
+  String get create_keep_editing => 'Tiếp tục sửa';
+
+  @override
+  String get create_discard => 'Bỏ';
+
+  @override
+  String get create_remove_option_title => 'Xóa tùy chọn này?';
+
+  @override
+  String get create_remove_option_body =>
+      'Tùy chọn và các lựa chọn bên trong sẽ bị xóa.';
+
+  @override
+  String get create_remove_size_title => 'Xóa kích cỡ này?';
+
+  @override
+  String get create_remove_size_body =>
+      'Kích cỡ và nguyên liệu của nó sẽ bị xóa.';
+
+  @override
+  String get create_remove => 'Xóa';
+
+  @override
+  String get create_next => 'Tiếp';
+
+  @override
+  String get create_pick_tags => 'Chọn nhãn';
+
+  @override
+  String get create_option_items => 'Các lựa chọn';
+
+  @override
+  String image_limit_skipped(int max, int skipped) {
+    return 'Tối đa $max ảnh. Đã bỏ qua $skipped ảnh.';
+  }
+
+  @override
+  String get create_more_ingredients_failed => 'Không thể tải thêm nguyên liệu';
+
+  @override
+  String get productUpdated => 'Đã cập nhật sản phẩm';
+
+  @override
+  String get tag_create_title => 'Tạo nhãn';
+
+  @override
+  String get tag_update_title => 'Cập nhật nhãn';
+
+  @override
+  String get tag_name_hint => 'Nhập tên nhãn...';
+
+  @override
+  String get tag_name_required => 'Tên nhãn không được để trống';
+
+  @override
+  String get tag_create_submit => 'Tạo';
+
+  @override
+  String get tag_update_submit => 'Cập nhật';
+
+  @override
+  String get tag_created => 'Đã tạo nhãn';
+
+  @override
+  String get tag_updated => 'Đã cập nhật nhãn';
+
+  @override
+  String get tag_create_failed => 'Không thể tạo nhãn';
+
+  @override
+  String get tag_update_failed => 'Không thể cập nhật nhãn';
+
+  @override
+  String get edit_failed => 'Không thể lưu thay đổi';
+
+  @override
+  String get edit_discard_title => 'Bỏ các thay đổi?';
+
+  @override
+  String get edit_discard_body => 'Các thay đổi của bạn chưa được lưu.';
+
+  @override
+  String editProductSection(String value) {
+    return 'Sửa · $value';
+  }
+
+  @override
+  String get branch_create_title => 'Thêm chi nhánh';
+
+  @override
+  String get branch_update_title => 'Sửa chi nhánh';
+
+  @override
+  String get branch_created => 'Đã tạo chi nhánh';
+
+  @override
+  String get branch_updated => 'Đã cập nhật chi nhánh';
+
+  @override
+  String get branch_save_failed => 'Không lưu được chi nhánh';
+
+  @override
+  String get branch_address_too_long => 'Địa chỉ dài quá 255 ký tự';
+
+  @override
+  String get ingredient_create_title => 'Thêm nguyên liệu';
+
+  @override
+  String get ingredient_update_title => 'Sửa nguyên liệu';
+
+  @override
+  String get ingredient_create_submit => 'Tạo';
+
+  @override
+  String get ingredient_update_submit => 'Lưu';
+
+  @override
+  String get ingredient_created => 'Đã tạo nguyên liệu';
+
+  @override
+  String get ingredient_updated => 'Đã cập nhật nguyên liệu';
+
+  @override
+  String get ingredient_create_failed => 'Không tạo được nguyên liệu';
+
+  @override
+  String get ingredient_update_failed => 'Không cập nhật được nguyên liệu';
+
+  @override
+  String get ingredient_name_required => 'Tên nguyên liệu không được để trống';
+
+  @override
+  String get ingredient_name_too_long => 'Tên dài quá 255 ký tự';
+
+  @override
+  String get ingredient_description_too_long => 'Mô tả dài quá 255 ký tự';
+
+  @override
+  String get ingredient_unit_required => 'Đơn vị không được để trống';
+
+  @override
+  String get ingredient_unit_too_long => 'Đơn vị dài quá 50 ký tự';
+
+  @override
+  String get voucher_status_scheduled => 'Sắp diễn ra';
+
+  @override
+  String get voucher_type_fixed_off_order => 'Giảm số tiền cố định cho đơn';
+
+  @override
+  String get voucher_type_percentage_off_order => 'Giảm phần trăm cho đơn';
+
+  @override
+  String get voucher_type_delivery_flat_under_km =>
+      'Giảm phí giao hàng theo khoảng cách';
+
+  @override
+  String get voucher_target_order => 'Đơn hàng';
+
+  @override
+  String get voucher_target_delivery => 'Giao hàng';
+
+  @override
+  String get voucher_name_required => 'Nhập tên voucher';
+
+  @override
+  String get voucher_text_too_long => 'Tối đa 255 ký tự';
+
+  @override
+  String get voucher_max_claim_required => 'Nhập số lượt nhận tối đa';
+
+  @override
+  String get voucher_max_claim_invalid => 'Nhập số nguyên lớn hơn 0';
+
+  @override
+  String get voucher_dates_required => 'Chọn cả ngày bắt đầu và ngày kết thúc';
+
+  @override
+  String get voucher_type_required => 'Chọn loại voucher';
+
+  @override
+  String get voucher_value_required => 'Nhập giá trị';
+
+  @override
+  String get voucher_value_invalid => 'Nhập số hợp lệ';
+
+  @override
+  String get voucher_distance_range =>
+      'Khoảng cách phải lớn hơn 0 và tối đa 20';
+
+  @override
+  String get voucher_discount_positive => 'Số tiền giảm phải lớn hơn 0';
+
+  @override
+  String get voucher_percentage_range =>
+      'Phần trăm phải lớn hơn 0 và tối đa 100';
+
+  @override
+  String get voucher_switch_tooltip => 'Bật hoặc tắt voucher';
+
+  @override
+  String get voucher_switched_on => 'Đã bật voucher';
+
+  @override
+  String get voucher_switched_off => 'Đã tắt voucher';
+
+  @override
+  String get voucher_switch_failed => 'Không đổi được trạng thái voucher';
+
+  @override
+  String get api_error_validation_failed =>
+      'Vui lòng kiểm tra lại thông tin đã nhập';
+
+  @override
+  String get api_error_malformed_request => 'Không đọc được yêu cầu';
+
+  @override
+  String get api_error_sign_in_required => 'Vui lòng đăng nhập để tiếp tục';
+
+  @override
+  String get api_error_access_denied =>
+      'Bạn không có quyền thực hiện thao tác này';
+
+  @override
+  String get api_error_endpoint_not_found =>
+      'Tính năng này hiện không khả dụng';
+
+  @override
+  String get api_error_method_not_allowed =>
+      'Tính năng này hiện không khả dụng';
+
+  @override
+  String get api_error_internal_error => 'Đã xảy ra lỗi';
+
+  @override
+  String api_error_field_required(Object field) {
+    return 'Vui lòng nhập $field';
+  }
+
+  @override
+  String api_error_field_too_long(Object field, Object max) {
+    return '$field tối đa $max ký tự';
+  }
+
+  @override
+  String api_error_value_must_be_positive(Object field) {
+    return '$field phải lớn hơn 0';
+  }
+
+  @override
+  String get api_error_invalid_date_range =>
+      'Ngày bắt đầu phải trước ngày kết thúc';
+
+  @override
+  String api_error_date_in_past(Object field) {
+    return '$field phải ở tương lai';
+  }
+
+  @override
+  String get api_error_invalid_credentials => 'Email hoặc mật khẩu không đúng';
+
+  @override
+  String get api_error_account_disabled => 'Tài khoản này đã bị khóa';
+
+  @override
+  String get api_error_invalid_refresh_token =>
+      'Phiên đăng nhập đã kết thúc. Vui lòng đăng nhập lại';
+
+  @override
+  String get api_error_refresh_token_expired =>
+      'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại';
+
+  @override
+  String get api_error_email_already_exists => 'Email này đã được đăng ký';
+
+  @override
+  String get api_error_email_not_found =>
+      'Không có tài khoản nào dùng email này';
+
+  @override
+  String get api_error_email_not_verified => 'Email này chưa được xác minh';
+
+  @override
+  String get api_error_local_credential_not_found =>
+      'Tài khoản này không đăng nhập bằng mật khẩu';
+
+  @override
+  String get api_error_incorrect_old_password => 'Mật khẩu hiện tại không đúng';
+
+  @override
+  String get api_error_otp_invalid => 'Mã xác thực không đúng';
+
+  @override
+  String get api_error_otp_expired => 'Mã xác thực đã hết hạn';
+
+  @override
+  String get api_error_user_not_found => 'Không tìm thấy tài khoản';
+
+  @override
+  String get api_error_staff_not_found => 'Không tìm thấy nhân viên';
+
+  @override
+  String get api_error_address_not_found => 'Không tìm thấy địa chỉ';
+
+  @override
+  String get api_error_branch_not_found => 'Không tìm thấy chi nhánh';
+
+  @override
+  String get api_error_ingredient_not_found => 'Không tìm thấy nguyên liệu';
+
+  @override
+  String get api_error_product_not_found => 'Không tìm thấy sản phẩm';
+
+  @override
+  String get api_error_tag_not_found => 'Không tìm thấy thẻ';
+
+  @override
+  String get api_error_order_not_found => 'Không tìm thấy đơn hàng';
+
+  @override
+  String get api_error_order_item_not_found =>
+      'Không tìm thấy một số món trong đơn hàng';
+
+  @override
+  String get api_error_complaint_not_found => 'Không tìm thấy khiếu nại';
+
+  @override
+  String get api_error_upload_not_found => 'Không tìm thấy tệp đã tải lên';
+
+  @override
+  String get api_error_voucher_not_found => 'Không tìm thấy voucher';
+
+  @override
+  String get api_error_ingredient_already_exists =>
+      'Nguyên liệu này đã tồn tại';
+
+  @override
+  String get api_error_insufficient_stock => 'Không đủ nguyên liệu trong kho';
+
+  @override
+  String get api_error_tag_already_exists => 'Thẻ này đã tồn tại';
+
+  @override
+  String get api_error_excluded_branches_required =>
+      'Hãy chọn các chi nhánh không bán món này';
+
+  @override
+  String get api_error_date_range_required =>
+      'Hãy chọn cả ngày bắt đầu và ngày kết thúc';
+
+  @override
+  String get api_error_order_not_ready =>
+      'Chưa thể đặt đơn hàng. Vui lòng kiểm tra lại';
+
+  @override
+  String get api_error_order_cannot_be_cancelled =>
+      'Không thể hủy đơn hàng này nữa';
+
+  @override
+  String get api_error_order_status_change_not_allowed =>
+      'Không thể chuyển đơn hàng sang trạng thái này';
+
+  @override
+  String get api_error_order_not_paid => 'Đơn hàng chưa được thanh toán';
+
+  @override
+  String get api_error_complaint_window_closed =>
+      'Chỉ có thể khiếu nại trong vòng 24 giờ sau khi đặt hàng';
+
+  @override
+  String get api_error_review_empty => 'Chưa có đánh giá nào để gửi';
+
+  @override
+  String get api_error_review_duplicate_item =>
+      'Một món được đánh giá nhiều lần';
+
+  @override
+  String api_error_review_rating_out_of_range(Object max, Object min) {
+    return 'Điểm đánh giá phải từ $min đến $max';
+  }
+
+  @override
+  String get api_error_review_order_not_completed =>
+      'Chỉ đánh giá được đơn hàng đã hoàn thành';
+
+  @override
+  String get api_error_review_already_posted =>
+      'Bạn đã đánh giá một số món này rồi';
+
+  @override
+  String api_error_unsupported_image_type(Object fileName) {
+    return 'Định dạng ảnh của $fileName không được hỗ trợ';
+  }
+
+  @override
+  String api_error_file_too_large(Object fileName, Object maxMb) {
+    return '$fileName lớn hơn $maxMb MB';
+  }
+
+  @override
+  String get api_error_upload_not_owned => 'Tệp tải lên này không phải của bạn';
+
+  @override
+  String get api_error_nothing_to_update => 'Không có gì để cập nhật';
+
+  @override
+  String get api_error_invalid_status => 'Trạng thái không hợp lệ';
+
+  @override
+  String get api_error_voucher_code_already_exists =>
+      'Mã voucher này đã tồn tại';
+
+  @override
+  String get api_error_voucher_already_claimed => 'Bạn đã nhận voucher này rồi';
+
+  @override
+  String get api_error_voucher_claim_limit_reached =>
+      'Voucher này đã hết lượt nhận';
+
+  @override
+  String get api_error_voucher_expired => 'Voucher này đã hết hạn';
+
+  @override
+  String get api_error_voucher_inactive => 'Voucher này hiện không hoạt động';
+
+  @override
+  String get api_error_voucher_not_owned => 'Voucher này không phải của bạn';
+
+  @override
+  String get api_error_voucher_not_usable => 'Không thể dùng voucher này';
+
+  @override
+  String get api_error_unsupported_voucher_type =>
+      'Loại voucher này không được hỗ trợ';
+
+  @override
+  String get api_error_voucher_target_mismatch =>
+      'Đối tượng áp dụng không khớp với loại voucher';
+
+  @override
+  String get api_error_invalid_voucher_params =>
+      'Thiết lập voucher không hợp lệ';
+
+  @override
+  String get api_field_email => 'Email';
+
+  @override
+  String get api_field_password => 'Mật khẩu';
+
+  @override
+  String get api_field_oldPass => 'Mật khẩu hiện tại';
+
+  @override
+  String get api_field_newPass => 'Mật khẩu mới';
+
+  @override
+  String get api_field_displayName => 'Họ tên';
+
+  @override
+  String get api_field_phone => 'Số điện thoại';
+
+  @override
+  String get api_field_gender => 'Giới tính';
+
+  @override
+  String get api_field_name => 'Tên';
+
+  @override
+  String get api_field_description => 'Mô tả';
+
+  @override
+  String get api_field_address => 'Địa chỉ';
+
+  @override
+  String get api_field_longitude => 'Kinh độ';
+
+  @override
+  String get api_field_latitude => 'Vĩ độ';
+
+  @override
+  String get api_field_unit => 'Đơn vị';
+
+  @override
+  String get api_field_quantity => 'Số lượng';
+
+  @override
+  String get api_field_amount => 'Số lượng';
+
+  @override
+  String get api_field_unitPrice => 'Giá';
+
+  @override
+  String get api_field_tagIds => 'Thẻ';
+
+  @override
+  String get api_field_images => 'Hình ảnh';
+
+  @override
+  String get api_field_code => 'Mã voucher';
+
+  @override
+  String get api_field_voucherName => 'Tên voucher';
+
+  @override
+  String get api_field_maxClaim => 'Số lượt nhận tối đa';
+
+  @override
+  String get api_field_startAt => 'Ngày bắt đầu';
+
+  @override
+  String get api_field_endAt => 'Ngày kết thúc';
+
+  @override
+  String get api_field_comment => 'Nhận xét';
+
+  @override
+  String get api_field_orderItemId => 'Món trong đơn';
+
+  @override
+  String get api_field_fromLastDays => 'Số ngày';
+
+  @override
+  String get api_error_network =>
+      'Không thể kết nối máy chủ. Hãy kiểm tra mạng';
+
+  @override
+  String get api_field_unknown => 'Trường này';
+
+  @override
+  String api_rule_required(Object field) {
+    return 'Vui lòng nhập $field';
+  }
+
+  @override
+  String get api_rule_email => 'Email không hợp lệ';
+
+  @override
+  String api_rule_size(Object field, Object max, Object min) {
+    return '$field phải dài từ $min đến $max ký tự';
+  }
+
+  @override
+  String api_rule_max_length(Object field, Object max) {
+    return '$field tối đa $max ký tự';
+  }
+
+  @override
+  String api_rule_min(Object field, Object value) {
+    return '$field phải từ $value trở lên';
+  }
+
+  @override
+  String api_rule_max(Object field, Object value) {
+    return '$field không được quá $value';
+  }
+
+  @override
+  String api_rule_positive(Object field) {
+    return '$field phải lớn hơn 0';
+  }
+
+  @override
+  String api_rule_invalid(Object field) {
+    return '$field không hợp lệ';
+  }
+
+  @override
+  String get voucher_other_order_selected =>
+      'Đã chọn một voucher đơn hàng khác';
+
+  @override
+  String get voucher_other_delivery_selected =>
+      'Đã chọn một voucher giao hàng khác';
 }

@@ -33,7 +33,7 @@ class OrderCancelViewModel extends Notifier<OrderCancelState> {
     } catch (error, stackTrace) {
       state = state.copyWith(
         cancelStatus: OrderCancelStatus.failure,
-        errorMessage: "Error Cancel order",
+        errorMessage: error,
       );
       debugPrint('Error: $error');
       debugPrintStack(stackTrace: stackTrace);

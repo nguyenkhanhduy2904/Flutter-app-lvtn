@@ -19,7 +19,6 @@ import 'package:restaurant_app_fe/feature/ingredient/new_presentation/view_page/
 import 'package:restaurant_app_fe/feature/ingredient/presentation/view/ingredient_list_page.dart';
 import 'package:restaurant_app_fe/feature/order/data/dto/request/order_preview_request.dart';
 import 'package:restaurant_app_fe/feature/order/data/dto/response/order2_item_dto.dart';
-import 'package:restaurant_app_fe/feature/staff/branch_order_page.dart';
 import 'package:restaurant_app_fe/feature/order/presentation/view_page/order_detail_page.dart';
 import 'package:restaurant_app_fe/feature/order/presentation/view_page/order_history_page.dart';
 import 'package:restaurant_app_fe/feature/order/presentation/view_page/order_preview_page.dart';
@@ -29,6 +28,8 @@ import 'package:restaurant_app_fe/feature/product/data/dto/response/product_summ
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/customer_homepage.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/product_create_page.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/product_detail_page.dart';
+import 'package:restaurant_app_fe/feature/product/new_presentation/state/product_create_state.dart';
+import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/product_edit_page.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/product_form_page.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/product_management_page.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/tag_management_page.dart';
@@ -167,6 +168,15 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const ProductCreatePage(),
       ),
       GoRoute(
+        path: '/product-form/:id/:section',
+        builder: (context, state) => ProductEditPage(
+          productId: state.pathParameters['id']!,
+          section: ProductCreateStep.values.byName(
+            state.pathParameters['section']!,
+          ),
+        ),
+      ),
+      GoRoute(
         path: '/product-manage',
         builder: (context, state) => const ProductManagementPage(),
       ),
@@ -267,14 +277,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/standalone-profile',
         builder: (_, __) => const ProfilePage(),
-      ),
-
-      GoRoute(
-        path: '/managing-branch-order',
-        builder: (context, state) => const BranchOrderPage(
-          branchId:
-              "8ab1579d-28c4-4260-8549-cf1ccb974498", //TODO: change this when the staff account have a way to hand over it branch
-        ),
       ),
 
       // GoRoute(

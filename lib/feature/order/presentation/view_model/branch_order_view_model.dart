@@ -31,7 +31,7 @@ class BranchOrderViewModel extends Notifier<BranchOrderState> {
       final response = await repo.getBranchOrders(
         status?.map((s) => s.name).toList(),
         size,
-        page,
+        page - 1,
         id,
       );
 

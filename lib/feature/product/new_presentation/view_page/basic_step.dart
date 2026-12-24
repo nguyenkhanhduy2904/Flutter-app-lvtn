@@ -2,6 +2,8 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_model/product_create_view_model.dart';
+import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/price_input.dart';
+import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/tag_multi_select.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
@@ -26,7 +28,8 @@ class BasicsStep extends ConsumerWidget {
             label: Text(context.l10n.name),
             initialValue: draft.name,
             onChanged: (v) => vm.setBasic(name: v),
-            validator: (v) => v.trim().isEmpty ? 'Name is required' : null,
+            validator: (v) =>
+                v.trim().isEmpty ? context.l10n.create_name_required : null,
           ),
           const SizedBox(height: 16),
           ShadTextareaFormField(
@@ -39,13 +42,15 @@ class BasicsStep extends ConsumerWidget {
           ShadInputFormField(
             id: 'unitPrice',
             label: Text(context.l10n.unitPrice),
-            initialValue: draft.unitPrice,
+            initialValue: groupThousands(draft.unitPrice),
             keyboardType: TextInputType.number,
-            onChanged: (v) => vm.setBasic(unitPrice: v),
+            inputFormatters: const [ThousandsFormatter()],
+            // the draft keeps plain digits: "1.000" would be read as 1
+            onChanged: (v) => vm.setBasic(unitPrice: stripGrouping(v)),
             validator: (v) {
-              final p = Decimal.tryParse(v.trim());
+              final p = parsePrice(stripGrouping(v));
               return (p == null || p <= Decimal.zero)
-                  ? 'Enter a valid price'
+                  ? context.l10n.create_price_invalid
                   : null;
             },
           ),
@@ -62,46 +67,17 @@ class _TagPicker extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = ShadTheme.of(context);
-    final tags = ref.watch(
-      productCreateViewModelProvider.select((s) => s.tags),
-    );
     final selected = ref.watch(
-      productCreateViewModelProvider.select((s) => s.draft.tagIds),
+      productCreateViewModelProvider.select((s) => s.draft.tags),
     );
     final vm = ref.read(productCreateViewModelProvider.notifier);
 
-    if (tags.isEmpty) return const SizedBox.shrink();
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(context.l10n.tags, style: theme.textTheme.small),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final tag in tags)
-              GestureDetector(
-                onTap: () {
-                  final next = selected.contains(tag.id)
-                      ? selected.where((id) => id != tag.id).toList()
-                      : [...selected, tag.id];
-                  vm.setBasic(tagIds: next);
-                },
-                child: selected.contains(tag.id)
-                    ? ShadBadge(child: Text(tag.name))
-                    : ShadBadge.outline(
-                        child: Text(
-                          tag.name,
-                          style: TextStyle(color: theme.colorScheme.foreground),
-                        ),
-                      ),
-              ),
-          ],
-        ),
-      ],
+    return TagMultiSelect(
+      id: 'tags',
+      placeholder: context.l10n.create_pick_tags,
+      emptyText: context.l10n.create_no_tags,
+      selected: selected,
+      onChanged: (tags) => vm.setBasic(tags: tags),
     );
   }
 }

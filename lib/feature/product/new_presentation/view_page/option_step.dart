@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/draft/draft.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_model/product_create_view_model.dart';
+import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/confirm_dialog.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
@@ -27,8 +28,7 @@ class OptionsStep extends ConsumerWidget {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 24),
               child: Text(
-                'No options yet. Options are optional, e.g. "Spice level" '
-                'or "Extra sauce".',
+                context.l10n.create_no_options_hint,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.muted,
               ),
@@ -69,7 +69,16 @@ class OptionCard extends ConsumerWidget {
               const Spacer(),
               ShadIconButton.ghost(
                 icon: const Icon(LucideIcons.trash2, size: 16),
-                onPressed: () => vm.removeOption(option.id),
+                onPressed: () async {
+                  final remove = await confirmDestructive(
+                    context,
+                    title: context.l10n.create_remove_option_title,
+                    description: context.l10n.create_remove_option_body,
+                    keepLabel: context.l10n.cancel,
+                    confirmLabel: context.l10n.create_remove,
+                  );
+                  if (remove) vm.removeOption(option.id);
+                },
               ),
             ],
           ),
@@ -81,8 +90,9 @@ class OptionCard extends ConsumerWidget {
             placeholder: Text(context.l10n.eGSpiceLevel),
             initialValue: option.name,
             onChanged: (v) => vm.updateOption(option.id, name: v),
-            validator: (v) =>
-                v.trim().isEmpty ? 'Option name is required' : null,
+            validator: (v) => v.trim().isEmpty
+                ? context.l10n.create_option_name_required
+                : null,
           ),
           const SizedBox(height: 12),
 
@@ -103,7 +113,7 @@ class OptionCard extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
 
-          Text(context.l10n.items, style: theme.textTheme.small),
+          Text(context.l10n.create_option_items, style: theme.textTheme.small),
           for (final item in option.items)
             Padding(
               key: ValueKey(item.id),
@@ -118,8 +128,9 @@ class OptionCard extends ConsumerWidget {
                       initialValue: item.name,
                       onChanged: (v) =>
                           vm.updateOptionItem(option.id, item.id, v),
-                      validator: (v) =>
-                          v.trim().isEmpty ? 'Item name is required' : null,
+                      validator: (v) => v.trim().isEmpty
+                          ? context.l10n.create_item_name_required
+                          : null,
                     ),
                   ),
                   const SizedBox(width: 8),

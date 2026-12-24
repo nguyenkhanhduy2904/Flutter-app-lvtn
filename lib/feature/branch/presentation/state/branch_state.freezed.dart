@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$BranchState {
 
- BranchSubmitStatus get status; BranchLoadDataStatus get loadStatus; String? get errorMessage; BranchInfoResponse? get response; List<ProductSummaryResponse> get products;
+ BranchSubmitStatus get status; String? get errorMessage; BranchInfoResponse? get response;
 /// Create a copy of BranchState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $BranchStateCopyWith<BranchState> get copyWith => _$BranchStateCopyWithImpl<Bran
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BranchState&&(identical(other.status, status) || other.status == status)&&(identical(other.loadStatus, loadStatus) || other.loadStatus == loadStatus)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.response, response) || other.response == response)&&const DeepCollectionEquality().equals(other.products, products));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BranchState&&(identical(other.status, status) || other.status == status)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.response, response) || other.response == response));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,loadStatus,errorMessage,response,const DeepCollectionEquality().hash(products));
+int get hashCode => Object.hash(runtimeType,status,errorMessage,response);
 
 @override
 String toString() {
-  return 'BranchState(status: $status, loadStatus: $loadStatus, errorMessage: $errorMessage, response: $response, products: $products)';
+  return 'BranchState(status: $status, errorMessage: $errorMessage, response: $response)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $BranchStateCopyWith<$Res>  {
   factory $BranchStateCopyWith(BranchState value, $Res Function(BranchState) _then) = _$BranchStateCopyWithImpl;
 @useResult
 $Res call({
- BranchSubmitStatus status, BranchLoadDataStatus loadStatus, String? errorMessage, BranchInfoResponse? response, List<ProductSummaryResponse> products
+ BranchSubmitStatus status, String? errorMessage, BranchInfoResponse? response
 });
 
 
@@ -62,14 +62,12 @@ class _$BranchStateCopyWithImpl<$Res>
 
 /// Create a copy of BranchState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? loadStatus = null,Object? errorMessage = freezed,Object? response = freezed,Object? products = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? errorMessage = freezed,Object? response = freezed,}) {
   return _then(_self.copyWith(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as BranchSubmitStatus,loadStatus: null == loadStatus ? _self.loadStatus : loadStatus // ignore: cast_nullable_to_non_nullable
-as BranchLoadDataStatus,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
+as BranchSubmitStatus,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
-as BranchInfoResponse?,products: null == products ? _self.products : products // ignore: cast_nullable_to_non_nullable
-as List<ProductSummaryResponse>,
+as BranchInfoResponse?,
   ));
 }
 /// Create a copy of BranchState
@@ -166,10 +164,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( BranchSubmitStatus status,  BranchLoadDataStatus loadStatus,  String? errorMessage,  BranchInfoResponse? response,  List<ProductSummaryResponse> products)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( BranchSubmitStatus status,  String? errorMessage,  BranchInfoResponse? response)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _BranchState() when $default != null:
-return $default(_that.status,_that.loadStatus,_that.errorMessage,_that.response,_that.products);case _:
+return $default(_that.status,_that.errorMessage,_that.response);case _:
   return orElse();
 
 }
@@ -187,10 +185,10 @@ return $default(_that.status,_that.loadStatus,_that.errorMessage,_that.response,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( BranchSubmitStatus status,  BranchLoadDataStatus loadStatus,  String? errorMessage,  BranchInfoResponse? response,  List<ProductSummaryResponse> products)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( BranchSubmitStatus status,  String? errorMessage,  BranchInfoResponse? response)  $default,) {final _that = this;
 switch (_that) {
 case _BranchState():
-return $default(_that.status,_that.loadStatus,_that.errorMessage,_that.response,_that.products);case _:
+return $default(_that.status,_that.errorMessage,_that.response);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -207,10 +205,10 @@ return $default(_that.status,_that.loadStatus,_that.errorMessage,_that.response,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( BranchSubmitStatus status,  BranchLoadDataStatus loadStatus,  String? errorMessage,  BranchInfoResponse? response,  List<ProductSummaryResponse> products)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( BranchSubmitStatus status,  String? errorMessage,  BranchInfoResponse? response)?  $default,) {final _that = this;
 switch (_that) {
 case _BranchState() when $default != null:
-return $default(_that.status,_that.loadStatus,_that.errorMessage,_that.response,_that.products);case _:
+return $default(_that.status,_that.errorMessage,_that.response);case _:
   return null;
 
 }
@@ -222,20 +220,12 @@ return $default(_that.status,_that.loadStatus,_that.errorMessage,_that.response,
 
 
 class _BranchState implements BranchState {
-  const _BranchState({this.status = BranchSubmitStatus.idle, this.loadStatus = BranchLoadDataStatus.initial, this.errorMessage, this.response, final  List<ProductSummaryResponse> products = const []}): _products = products;
+  const _BranchState({this.status = BranchSubmitStatus.idle, this.errorMessage, this.response});
   
 
 @override@JsonKey() final  BranchSubmitStatus status;
-@override@JsonKey() final  BranchLoadDataStatus loadStatus;
 @override final  String? errorMessage;
 @override final  BranchInfoResponse? response;
- final  List<ProductSummaryResponse> _products;
-@override@JsonKey() List<ProductSummaryResponse> get products {
-  if (_products is EqualUnmodifiableListView) return _products;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_products);
-}
-
 
 /// Create a copy of BranchState
 /// with the given fields replaced by the non-null parameter values.
@@ -247,16 +237,16 @@ _$BranchStateCopyWith<_BranchState> get copyWith => __$BranchStateCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BranchState&&(identical(other.status, status) || other.status == status)&&(identical(other.loadStatus, loadStatus) || other.loadStatus == loadStatus)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.response, response) || other.response == response)&&const DeepCollectionEquality().equals(other._products, _products));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BranchState&&(identical(other.status, status) || other.status == status)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.response, response) || other.response == response));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,loadStatus,errorMessage,response,const DeepCollectionEquality().hash(_products));
+int get hashCode => Object.hash(runtimeType,status,errorMessage,response);
 
 @override
 String toString() {
-  return 'BranchState(status: $status, loadStatus: $loadStatus, errorMessage: $errorMessage, response: $response, products: $products)';
+  return 'BranchState(status: $status, errorMessage: $errorMessage, response: $response)';
 }
 
 
@@ -267,7 +257,7 @@ abstract mixin class _$BranchStateCopyWith<$Res> implements $BranchStateCopyWith
   factory _$BranchStateCopyWith(_BranchState value, $Res Function(_BranchState) _then) = __$BranchStateCopyWithImpl;
 @override @useResult
 $Res call({
- BranchSubmitStatus status, BranchLoadDataStatus loadStatus, String? errorMessage, BranchInfoResponse? response, List<ProductSummaryResponse> products
+ BranchSubmitStatus status, String? errorMessage, BranchInfoResponse? response
 });
 
 
@@ -284,14 +274,12 @@ class __$BranchStateCopyWithImpl<$Res>
 
 /// Create a copy of BranchState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? loadStatus = null,Object? errorMessage = freezed,Object? response = freezed,Object? products = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? errorMessage = freezed,Object? response = freezed,}) {
   return _then(_BranchState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as BranchSubmitStatus,loadStatus: null == loadStatus ? _self.loadStatus : loadStatus // ignore: cast_nullable_to_non_nullable
-as BranchLoadDataStatus,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
+as BranchSubmitStatus,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
-as BranchInfoResponse?,products: null == products ? _self._products : products // ignore: cast_nullable_to_non_nullable
-as List<ProductSummaryResponse>,
+as BranchInfoResponse?,
   ));
 }
 

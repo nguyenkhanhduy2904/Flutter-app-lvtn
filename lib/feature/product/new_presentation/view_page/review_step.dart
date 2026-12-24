@@ -1,29 +1,18 @@
 import 'dart:io';
 
-import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/state/product_create_state.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_model/product_create_view_model.dart';
+import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/price_input.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
-// + your imports for the view model, state and draft
 
 class ReviewStep extends ConsumerWidget {
   const ReviewStep({super.key});
 
-  static final _currency = NumberFormat.currency(
-    locale: 'vi_VN',
-    symbol: '₫',
-    decimalDigits: 0,
-  );
-
-  // The draft holds text, so parse defensively for display
-  String _money(String raw) {
-    final d = Decimal.tryParse(raw.trim());
-    return d == null ? raw : _currency.format(d.toDouble());
-  }
+  // The draft holds text, so fall back to it if it isn't a valid price
+  String _money(String raw) => formatPrice(raw) ?? raw;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -31,18 +20,6 @@ class ReviewStep extends ConsumerWidget {
     final state = ref.watch(productCreateViewModelProvider);
     final vm = ref.read(productCreateViewModelProvider.notifier);
     final d = state.draft;
-
-    String ingredientName(String id) {
-      for (final i in state.ingredients) {
-        if (i.id == id) return i.name;
-      }
-      return 'Unknown ingredient';
-    }
-
-    final tagNames = [
-      for (final t in state.tags)
-        if (d.tagIds.contains(t.id)) t.name,
-    ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -67,13 +44,13 @@ class ReviewStep extends ConsumerWidget {
                 const SizedBox(height: 8),
                 Text(d.desc.trim(), style: theme.textTheme.muted),
               ],
-              if (tagNames.isNotEmpty) ...[
+              if (d.tags.isNotEmpty) ...[
                 const SizedBox(height: 12),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    for (final n in tagNames)
+                    for (final n in d.tags.values)
                       ShadBadge.secondary(child: Text(n)),
                   ],
                 ),
@@ -197,7 +174,7 @@ class ReviewStep extends ConsumerWidget {
                         Padding(
                           padding: const EdgeInsets.only(top: 2),
                           child: Text(
-                            '${ingredientName(ing.ingredientId)} · ${ing.quantity}',
+                            '${ing.ingredientName} · ${ing.quantity} ${ing.unit}',
                             style: theme.textTheme.muted,
                           ),
                         ),

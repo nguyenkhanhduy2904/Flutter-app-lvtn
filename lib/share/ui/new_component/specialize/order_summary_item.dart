@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:restaurant_app_fe/feature/order/data/dto/response/order_summary_response.dart';
 import 'package:restaurant_app_fe/feature/order/data/order_enum.dart';
 import 'package:restaurant_app_fe/feature/order/presentation/view_page/order_status_label.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 // import your OrderSummaryResponse, OrderStatus files
 
@@ -38,7 +39,7 @@ class OrderSummaryItem extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  _statusBadge(order.status, theme.colorScheme),
+                  _statusBadge(context, order.status, theme.colorScheme),
                 ],
               ),
               const SizedBox(height: 4),
@@ -57,12 +58,12 @@ class OrderSummaryItem extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          order.paymentMethod.name,
+                          order.paymentMethod.label(context.l10n),
                           style: theme.textTheme.small,
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          order.paymentStatus.name,
+                          order.paymentStatus.label(context.l10n),
                           style: theme.textTheme.muted,
                         ),
                       ],
@@ -83,24 +84,18 @@ class OrderSummaryItem extends StatelessWidget {
     );
   }
 
-  Widget _statusBadge(OrderStatus status, ShadColorScheme scheme) {
-    // No default branch: a new OrderStatus gives a compile error here.
-    final label = switch (status) {
-      OrderStatus.PENDING => 'Pending',
-      OrderStatus.PREPARING => 'Preparing',
-      OrderStatus.DELIVERING => 'Delivering',
-      OrderStatus.COMPLETED => 'Completed',
-      OrderStatus.CANCELLED => 'Cancelled',
-      OrderStatus.REJECTED => 'Rejected',
-      OrderStatus.DELIVERY_FAILED => 'Delivery failed',
-    };
+  Widget _statusBadge(
+    BuildContext context,
+    OrderStatus status,
+    ShadColorScheme scheme,
+  ) {
     final colors = status.colors(scheme);
 
     return ShadBadge(
       backgroundColor: colors.background,
       hoverBackgroundColor: colors.background,
       foregroundColor: colors.foreground,
-      child: Text(label),
+      child: Text(status.label(context.l10n)),
     );
   }
 

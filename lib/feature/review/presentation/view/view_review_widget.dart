@@ -56,12 +56,11 @@ class _ViewReviewWidgetState extends ConsumerState<ViewReviewWidget> {
         status == ReviewListLoadStatus.initial ||
         status == ReviewListLoadStatus.loading;
 
+    final Widget content;
     if (status == ReviewListLoadStatus.failure) {
-      return _LoadFailed(onRetry: _load);
-    }
-
-    if (reviews.isEmpty) {
-      return Padding(
+      content = _LoadFailed(onRetry: _load);
+    } else if (reviews.isEmpty) {
+      content = Padding(
         padding: const EdgeInsets.symmetric(vertical: 24),
         child: Center(
           child: isLoading
@@ -72,45 +71,44 @@ class _ViewReviewWidgetState extends ConsumerState<ViewReviewWidget> {
                 ),
         ),
       );
+    } else {
+      // The old page stays, faded, while the next one loads.
+      content = IgnorePointer(
+        ignoring: isLoading,
+        child: Opacity(
+          opacity: isLoading ? 0.5 : 1,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (index, review) in reviews.indexed) ...[
+                if (index > 0)
+                  const AppSeparator(
+                    direction: SeparatorDirection.horizontal,
+                    margin: EdgeInsets.zero,
+                  ),
+                _ReviewItem(review: review),
+              ],
+            ],
+          ),
+        ),
+      );
     }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // The old page stays, faded, while the next one loads.
-        IgnorePointer(
-          ignoring: isLoading,
-          child: Opacity(
-            opacity: isLoading ? 0.5 : 1,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final (index, review) in reviews.indexed) ...[
-                  if (index > 0)
-                    const AppSeparator(
-                      direction: SeparatorDirection.horizontal,
-                      margin: EdgeInsets.zero,
-                    ),
-                  _ReviewItem(review: review),
-                ],
-              ],
-            ),
-          ),
+        content,
+        const AppSeparator(
+          direction: SeparatorDirection.horizontal,
+          margin: EdgeInsets.zero,
         ),
-        if (state.totalPage > 1) ...[
-          const AppSeparator(
-            direction: SeparatorDirection.horizontal,
-            margin: EdgeInsets.zero,
-          ),
-          const SizedBox(height: 8),
-          AppPaginate(
-            currentPage: state.currentPage + 1,
-            totalPage: state.totalPage,
-            onPageChanged: (page) {
-              if (!isLoading) _goToPage(page - 1);
-            },
-          ),
-        ],
+        const SizedBox(height: 8),
+        AppPaginate(
+          currentPage: state.currentPage + 1,
+          totalPage: state.totalPage,
+          enabled: !isLoading && status != ReviewListLoadStatus.failure,
+          onPageChanged: (page) => _goToPage(page - 1),
+        ),
       ],
     );
   }

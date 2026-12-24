@@ -33,9 +33,7 @@ class _VnPayWebViewPageState extends State<VnPayWebViewPage> {
             }
           },
           onPageFinished: (_) {
-            if (mounted) {
-              setState(() => _isLoading = false);
-            }
+            if (mounted) setState(() => _isLoading = false);
           },
           onWebResourceError: (error) {
             if (error.isForMainFrame == true && mounted) {

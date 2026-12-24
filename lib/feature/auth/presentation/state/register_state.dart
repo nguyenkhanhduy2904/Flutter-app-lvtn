@@ -8,7 +8,7 @@ part 'register_state.g.dart';
 abstract class RegisterState with _$RegisterState {
   const factory RegisterState({
     @Default(false) bool isLoading,
-    String? errorMessage,
+    Object? errorMessage,
     // AuthResponse? response,
   }) = _RegisterState;
 

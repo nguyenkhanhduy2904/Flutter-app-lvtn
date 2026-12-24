@@ -1,3 +1,4 @@
+import 'package:restaurant_app_fe/share/api_error_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:restaurant_app_fe/feature/auth/presentation/state/auth_state.dart';
@@ -56,7 +57,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
           next.errorMessage != previous?.errorMessage) {
         AppToast.error(
           context,
-          title: next.errorMessage ?? context.l10n.somethingWentWrong,
+          title: apiErrorText(context.l10n, next.errorMessage),
         );
       }
     });

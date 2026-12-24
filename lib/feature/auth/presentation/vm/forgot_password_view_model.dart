@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:restaurant_app_fe/feature/auth/data/repo/auth_repository.dart';
 import 'package:restaurant_app_fe/feature/auth/presentation/state/forgot_password_state.dart';
-import 'package:restaurant_app_fe/share/api_error_message.dart';
 
 final forgotPasswordViewModelProvider =
     NotifierProvider.autoDispose<ForgotPasswordViewModel, ForgotPasswordState>(
@@ -33,7 +32,7 @@ class ForgotPasswordViewModel extends Notifier<ForgotPasswordState> {
       debugPrint('Send reset code failed: $error');
       if (!ref.mounted) return false;
 
-      state = state.copyWith(isSending: false, error: apiErrorMessage(error));
+      state = state.copyWith(isSending: false, error: error);
       return false;
     }
   }
@@ -65,7 +64,7 @@ class ForgotPasswordViewModel extends Notifier<ForgotPasswordState> {
       debugPrint('Reset password failed: $error');
       if (!ref.mounted) return false;
 
-      state = state.copyWith(isResetting: false, error: apiErrorMessage(error));
+      state = state.copyWith(isResetting: false, error: error);
       return false;
     }
   }

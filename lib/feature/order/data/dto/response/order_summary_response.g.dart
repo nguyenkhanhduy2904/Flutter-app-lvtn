@@ -47,4 +47,5 @@ const _$PaymentStatusEnumMap = {
   PaymentStatus.PENDING: 'PENDING',
   PaymentStatus.COMPLETED: 'COMPLETED',
   PaymentStatus.CANCELLED: 'CANCELLED',
+  PaymentStatus.FAILED: 'FAILED',
 };

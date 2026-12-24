@@ -9,7 +9,7 @@ part of 'register_state.dart';
 _RegisterState _$RegisterStateFromJson(Map<String, dynamic> json) =>
     _RegisterState(
       isLoading: json['isLoading'] as bool? ?? false,
-      errorMessage: json['errorMessage'] as String?,
+      errorMessage: json['errorMessage'],
     );
 
 Map<String, dynamic> _$RegisterStateToJson(_RegisterState instance) =>

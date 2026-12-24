@@ -11,12 +11,16 @@ class AddressAutoCompleteSearch extends ConsumerStatefulWidget {
   const AddressAutoCompleteSearch({
     super.key,
     required this.onAddressSelected,
+    this.label,
     this.initialText,
     this.errorText,
     this.onPendingChanged,
   });
 
   final ValueChanged<Address> onAddressSelected;
+
+  /// Defaults to the delivery address label.
+  final String? label;
   final String? initialText;
   final String? errorText;
 
@@ -89,7 +93,7 @@ class _AddressAutoCompleteSearchState
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         AppInputField(
-          label: l10n.address_label,
+          label: widget.label ?? l10n.address_label,
           controller: textSearchController,
           focusNode: focusNode,
           placeholder: l10n.address_search_hint,

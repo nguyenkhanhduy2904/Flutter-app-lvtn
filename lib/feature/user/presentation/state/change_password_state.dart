@@ -6,6 +6,6 @@ part 'change_password_state.freezed.dart';
 abstract class ChangePasswordState with _$ChangePasswordState {
   const factory ChangePasswordState({
     @Default(false) bool isSubmitting,
-    String? error,
+    Object? error,
   }) = _ChangePasswordState;
 }

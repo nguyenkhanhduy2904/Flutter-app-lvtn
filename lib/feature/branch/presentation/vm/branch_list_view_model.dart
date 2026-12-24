@@ -29,7 +29,7 @@ class BranchListViewModel extends Notifier<BranchListState> {
     try {
       final repo = ref.read(branchRepositoryProvider);
 
-      final response = await repo.getBranchesList(status, page -1, pageSize);
+      final response = await repo.getBranchesList(status, page - 1, pageSize);
       final data = response.data;
 
       state = state.copyWith(
@@ -38,6 +38,7 @@ class BranchListViewModel extends Notifier<BranchListState> {
         page: page,
         pageSize: pageSize,
         totalItems: data?.totalElements ?? 0,
+        totalPage: data?.totalPages ?? 1,
         searchStatus: status,
       );
     } catch (error, stackTrace) {

@@ -314,6 +314,18 @@ abstract class AppLocalizations {
   /// **'Review at least 1 item'**
   String get review_rate_at_least_one;
 
+  /// No description provided for @review_submitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Review submitted'**
+  String get review_submitted;
+
+  /// No description provided for @review_submit_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t submit your review'**
+  String get review_submit_failed;
+
   /// No description provided for @submit.
   ///
   /// In en, this message translates to:
@@ -560,11 +572,29 @@ abstract class AppLocalizations {
   /// **'Enter a quantity greater than 0'**
   String get invalid_quantity;
 
+  /// No description provided for @quantity_not_a_number.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity must be a number'**
+  String get quantity_not_a_number;
+
   /// No description provided for @import_ingredient_success.
   ///
   /// In en, this message translates to:
   /// **'Stock updated'**
   String get import_ingredient_success;
+
+  /// No description provided for @stock_status_in_stock.
+  ///
+  /// In en, this message translates to:
+  /// **'In stock'**
+  String get stock_status_in_stock;
+
+  /// No description provided for @stock_status_out_of_stock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get stock_status_out_of_stock;
 
   /// No description provided for @error_import_ingredient.
   ///
@@ -1009,12 +1039,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back'**
   String get back;
-
-  /// No description provided for @couldNotLoadTags.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load tags and ingredients'**
-  String get couldNotLoadTags;
 
   /// No description provided for @basics.
   ///
@@ -1621,6 +1645,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancelled'**
   String get od_pay_cancelled;
+
+  /// No description provided for @od_pay_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment failed'**
+  String get od_pay_failed;
 
   /// No description provided for @order_status_pending.
   ///
@@ -2443,6 +2473,1470 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete address'**
   String get delete_address;
+
+  /// No description provided for @staff_tab_new.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get staff_tab_new;
+
+  /// No description provided for @staff_tab_in_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get staff_tab_in_progress;
+
+  /// No description provided for @staff_tab_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get staff_tab_done;
+
+  /// No description provided for @staff_tab_closed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get staff_tab_closed;
+
+  /// No description provided for @staff_refresh_in.
+  ///
+  /// In en, this message translates to:
+  /// **'Refreshing in {seconds}s'**
+  String staff_refresh_in(int seconds);
+
+  /// No description provided for @staff_refreshing.
+  ///
+  /// In en, this message translates to:
+  /// **'Refreshing...'**
+  String get staff_refreshing;
+
+  /// No description provided for @staff_default_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get staff_default_name;
+
+  /// No description provided for @staff_action_reject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get staff_action_reject;
+
+  /// No description provided for @staff_action_prepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare'**
+  String get staff_action_prepare;
+
+  /// No description provided for @staff_action_deliver.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery'**
+  String get staff_action_deliver;
+
+  /// No description provided for @staff_action_delivery_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery failed'**
+  String get staff_action_delivery_failed;
+
+  /// No description provided for @staff_action_delivery_success.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery success'**
+  String get staff_action_delivery_success;
+
+  /// No description provided for @staff_confirm_reject_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject this order?'**
+  String get staff_confirm_reject_title;
+
+  /// No description provided for @staff_confirm_delivery_failed_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark delivery as failed?'**
+  String get staff_confirm_delivery_failed_title;
+
+  /// No description provided for @staff_confirm_delivery_success_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark order as delivered?'**
+  String get staff_confirm_delivery_success_title;
+
+  /// No description provided for @staff_confirm_description.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone.'**
+  String get staff_confirm_description;
+
+  /// No description provided for @staff_status_update_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update the order status'**
+  String get staff_status_update_failed;
+
+  /// No description provided for @staff_shortage_warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t prepare: some items are short of ingredients.'**
+  String get staff_shortage_warning;
+
+  /// No description provided for @staff_missing_ingredients.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing: {ingredients}'**
+  String staff_missing_ingredients(String ingredients);
+
+  /// No description provided for @staff_not_enough_ingredients.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough ingredients'**
+  String get staff_not_enough_ingredients;
+
+  /// No description provided for @staff_item_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: {note}'**
+  String staff_item_note(String note);
+
+  /// No description provided for @staff_no_order_voucher.
+  ///
+  /// In en, this message translates to:
+  /// **'No order voucher'**
+  String get staff_no_order_voucher;
+
+  /// No description provided for @staff_no_delivery_voucher.
+  ///
+  /// In en, this message translates to:
+  /// **'No delivery voucher'**
+  String get staff_no_delivery_voucher;
+
+  /// No description provided for @staff_failure_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer cancelled this order.'**
+  String get staff_failure_cancelled;
+
+  /// No description provided for @staff_failure_rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'This order was rejected.'**
+  String get staff_failure_rejected;
+
+  /// No description provided for @staff_failure_delivery_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery of this order failed.'**
+  String get staff_failure_delivery_failed;
+
+  /// No description provided for @staff_total_discount.
+  ///
+  /// In en, this message translates to:
+  /// **'Total discount'**
+  String get staff_total_discount;
+
+  /// No description provided for @staff_refund.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get staff_refund;
+
+  /// No description provided for @staff_refund_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund required'**
+  String get staff_refund_required;
+
+  /// No description provided for @staff_refund_not_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Not required'**
+  String get staff_refund_not_required;
+
+  /// No description provided for @staff_pay_cod.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash on delivery'**
+  String get staff_pay_cod;
+
+  /// No description provided for @staff_payment_updated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get staff_payment_updated;
+
+  /// No description provided for @staff_copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get staff_copy;
+
+  /// No description provided for @staff_copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get staff_copied;
+
+  /// No description provided for @stats_pick_range.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date range'**
+  String get stats_pick_range;
+
+  /// No description provided for @stats_revenue.
+  ///
+  /// In en, this message translates to:
+  /// **'Revenue'**
+  String get stats_revenue;
+
+  /// No description provided for @stats_completed_orders.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed orders'**
+  String get stats_completed_orders;
+
+  /// No description provided for @stats_cancelled_orders.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled orders'**
+  String get stats_cancelled_orders;
+
+  /// No description provided for @stats_cancel_rate.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of finished orders'**
+  String stats_cancel_rate(int percent);
+
+  /// No description provided for @stats_items_sold.
+  ///
+  /// In en, this message translates to:
+  /// **'Items sold'**
+  String get stats_items_sold;
+
+  /// No description provided for @stats_average_order.
+  ///
+  /// In en, this message translates to:
+  /// **'Average order'**
+  String get stats_average_order;
+
+  /// No description provided for @stats_top_products.
+  ///
+  /// In en, this message translates to:
+  /// **'Top products'**
+  String get stats_top_products;
+
+  /// No description provided for @stats_best_branch.
+  ///
+  /// In en, this message translates to:
+  /// **'Best branch'**
+  String get stats_best_branch;
+
+  /// No description provided for @stats_no_orders.
+  ///
+  /// In en, this message translates to:
+  /// **'No completed or cancelled orders in this period'**
+  String get stats_no_orders;
+
+  /// No description provided for @stats_load_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load statistics'**
+  String get stats_load_failed;
+
+  /// No description provided for @filter_search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get filter_search;
+
+  /// No description provided for @filter_search_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get filter_search_name;
+
+  /// No description provided for @filter_all_tags.
+  ///
+  /// In en, this message translates to:
+  /// **'All tags'**
+  String get filter_all_tags;
+
+  /// No description provided for @filter_all_branches.
+  ///
+  /// In en, this message translates to:
+  /// **'All branches'**
+  String get filter_all_branches;
+
+  /// No description provided for @branch_load_more_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load more branches'**
+  String get branch_load_more_failed;
+
+  /// No description provided for @filter_load_more.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get filter_load_more;
+
+  /// No description provided for @inactive2.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get inactive2;
+
+  /// No description provided for @create_step_images.
+  ///
+  /// In en, this message translates to:
+  /// **'Images'**
+  String get create_step_images;
+
+  /// No description provided for @create_step_options.
+  ///
+  /// In en, this message translates to:
+  /// **'Options'**
+  String get create_step_options;
+
+  /// No description provided for @create_step_sizes.
+  ///
+  /// In en, this message translates to:
+  /// **'Sizes'**
+  String get create_step_sizes;
+
+  /// No description provided for @create_step_review.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get create_step_review;
+
+  /// No description provided for @create_submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Create product'**
+  String get create_submit;
+
+  /// No description provided for @create_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create the product'**
+  String get create_failed;
+
+  /// No description provided for @create_name_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Name is required'**
+  String get create_name_required;
+
+  /// No description provided for @create_price_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid price'**
+  String get create_price_invalid;
+
+  /// No description provided for @create_price_digits_only.
+  ///
+  /// In en, this message translates to:
+  /// **'Use digits only, without . or ,'**
+  String get create_price_digits_only;
+
+  /// No description provided for @create_additional_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 0 or a positive number'**
+  String get create_additional_invalid;
+
+  /// No description provided for @create_option_name_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Option name is required'**
+  String get create_option_name_required;
+
+  /// No description provided for @create_item_name_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Item name is required'**
+  String get create_item_name_required;
+
+  /// No description provided for @create_size_name_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Size name is required'**
+  String get create_size_name_required;
+
+  /// No description provided for @create_pick_ingredient.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an ingredient'**
+  String get create_pick_ingredient;
+
+  /// No description provided for @create_quantity_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be > 0'**
+  String get create_quantity_invalid;
+
+  /// No description provided for @create_no_options_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'No options yet. Options are optional, e.g. \"Spice level\" or \"Extra sauce\".'**
+  String get create_no_options_hint;
+
+  /// No description provided for @create_no_sizes_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'No sizes yet. Add sizes like Small, Medium, Large with an extra price and the ingredients each one uses.'**
+  String get create_no_sizes_hint;
+
+  /// No description provided for @create_no_tags.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags yet'**
+  String get create_no_tags;
+
+  /// No description provided for @create_no_ingredients.
+  ///
+  /// In en, this message translates to:
+  /// **'No ingredients to choose from yet.'**
+  String get create_no_ingredients;
+
+  /// No description provided for @create_thumbnail.
+  ///
+  /// In en, this message translates to:
+  /// **'Thumbnail'**
+  String get create_thumbnail;
+
+  /// No description provided for @create_discard_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this product?'**
+  String get create_discard_title;
+
+  /// No description provided for @create_discard_body.
+  ///
+  /// In en, this message translates to:
+  /// **'What you\'ve entered will be lost.'**
+  String get create_discard_body;
+
+  /// No description provided for @create_keep_editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get create_keep_editing;
+
+  /// No description provided for @create_discard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get create_discard;
+
+  /// No description provided for @create_remove_option_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this option?'**
+  String get create_remove_option_title;
+
+  /// No description provided for @create_remove_option_body.
+  ///
+  /// In en, this message translates to:
+  /// **'The option and its items will be removed.'**
+  String get create_remove_option_body;
+
+  /// No description provided for @create_remove_size_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this size?'**
+  String get create_remove_size_title;
+
+  /// No description provided for @create_remove_size_body.
+  ///
+  /// In en, this message translates to:
+  /// **'The size and its ingredients will be removed.'**
+  String get create_remove_size_body;
+
+  /// No description provided for @create_remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get create_remove;
+
+  /// No description provided for @create_next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get create_next;
+
+  /// No description provided for @create_pick_tags.
+  ///
+  /// In en, this message translates to:
+  /// **'Select tags'**
+  String get create_pick_tags;
+
+  /// No description provided for @create_option_items.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get create_option_items;
+
+  /// No description provided for @image_limit_skipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Image limit is {max}. Skipped: {skipped}.'**
+  String image_limit_skipped(int max, int skipped);
+
+  /// No description provided for @create_more_ingredients_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load more ingredients'**
+  String get create_more_ingredients_failed;
+
+  /// No description provided for @productUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Product updated'**
+  String get productUpdated;
+
+  /// No description provided for @tag_create_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Create tag'**
+  String get tag_create_title;
+
+  /// No description provided for @tag_update_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Update tag'**
+  String get tag_update_title;
+
+  /// No description provided for @tag_name_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter tag name...'**
+  String get tag_name_hint;
+
+  /// No description provided for @tag_name_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag name can not be empty'**
+  String get tag_name_required;
+
+  /// No description provided for @tag_create_submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get tag_create_submit;
+
+  /// No description provided for @tag_update_submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get tag_update_submit;
+
+  /// No description provided for @tag_created.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag created'**
+  String get tag_created;
+
+  /// No description provided for @tag_updated.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag updated'**
+  String get tag_updated;
+
+  /// No description provided for @tag_create_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create the tag'**
+  String get tag_create_failed;
+
+  /// No description provided for @tag_update_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update the tag'**
+  String get tag_update_failed;
+
+  /// No description provided for @edit_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the changes'**
+  String get edit_failed;
+
+  /// No description provided for @edit_discard_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard your changes?'**
+  String get edit_discard_title;
+
+  /// No description provided for @edit_discard_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes have not been saved.'**
+  String get edit_discard_body;
+
+  /// No description provided for @editProductSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit · {value}'**
+  String editProductSection(String value);
+
+  /// No description provided for @branch_create_title.
+  ///
+  /// In en, this message translates to:
+  /// **'New branch'**
+  String get branch_create_title;
+
+  /// No description provided for @branch_update_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit branch'**
+  String get branch_update_title;
+
+  /// No description provided for @branch_created.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch created'**
+  String get branch_created;
+
+  /// No description provided for @branch_updated.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch updated'**
+  String get branch_updated;
+
+  /// No description provided for @branch_save_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the branch'**
+  String get branch_save_failed;
+
+  /// No description provided for @branch_address_too_long.
+  ///
+  /// In en, this message translates to:
+  /// **'Address is over 255 characters'**
+  String get branch_address_too_long;
+
+  /// No description provided for @ingredient_create_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Create ingredient'**
+  String get ingredient_create_title;
+
+  /// No description provided for @ingredient_update_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit ingredient'**
+  String get ingredient_update_title;
+
+  /// No description provided for @ingredient_create_submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get ingredient_create_submit;
+
+  /// No description provided for @ingredient_update_submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get ingredient_update_submit;
+
+  /// No description provided for @ingredient_created.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredient created'**
+  String get ingredient_created;
+
+  /// No description provided for @ingredient_updated.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredient updated'**
+  String get ingredient_updated;
+
+  /// No description provided for @ingredient_create_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t create the ingredient'**
+  String get ingredient_create_failed;
+
+  /// No description provided for @ingredient_update_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update the ingredient'**
+  String get ingredient_update_failed;
+
+  /// No description provided for @ingredient_name_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredient name can not be empty'**
+  String get ingredient_name_required;
+
+  /// No description provided for @ingredient_name_too_long.
+  ///
+  /// In en, this message translates to:
+  /// **'Name is over 255 characters'**
+  String get ingredient_name_too_long;
+
+  /// No description provided for @ingredient_description_too_long.
+  ///
+  /// In en, this message translates to:
+  /// **'Description is over 255 characters'**
+  String get ingredient_description_too_long;
+
+  /// No description provided for @ingredient_unit_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit can not be empty'**
+  String get ingredient_unit_required;
+
+  /// No description provided for @ingredient_unit_too_long.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit is over 50 characters'**
+  String get ingredient_unit_too_long;
+
+  /// No description provided for @voucher_status_scheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get voucher_status_scheduled;
+
+  /// No description provided for @voucher_type_fixed_off_order.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed amount off order'**
+  String get voucher_type_fixed_off_order;
+
+  /// No description provided for @voucher_type_percentage_off_order.
+  ///
+  /// In en, this message translates to:
+  /// **'Percentage off order'**
+  String get voucher_type_percentage_off_order;
+
+  /// No description provided for @voucher_type_delivery_flat_under_km.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery discount by distance'**
+  String get voucher_type_delivery_flat_under_km;
+
+  /// No description provided for @voucher_target_order.
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get voucher_target_order;
+
+  /// No description provided for @voucher_target_delivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery'**
+  String get voucher_target_delivery;
+
+  /// No description provided for @voucher_name_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a voucher name'**
+  String get voucher_name_required;
+
+  /// No description provided for @voucher_text_too_long.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 255 characters or fewer'**
+  String get voucher_text_too_long;
+
+  /// No description provided for @voucher_max_claim_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the max claim'**
+  String get voucher_max_claim_required;
+
+  /// No description provided for @voucher_max_claim_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number greater than 0'**
+  String get voucher_max_claim_invalid;
+
+  /// No description provided for @voucher_dates_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Select both a start and an end date'**
+  String get voucher_dates_required;
+
+  /// No description provided for @voucher_type_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a voucher type'**
+  String get voucher_type_required;
+
+  /// No description provided for @voucher_value_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a value'**
+  String get voucher_value_required;
+
+  /// No description provided for @voucher_value_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number'**
+  String get voucher_value_invalid;
+
+  /// No description provided for @voucher_distance_range.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance must be above 0 and at most 20'**
+  String get voucher_distance_range;
+
+  /// No description provided for @voucher_discount_positive.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount must be greater than 0'**
+  String get voucher_discount_positive;
+
+  /// No description provided for @voucher_percentage_range.
+  ///
+  /// In en, this message translates to:
+  /// **'Percentage must be above 0 and at most 100'**
+  String get voucher_percentage_range;
+
+  /// No description provided for @voucher_switch_tooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn voucher on or off'**
+  String get voucher_switch_tooltip;
+
+  /// No description provided for @voucher_switched_on.
+  ///
+  /// In en, this message translates to:
+  /// **'Voucher switched on'**
+  String get voucher_switched_on;
+
+  /// No description provided for @voucher_switched_off.
+  ///
+  /// In en, this message translates to:
+  /// **'Voucher switched off'**
+  String get voucher_switched_off;
+
+  /// No description provided for @voucher_switch_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t change the voucher status'**
+  String get voucher_switch_failed;
+
+  /// No description provided for @api_error_validation_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check the information you entered'**
+  String get api_error_validation_failed;
+
+  /// No description provided for @api_error_malformed_request.
+  ///
+  /// In en, this message translates to:
+  /// **'The request couldn\'t be read'**
+  String get api_error_malformed_request;
+
+  /// No description provided for @api_error_sign_in_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in to continue'**
+  String get api_error_sign_in_required;
+
+  /// No description provided for @api_error_access_denied.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have permission to do this'**
+  String get api_error_access_denied;
+
+  /// No description provided for @api_error_endpoint_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature isn\'t available right now'**
+  String get api_error_endpoint_not_found;
+
+  /// No description provided for @api_error_method_not_allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature isn\'t available right now'**
+  String get api_error_method_not_allowed;
+
+  /// No description provided for @api_error_internal_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get api_error_internal_error;
+
+  /// No description provided for @api_error_field_required.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} is required'**
+  String api_error_field_required(Object field);
+
+  /// No description provided for @api_error_field_too_long.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} must be at most {max} characters'**
+  String api_error_field_too_long(Object field, Object max);
+
+  /// No description provided for @api_error_value_must_be_positive.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} must be greater than 0'**
+  String api_error_value_must_be_positive(Object field);
+
+  /// No description provided for @api_error_invalid_date_range.
+  ///
+  /// In en, this message translates to:
+  /// **'The start date must be before the end date'**
+  String get api_error_invalid_date_range;
+
+  /// No description provided for @api_error_date_in_past.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} must be in the future'**
+  String api_error_date_in_past(Object field);
+
+  /// No description provided for @api_error_invalid_credentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong email or password'**
+  String get api_error_invalid_credentials;
+
+  /// No description provided for @api_error_account_disabled.
+  ///
+  /// In en, this message translates to:
+  /// **'This account has been disabled'**
+  String get api_error_account_disabled;
+
+  /// No description provided for @api_error_invalid_refresh_token.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has ended. Please sign in again'**
+  String get api_error_invalid_refresh_token;
+
+  /// No description provided for @api_error_refresh_token_expired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please sign in again'**
+  String get api_error_refresh_token_expired;
+
+  /// No description provided for @api_error_email_already_exists.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is already registered'**
+  String get api_error_email_already_exists;
+
+  /// No description provided for @api_error_email_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'No account uses this email'**
+  String get api_error_email_not_found;
+
+  /// No description provided for @api_error_email_not_verified.
+  ///
+  /// In en, this message translates to:
+  /// **'This email hasn\'t been verified'**
+  String get api_error_email_not_verified;
+
+  /// No description provided for @api_error_local_credential_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'This account has no password sign-in'**
+  String get api_error_local_credential_not_found;
+
+  /// No description provided for @api_error_incorrect_old_password.
+  ///
+  /// In en, this message translates to:
+  /// **'The current password is wrong'**
+  String get api_error_incorrect_old_password;
+
+  /// No description provided for @api_error_otp_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The code is not valid'**
+  String get api_error_otp_invalid;
+
+  /// No description provided for @api_error_otp_expired.
+  ///
+  /// In en, this message translates to:
+  /// **'The code has expired'**
+  String get api_error_otp_expired;
+
+  /// No description provided for @api_error_user_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'Account not found'**
+  String get api_error_user_not_found;
+
+  /// No description provided for @api_error_staff_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff member not found'**
+  String get api_error_staff_not_found;
+
+  /// No description provided for @api_error_address_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'Address not found'**
+  String get api_error_address_not_found;
+
+  /// No description provided for @api_error_branch_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch not found'**
+  String get api_error_branch_not_found;
+
+  /// No description provided for @api_error_ingredient_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredient not found'**
+  String get api_error_ingredient_not_found;
+
+  /// No description provided for @api_error_product_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'Product not found'**
+  String get api_error_product_not_found;
+
+  /// No description provided for @api_error_tag_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag not found'**
+  String get api_error_tag_not_found;
+
+  /// No description provided for @api_error_order_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'Order not found'**
+  String get api_error_order_not_found;
+
+  /// No description provided for @api_error_order_item_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'Some items in this order weren\'t found'**
+  String get api_error_order_item_not_found;
+
+  /// No description provided for @api_error_complaint_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'Complaint not found'**
+  String get api_error_complaint_not_found;
+
+  /// No description provided for @api_error_upload_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'The uploaded file wasn\'t found'**
+  String get api_error_upload_not_found;
+
+  /// No description provided for @api_error_voucher_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'Voucher not found'**
+  String get api_error_voucher_not_found;
+
+  /// No description provided for @api_error_ingredient_already_exists.
+  ///
+  /// In en, this message translates to:
+  /// **'This ingredient already exists'**
+  String get api_error_ingredient_already_exists;
+
+  /// No description provided for @api_error_insufficient_stock.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough ingredient in stock'**
+  String get api_error_insufficient_stock;
+
+  /// No description provided for @api_error_tag_already_exists.
+  ///
+  /// In en, this message translates to:
+  /// **'This tag already exists'**
+  String get api_error_tag_already_exists;
+
+  /// No description provided for @api_error_excluded_branches_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the branches that don\'t have this item'**
+  String get api_error_excluded_branches_required;
+
+  /// No description provided for @api_error_date_range_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose both a start and an end date'**
+  String get api_error_date_range_required;
+
+  /// No description provided for @api_error_order_not_ready.
+  ///
+  /// In en, this message translates to:
+  /// **'This order can\'t be placed yet. Please check it again'**
+  String get api_error_order_not_ready;
+
+  /// No description provided for @api_error_order_cannot_be_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'This order can no longer be cancelled'**
+  String get api_error_order_cannot_be_cancelled;
+
+  /// No description provided for @api_error_order_status_change_not_allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'The order can\'t be moved to this status'**
+  String get api_error_order_status_change_not_allowed;
+
+  /// No description provided for @api_error_order_not_paid.
+  ///
+  /// In en, this message translates to:
+  /// **'This order hasn\'t been paid yet'**
+  String get api_error_order_not_paid;
+
+  /// No description provided for @api_error_complaint_window_closed.
+  ///
+  /// In en, this message translates to:
+  /// **'Complaints can only be made within 24 hours of ordering'**
+  String get api_error_complaint_window_closed;
+
+  /// No description provided for @api_error_review_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no review to post'**
+  String get api_error_review_empty;
+
+  /// No description provided for @api_error_review_duplicate_item.
+  ///
+  /// In en, this message translates to:
+  /// **'An item was reviewed more than once'**
+  String get api_error_review_duplicate_item;
+
+  /// No description provided for @api_error_review_rating_out_of_range.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating must be from {min} to {max}'**
+  String api_error_review_rating_out_of_range(Object max, Object min);
+
+  /// No description provided for @api_error_review_order_not_completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Only completed orders can be reviewed'**
+  String get api_error_review_order_not_completed;
+
+  /// No description provided for @api_error_review_already_posted.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already reviewed some of these items'**
+  String get api_error_review_already_posted;
+
+  /// No description provided for @api_error_unsupported_image_type.
+  ///
+  /// In en, this message translates to:
+  /// **'{fileName} isn\'t a supported image type'**
+  String api_error_unsupported_image_type(Object fileName);
+
+  /// No description provided for @api_error_file_too_large.
+  ///
+  /// In en, this message translates to:
+  /// **'{fileName} is larger than {maxMb} MB'**
+  String api_error_file_too_large(Object fileName, Object maxMb);
+
+  /// No description provided for @api_error_upload_not_owned.
+  ///
+  /// In en, this message translates to:
+  /// **'This upload belongs to someone else'**
+  String get api_error_upload_not_owned;
+
+  /// No description provided for @api_error_nothing_to_update.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to update'**
+  String get api_error_nothing_to_update;
+
+  /// No description provided for @api_error_invalid_status.
+  ///
+  /// In en, this message translates to:
+  /// **'This status isn\'t valid'**
+  String get api_error_invalid_status;
+
+  /// No description provided for @api_error_voucher_code_already_exists.
+  ///
+  /// In en, this message translates to:
+  /// **'This voucher code already exists'**
+  String get api_error_voucher_code_already_exists;
+
+  /// No description provided for @api_error_voucher_already_claimed.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have this voucher'**
+  String get api_error_voucher_already_claimed;
+
+  /// No description provided for @api_error_voucher_claim_limit_reached.
+  ///
+  /// In en, this message translates to:
+  /// **'This voucher has been fully claimed'**
+  String get api_error_voucher_claim_limit_reached;
+
+  /// No description provided for @api_error_voucher_expired.
+  ///
+  /// In en, this message translates to:
+  /// **'This voucher has expired'**
+  String get api_error_voucher_expired;
+
+  /// No description provided for @api_error_voucher_inactive.
+  ///
+  /// In en, this message translates to:
+  /// **'This voucher isn\'t active'**
+  String get api_error_voucher_inactive;
+
+  /// No description provided for @api_error_voucher_not_owned.
+  ///
+  /// In en, this message translates to:
+  /// **'This voucher isn\'t yours'**
+  String get api_error_voucher_not_owned;
+
+  /// No description provided for @api_error_voucher_not_usable.
+  ///
+  /// In en, this message translates to:
+  /// **'This voucher can\'t be used'**
+  String get api_error_voucher_not_usable;
+
+  /// No description provided for @api_error_unsupported_voucher_type.
+  ///
+  /// In en, this message translates to:
+  /// **'This voucher type isn\'t supported'**
+  String get api_error_unsupported_voucher_type;
+
+  /// No description provided for @api_error_voucher_target_mismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The target doesn\'t match the voucher type'**
+  String get api_error_voucher_target_mismatch;
+
+  /// No description provided for @api_error_invalid_voucher_params.
+  ///
+  /// In en, this message translates to:
+  /// **'The voucher settings aren\'t valid'**
+  String get api_error_invalid_voucher_params;
+
+  /// No description provided for @api_field_email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get api_field_email;
+
+  /// No description provided for @api_field_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get api_field_password;
+
+  /// No description provided for @api_field_oldPass.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get api_field_oldPass;
+
+  /// No description provided for @api_field_newPass.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get api_field_newPass;
+
+  /// No description provided for @api_field_displayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get api_field_displayName;
+
+  /// No description provided for @api_field_phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get api_field_phone;
+
+  /// No description provided for @api_field_gender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get api_field_gender;
+
+  /// No description provided for @api_field_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get api_field_name;
+
+  /// No description provided for @api_field_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get api_field_description;
+
+  /// No description provided for @api_field_address.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get api_field_address;
+
+  /// No description provided for @api_field_longitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Longitude'**
+  String get api_field_longitude;
+
+  /// No description provided for @api_field_latitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude'**
+  String get api_field_latitude;
+
+  /// No description provided for @api_field_unit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get api_field_unit;
+
+  /// No description provided for @api_field_quantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get api_field_quantity;
+
+  /// No description provided for @api_field_amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get api_field_amount;
+
+  /// No description provided for @api_field_unitPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get api_field_unitPrice;
+
+  /// No description provided for @api_field_tagIds.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get api_field_tagIds;
+
+  /// No description provided for @api_field_images.
+  ///
+  /// In en, this message translates to:
+  /// **'Images'**
+  String get api_field_images;
+
+  /// No description provided for @api_field_code.
+  ///
+  /// In en, this message translates to:
+  /// **'Voucher code'**
+  String get api_field_code;
+
+  /// No description provided for @api_field_voucherName.
+  ///
+  /// In en, this message translates to:
+  /// **'Voucher name'**
+  String get api_field_voucherName;
+
+  /// No description provided for @api_field_maxClaim.
+  ///
+  /// In en, this message translates to:
+  /// **'Max claim'**
+  String get api_field_maxClaim;
+
+  /// No description provided for @api_field_startAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get api_field_startAt;
+
+  /// No description provided for @api_field_endAt.
+  ///
+  /// In en, this message translates to:
+  /// **'End date'**
+  String get api_field_endAt;
+
+  /// No description provided for @api_field_comment.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment'**
+  String get api_field_comment;
+
+  /// No description provided for @api_field_orderItemId.
+  ///
+  /// In en, this message translates to:
+  /// **'Order item'**
+  String get api_field_orderItemId;
+
+  /// No description provided for @api_field_fromLastDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of days'**
+  String get api_field_fromLastDays;
+
+  /// No description provided for @api_error_network.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t reach the server. Check your connection'**
+  String get api_error_network;
+
+  /// No description provided for @api_field_unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'This field'**
+  String get api_field_unknown;
+
+  /// No description provided for @api_rule_required.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} is required'**
+  String api_rule_required(Object field);
+
+  /// No description provided for @api_rule_email.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get api_rule_email;
+
+  /// No description provided for @api_rule_size.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} must be {min} to {max} characters'**
+  String api_rule_size(Object field, Object max, Object min);
+
+  /// No description provided for @api_rule_max_length.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} must be at most {max} characters'**
+  String api_rule_max_length(Object field, Object max);
+
+  /// No description provided for @api_rule_min.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} must be at least {value}'**
+  String api_rule_min(Object field, Object value);
+
+  /// No description provided for @api_rule_max.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} must be at most {value}'**
+  String api_rule_max(Object field, Object value);
+
+  /// No description provided for @api_rule_positive.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} must be greater than 0'**
+  String api_rule_positive(Object field);
+
+  /// No description provided for @api_rule_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} isn\'t valid'**
+  String api_rule_invalid(Object field);
+
+  /// No description provided for @voucher_other_order_selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Another order voucher is selected'**
+  String get voucher_other_order_selected;
+
+  /// No description provided for @voucher_other_delivery_selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Another delivery voucher is selected'**
+  String get voucher_other_delivery_selected;
 }
 
 class _AppLocalizationsDelegate

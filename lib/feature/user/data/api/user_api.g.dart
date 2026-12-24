@@ -215,11 +215,19 @@ class _UserApi implements UserApi {
   @override
   Future<ApiResponse<PageResponse<StaffInfo>>> getStaff(
     String? status,
+    String? branchId,
+    String? name,
     int page,
     int size,
   ) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'page': page, r'size': size};
+    final queryParameters = <String, dynamic>{
+      r'status': status,
+      r'branchId': branchId,
+      r'name': name,
+      r'page': page,
+      r'size': size,
+    };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;

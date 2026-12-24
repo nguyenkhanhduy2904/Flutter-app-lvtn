@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:restaurant_app_fe/feature/auth/presentation/vm/auth_view_model.dart';
+import 'package:restaurant_app_fe/feature/statistic/presentation/view_page/statistic_dashboard.dart';
 import 'package:restaurant_app_fe/l10n/app_localizations.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_app_bar.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_avatar.dart';
@@ -30,6 +31,7 @@ class _AdminHomepageState extends ConsumerState<AdminHomepage> {
           icon: Icon(Icons.menu),
         ),
       ),
+      body: const StatisticDashboard(),
     );
   }
 

@@ -7,14 +7,39 @@ class AppTable<T> extends StatelessWidget {
   final List<T> items;
   final List<AppTableColumn<T>> columns;
 
-  const AppTable({super.key, required this.items, required this.columns});
+  // Optional background color for a whole row, to draw attention to an item.
+  // Return null (or leave unset) to keep the default row style.
+  final Color? Function(T item)? rowColor;
+
+  const AppTable({
+    super.key,
+    required this.items,
+    required this.columns,
+    this.rowColor,
+  });
 
   @override
   Widget build(BuildContext context) {
     if (items.isEmpty) {
       return Center(child: Text(context.l10n.noDataAvailable));
     }
+    final borderColor = ShadTheme.of(context).colorScheme.border;
+
     return ShadTable.list(
+      // null falls back to ShadTable's own row decoration
+      rowSpanBackgroundDecoration: (index) {
+        if (rowColor == null || index == 0) return null; // row 0 is the header
+        final color = rowColor!(items[index - 1]);
+        if (color == null) return null;
+        return TableSpanDecoration(
+          color: color,
+          border: TableSpanBorder(
+            trailing: index == items.length
+                ? BorderSide.none
+                : BorderSide(color: borderColor),
+          ),
+        );
+      },
       columnSpanExtent: (index) {
         final width = columns[index].width;
         return FixedTableSpanExtent(width ?? 100);

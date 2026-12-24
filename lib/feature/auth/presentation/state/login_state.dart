@@ -9,7 +9,7 @@ part 'login_state.g.dart';
 abstract class LoginState with _$LoginState {
   const factory LoginState({
     @Default(false) bool isLoading,
-    String? errorMessage,
+    Object? errorMessage,
     // AuthResponse? response,
   }) = _LoginState;
 

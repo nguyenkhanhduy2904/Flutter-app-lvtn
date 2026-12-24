@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$UpdateBranchRequest {
 
- String? get name; String? get address; double? get longitude; double? get latitude; bool? get haveEveryProduct; Set<String>? get excludedProductIds; BranchStatus? get status;
+ String? get name; String? get address; double? get longitude; double? get latitude; BranchStatus? get status;
 /// Create a copy of UpdateBranchRequest
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $UpdateBranchRequestCopyWith<UpdateBranchRequest> get copyWith => _$UpdateBranch
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateBranchRequest&&(identical(other.name, name) || other.name == name)&&(identical(other.address, address) || other.address == address)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.haveEveryProduct, haveEveryProduct) || other.haveEveryProduct == haveEveryProduct)&&const DeepCollectionEquality().equals(other.excludedProductIds, excludedProductIds)&&(identical(other.status, status) || other.status == status));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateBranchRequest&&(identical(other.name, name) || other.name == name)&&(identical(other.address, address) || other.address == address)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.status, status) || other.status == status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,address,longitude,latitude,haveEveryProduct,const DeepCollectionEquality().hash(excludedProductIds),status);
+int get hashCode => Object.hash(runtimeType,name,address,longitude,latitude,status);
 
 @override
 String toString() {
-  return 'UpdateBranchRequest(name: $name, address: $address, longitude: $longitude, latitude: $latitude, haveEveryProduct: $haveEveryProduct, excludedProductIds: $excludedProductIds, status: $status)';
+  return 'UpdateBranchRequest(name: $name, address: $address, longitude: $longitude, latitude: $latitude, status: $status)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $UpdateBranchRequestCopyWith<$Res>  {
   factory $UpdateBranchRequestCopyWith(UpdateBranchRequest value, $Res Function(UpdateBranchRequest) _then) = _$UpdateBranchRequestCopyWithImpl;
 @useResult
 $Res call({
- String? name, String? address, double? longitude, double? latitude, bool? haveEveryProduct, Set<String>? excludedProductIds, BranchStatus? status
+ String? name, String? address, double? longitude, double? latitude, BranchStatus? status
 });
 
 
@@ -65,15 +65,13 @@ class _$UpdateBranchRequestCopyWithImpl<$Res>
 
 /// Create a copy of UpdateBranchRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = freezed,Object? address = freezed,Object? longitude = freezed,Object? latitude = freezed,Object? haveEveryProduct = freezed,Object? excludedProductIds = freezed,Object? status = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = freezed,Object? address = freezed,Object? longitude = freezed,Object? latitude = freezed,Object? status = freezed,}) {
   return _then(_self.copyWith(
 name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String?,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
 as String?,longitude: freezed == longitude ? _self.longitude : longitude // ignore: cast_nullable_to_non_nullable
 as double?,latitude: freezed == latitude ? _self.latitude : latitude // ignore: cast_nullable_to_non_nullable
-as double?,haveEveryProduct: freezed == haveEveryProduct ? _self.haveEveryProduct : haveEveryProduct // ignore: cast_nullable_to_non_nullable
-as bool?,excludedProductIds: freezed == excludedProductIds ? _self.excludedProductIds : excludedProductIds // ignore: cast_nullable_to_non_nullable
-as Set<String>?,status: freezed == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as double?,status: freezed == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as BranchStatus?,
   ));
 }
@@ -159,10 +157,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? name,  String? address,  double? longitude,  double? latitude,  bool? haveEveryProduct,  Set<String>? excludedProductIds,  BranchStatus? status)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? name,  String? address,  double? longitude,  double? latitude,  BranchStatus? status)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UpdateBranchRequest() when $default != null:
-return $default(_that.name,_that.address,_that.longitude,_that.latitude,_that.haveEveryProduct,_that.excludedProductIds,_that.status);case _:
+return $default(_that.name,_that.address,_that.longitude,_that.latitude,_that.status);case _:
   return orElse();
 
 }
@@ -180,10 +178,10 @@ return $default(_that.name,_that.address,_that.longitude,_that.latitude,_that.ha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? name,  String? address,  double? longitude,  double? latitude,  bool? haveEveryProduct,  Set<String>? excludedProductIds,  BranchStatus? status)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? name,  String? address,  double? longitude,  double? latitude,  BranchStatus? status)  $default,) {final _that = this;
 switch (_that) {
 case _UpdateBranchRequest():
-return $default(_that.name,_that.address,_that.longitude,_that.latitude,_that.haveEveryProduct,_that.excludedProductIds,_that.status);case _:
+return $default(_that.name,_that.address,_that.longitude,_that.latitude,_that.status);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -200,10 +198,10 @@ return $default(_that.name,_that.address,_that.longitude,_that.latitude,_that.ha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? name,  String? address,  double? longitude,  double? latitude,  bool? haveEveryProduct,  Set<String>? excludedProductIds,  BranchStatus? status)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? name,  String? address,  double? longitude,  double? latitude,  BranchStatus? status)?  $default,) {final _that = this;
 switch (_that) {
 case _UpdateBranchRequest() when $default != null:
-return $default(_that.name,_that.address,_that.longitude,_that.latitude,_that.haveEveryProduct,_that.excludedProductIds,_that.status);case _:
+return $default(_that.name,_that.address,_that.longitude,_that.latitude,_that.status);case _:
   return null;
 
 }
@@ -215,23 +213,13 @@ return $default(_that.name,_that.address,_that.longitude,_that.latitude,_that.ha
 @JsonSerializable()
 
 class _UpdateBranchRequest implements UpdateBranchRequest {
-  const _UpdateBranchRequest({this.name, this.address, this.longitude, this.latitude, this.haveEveryProduct, final  Set<String>? excludedProductIds, this.status}): _excludedProductIds = excludedProductIds;
+  const _UpdateBranchRequest({this.name, this.address, this.longitude, this.latitude, this.status});
   factory _UpdateBranchRequest.fromJson(Map<String, dynamic> json) => _$UpdateBranchRequestFromJson(json);
 
 @override final  String? name;
 @override final  String? address;
 @override final  double? longitude;
 @override final  double? latitude;
-@override final  bool? haveEveryProduct;
- final  Set<String>? _excludedProductIds;
-@override Set<String>? get excludedProductIds {
-  final value = _excludedProductIds;
-  if (value == null) return null;
-  if (_excludedProductIds is EqualUnmodifiableSetView) return _excludedProductIds;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableSetView(value);
-}
-
 @override final  BranchStatus? status;
 
 /// Create a copy of UpdateBranchRequest
@@ -247,16 +235,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UpdateBranchRequest&&(identical(other.name, name) || other.name == name)&&(identical(other.address, address) || other.address == address)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.haveEveryProduct, haveEveryProduct) || other.haveEveryProduct == haveEveryProduct)&&const DeepCollectionEquality().equals(other._excludedProductIds, _excludedProductIds)&&(identical(other.status, status) || other.status == status));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UpdateBranchRequest&&(identical(other.name, name) || other.name == name)&&(identical(other.address, address) || other.address == address)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.status, status) || other.status == status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,address,longitude,latitude,haveEveryProduct,const DeepCollectionEquality().hash(_excludedProductIds),status);
+int get hashCode => Object.hash(runtimeType,name,address,longitude,latitude,status);
 
 @override
 String toString() {
-  return 'UpdateBranchRequest(name: $name, address: $address, longitude: $longitude, latitude: $latitude, haveEveryProduct: $haveEveryProduct, excludedProductIds: $excludedProductIds, status: $status)';
+  return 'UpdateBranchRequest(name: $name, address: $address, longitude: $longitude, latitude: $latitude, status: $status)';
 }
 
 
@@ -267,7 +255,7 @@ abstract mixin class _$UpdateBranchRequestCopyWith<$Res> implements $UpdateBranc
   factory _$UpdateBranchRequestCopyWith(_UpdateBranchRequest value, $Res Function(_UpdateBranchRequest) _then) = __$UpdateBranchRequestCopyWithImpl;
 @override @useResult
 $Res call({
- String? name, String? address, double? longitude, double? latitude, bool? haveEveryProduct, Set<String>? excludedProductIds, BranchStatus? status
+ String? name, String? address, double? longitude, double? latitude, BranchStatus? status
 });
 
 
@@ -284,15 +272,13 @@ class __$UpdateBranchRequestCopyWithImpl<$Res>
 
 /// Create a copy of UpdateBranchRequest
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = freezed,Object? address = freezed,Object? longitude = freezed,Object? latitude = freezed,Object? haveEveryProduct = freezed,Object? excludedProductIds = freezed,Object? status = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = freezed,Object? address = freezed,Object? longitude = freezed,Object? latitude = freezed,Object? status = freezed,}) {
   return _then(_UpdateBranchRequest(
 name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String?,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
 as String?,longitude: freezed == longitude ? _self.longitude : longitude // ignore: cast_nullable_to_non_nullable
 as double?,latitude: freezed == latitude ? _self.latitude : latitude // ignore: cast_nullable_to_non_nullable
-as double?,haveEveryProduct: freezed == haveEveryProduct ? _self.haveEveryProduct : haveEveryProduct // ignore: cast_nullable_to_non_nullable
-as bool?,excludedProductIds: freezed == excludedProductIds ? _self._excludedProductIds : excludedProductIds // ignore: cast_nullable_to_non_nullable
-as Set<String>?,status: freezed == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as double?,status: freezed == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as BranchStatus?,
   ));
 }

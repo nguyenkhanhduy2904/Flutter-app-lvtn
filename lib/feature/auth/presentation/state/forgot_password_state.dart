@@ -10,6 +10,6 @@ abstract class ForgotPasswordState with _$ForgotPasswordState {
 
     /// The address the code was emailed to; null while asking for it.
     String? sentTo,
-    String? error,
+    Object? error,
   }) = _ForgotPasswordState;
 }

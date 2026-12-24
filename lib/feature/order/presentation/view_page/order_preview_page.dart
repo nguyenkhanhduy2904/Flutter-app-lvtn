@@ -98,6 +98,32 @@ class _OrderPreviewPageState extends ConsumerState<OrderPreviewPage> {
     return false;
   }
 
+  void _refreshAfterOrder() {
+    ref.read(orderHistoryViewModelProvider.notifier).getOrders();
+    final vouchers = ref.read(myVoucherListViewModelProvider);
+    ref
+        .read(myVoucherListViewModelProvider.notifier)
+        .getMyVouchers(vouchers.status);
+  }
+
+  /// The order already exists, so however the payment page is closed, show the
+  /// order: its page loads the real payment status from the server.
+  Future<void> _payOnline(String paymentUrl, String orderId) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => VnPayWebViewPage(paymentUrl: paymentUrl),
+      ),
+    );
+    if (!mounted) return;
+
+    _refreshAfterOrder();
+
+    // home goes underneath, so Back from the order returns there
+    final router = GoRouter.of(context);
+    router.go('/customer-home');
+    router.push('/order/$orderId');
+  }
+
   @override
   Widget build(BuildContext context) {
     ref.listen(orderPreviewViewModelProvider, (previous, next) {
@@ -117,11 +143,7 @@ class _OrderPreviewPageState extends ConsumerState<OrderPreviewPage> {
         ref.read(cartViewModelProvider.notifier).clear();
 
         if (response.vnpayUrl != null) {
-          Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (_) => VnPayWebViewPage(paymentUrl: response.vnpayUrl!),
-            ),
-          );
+          _payOnline(response.vnpayUrl!, response.orderId);
           return;
         }
 
@@ -130,11 +152,7 @@ class _OrderPreviewPageState extends ConsumerState<OrderPreviewPage> {
           context,
           title: context.l10n.createOrderSuccessOrder(response.orderId),
         );
-        ref.read(orderHistoryViewModelProvider.notifier).getOrders();
-        final vouchers = ref.read(myVoucherListViewModelProvider);
-        ref
-            .read(myVoucherListViewModelProvider.notifier)
-            .getMyVouchers(vouchers.status);
+        _refreshAfterOrder();
 
         context.go("/customer-home");
       }

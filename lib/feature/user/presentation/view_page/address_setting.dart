@@ -1,3 +1,4 @@
+import 'package:restaurant_app_fe/share/api_error_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:restaurant_app_fe/feature/address/presentation/widget/address_auto_complete_search.dart';
@@ -30,7 +31,10 @@ class _AddressSettingState extends ConsumerState<AddressSetting> {
     // show an error toast when add/remove fails
     ref.listen(addressSettingViewModelProvider, (prev, next) {
       if (next.status == AddressSettingStatus.failure) {
-        AppToast.error(context, title: next.errorMessage ?? '');
+        AppToast.error(
+          context,
+          title: apiErrorText(context.l10n, next.errorMessage),
+        );
       }
     });
 

@@ -21,6 +21,7 @@ class AppInputField extends StatelessWidget {
     this.inputFormatters,
     this.errorText,
     this.onSubmitted,
+    this.textInputAction,
   });
 
   final String? id;
@@ -38,6 +39,7 @@ class AppInputField extends StatelessWidget {
   final ValueChanged<String>? onChanged;
   final List<TextInputFormatter>? inputFormatters;
   final ValueChanged<String>? onSubmitted;
+  final TextInputAction? textInputAction;
 
   /// Shown as the field's error whatever [validator] says.
   final String? errorText;
@@ -61,6 +63,7 @@ class AppInputField extends StatelessWidget {
       inputFormatters: inputFormatters,
       forceErrorText: errorText,
       onSubmitted: onSubmitted,
+      textInputAction: textInputAction,
     );
   }
 }

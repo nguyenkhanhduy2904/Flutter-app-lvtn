@@ -116,12 +116,6 @@ class _HomePageState extends ConsumerState<HomePage> {
               },
               child: Text("Go to voucher create ->"),
             ),
-            TextButton(
-              onPressed: () {
-                context.push('/managing-branch-order');
-              },
-              child: Text("Go to managing branch order ->"),
-            ),
             
 
           ],

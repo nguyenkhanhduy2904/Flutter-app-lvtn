@@ -48,13 +48,17 @@ class ChooseVoucherViewModel extends Notifier<ChooseVoucherListState> {
 
     // cheap client-side hints; the server stays the real check
     if (v.endAt.isBefore(now)) {
-      return PickableVoucher(voucher: v, isPickable: false, reason: "Expired");
+      return PickableVoucher(
+        voucher: v,
+        isPickable: false,
+        reason: PickableVoucherReason.expired,
+      );
     }
     if (v.startAt.isAfter(now)) {
       return PickableVoucher(
         voucher: v,
         isPickable: false,
-        reason: "Not active yet",
+        reason: PickableVoucherReason.notStarted,
       );
     }
 

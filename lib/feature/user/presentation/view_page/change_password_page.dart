@@ -1,3 +1,4 @@
+import 'package:restaurant_app_fe/share/api_error_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -113,6 +114,11 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
     return null;
   }
 
+  String? _errorText() {
+    final error = ref.read(changePasswordViewModelProvider).error;
+    return error == null ? null : apiErrorText(context.l10n, error);
+  }
+
   Future<void> _submit() async {
     if (!_formKey.currentState!.saveAndValidate()) return;
 
@@ -131,7 +137,7 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
       AppToast.error(
         context,
         title: context.l10n.password_change_failed,
-        description: ref.read(changePasswordViewModelProvider).error,
+        description: _errorText(),
       );
       return;
     }

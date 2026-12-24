@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:restaurant_app_fe/core/network/interceptor_dio_provider.dart';
 import 'package:restaurant_app_fe/core/network/plain_dio_provider.dart';
 import 'package:restaurant_app_fe/core/storage/token_storage.dart';
 import 'package:restaurant_app_fe/feature/auth/data/api/auth_api.dart';
@@ -15,6 +16,16 @@ import 'package:restaurant_app_fe/share/api_response.dart';
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   return AuthRepository(
     AuthApi(ref.watch(plainDioProvider)),
+    ref.watch(tokenStorageProvider),
+  );
+});
+
+// For creating staff accounts, which needs the signed-in admin's token.
+// Separate from authRepositoryProvider because the interceptor depends on that
+// one to refresh tokens.
+final staffAccountRepositoryProvider = Provider<AuthRepository>((ref) {
+  return AuthRepository(
+    AuthApi(ref.watch(interceptorDioProvider)),
     ref.watch(tokenStorageProvider),
   );
 });

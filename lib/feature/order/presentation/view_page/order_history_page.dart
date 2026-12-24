@@ -12,6 +12,7 @@ import 'package:restaurant_app_fe/share/converter/currency_formatter.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_app_bar.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_back_button.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_button.dart';
+import 'package:restaurant_app_fe/share/ui/new_component/app_fit_tabs.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_paginate.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_separator.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_toast.dart';
@@ -113,34 +114,25 @@ class _OrderHistoryPageState extends ConsumerState<OrderHistoryPage> {
     final state = ref.watch(orderHistoryViewModelProvider);
     ref.listen(orderHistoryViewModelProvider, _onStateChanged);
 
-    // Shown even for a single page (both buttons disabled), but not while
-    // there is nothing to page: first load, or a failed first load.
-    final showPaginate =
-        state.orderResponses.isNotEmpty ||
-        state.loadStatus == OrderHistoryInitialLoadStatus.success;
-
     return Scaffold(
-      appBar: AppAppBar(
-        title: context.l10n.orderHistory,
-       
-      ),
+      appBar: AppAppBar(title: context.l10n.orderHistory),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _FilterTabs(value: _filter, onChanged: _selectFilter),
           Expanded(child: _buildBody(state)),
-          if (showPaginate)
-            SafeArea(
-              top: false,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                child: AppPaginate(
-                  currentPage: state.currentPage < 1 ? 1 : state.currentPage,
-                  totalPage: state.totalPage < 1 ? 1 : state.totalPage,
-                  onPageChanged: _goToPage,
-                ),
+          // always shown; both buttons disabled while there is one page or none
+          SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: AppPaginate(
+                currentPage: state.currentPage < 1 ? 1 : state.currentPage,
+                totalPage: state.totalPage < 1 ? 1 : state.totalPage,
+                onPageChanged: _goToPage,
               ),
             ),
+          ),
         ],
       ),
     );
@@ -207,64 +199,15 @@ class _FilterTabs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final labels = {
-      OrderFilter.ongoing: l10n.orders_ongoing,
-      OrderFilter.completed: l10n.orders_completed,
-      OrderFilter.failed: l10n.orders_failed,
-    };
 
-    final theme = ShadTheme.of(context);
-    // same defaults ShadTab uses when it lays out its label
-    final labelStyle = theme.tabsTheme.tabTextStyle ?? theme.textTheme.small;
-    final tabPadding =
-        (theme.tabsTheme.tabPadding ??
-                const EdgeInsets.symmetric(horizontal: 12, vertical: 6))
-            .resolve(Directionality.of(context))
-            .horizontal;
-    final textScaler = MediaQuery.textScalerOf(context);
-
-    double labelWidth(String text) {
-      final painter = TextPainter(
-        text: TextSpan(text: text, style: labelStyle),
-        textDirection: Directionality.of(context),
-        textScaler: textScaler,
-        maxLines: 1,
-      )..layout();
-      final width = painter.width;
-      painter.dispose();
-      return width;
-    }
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          // Non-scrollable tabs split the width equally. If the longest
-          // label needs more than its share (narrow phone, Vietnamese, large
-          // text scale), let the tabs size to their labels and scroll instead
-          // of clipping.
-          final slot = constraints.maxWidth / OrderFilter.values.length;
-          final needed =
-              labels.values.map(labelWidth).reduce((a, b) => a > b ? a : b) +
-              tabPadding +
-              2; // rounding slack
-          final fits = needed <= slot;
-
-          return ShadTabs<OrderFilter>(
-            value: value,
-            onChanged: onChanged,
-            gap: 0,
-            scrollable: !fits,
-            tabs: [
-              for (final f in OrderFilter.values)
-                ShadTab<OrderFilter>(
-                  value: f,
-                  child: Text(labels[f]!, maxLines: 1, softWrap: false),
-                ),
-            ],
-          );
-        },
-      ),
+    return AppFitTabs<OrderFilter>(
+      value: value,
+      onChanged: onChanged,
+      labels: {
+        OrderFilter.ongoing: l10n.orders_ongoing,
+        OrderFilter.completed: l10n.orders_completed,
+        OrderFilter.failed: l10n.orders_failed,
+      },
     );
   }
 }

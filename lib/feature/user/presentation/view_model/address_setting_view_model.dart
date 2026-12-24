@@ -55,7 +55,7 @@ class AddressSettingViewModel extends Notifier<AddressSettingState> {
     } catch (error, stackTrace) {
       state = state.copyWith(
         status: AddressSettingStatus.failure,
-        errorMessage: error.toString(),
+        errorMessage: error,
       );
       debugPrint('Error type: ${error.runtimeType}');
       debugPrint('Error: $error');

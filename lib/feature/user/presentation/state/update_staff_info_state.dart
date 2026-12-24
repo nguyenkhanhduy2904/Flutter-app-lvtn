@@ -15,7 +15,7 @@ abstract class UpdateStaffInfoState with _$UpdateStaffInfoState {
     @Default(BranchListLoadStatus.initial)
     BranchListLoadStatus branchListLoadStatus,
     @Default([]) List<BranchInfoResponse> branches,
-    String? errorMessage,
+    Object? errorMessage,
     StaffInfo? response,
   }) = _UpdateStaffInfoState;
 

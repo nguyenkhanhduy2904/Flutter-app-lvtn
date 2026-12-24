@@ -56,12 +56,14 @@ class _BranchApi implements BranchApi {
   @override
   Future<ApiResponse<PageResponse<BranchInfoResponse>>> getBranchList(
     String? status,
+    String? name,
     int page,
     int size,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'status': status,
+      r'name': name,
       r'page': page,
       r'size': size,
     };

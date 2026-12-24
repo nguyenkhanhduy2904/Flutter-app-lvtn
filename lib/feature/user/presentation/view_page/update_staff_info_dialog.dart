@@ -1,55 +1,64 @@
+import 'package:restaurant_app_fe/share/api_error_text.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:restaurant_app_fe/feature/user/data/dto/staff_info.dart';
 import 'package:restaurant_app_fe/feature/user/presentation/state/update_staff_info_state.dart';
 import 'package:restaurant_app_fe/feature/user/presentation/view_model/staff_update_info_view_model.dart';
-import 'package:restaurant_app_fe/l10n/app_localizations.dart';
+import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 import 'package:restaurant_app_fe/share/ui/component/app_toast.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_button.dart';
-import 'package:restaurant_app_fe/share/ui/new_component/app_input_field.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_select_option.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_single_select.dart';
+import 'package:restaurant_app_fe/share/ui/new_component/specialize/branch_select.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
-import 'package:go_router/go_router.dart';
 
 class UpdateStaffInfoDialog extends ConsumerStatefulWidget {
   const UpdateStaffInfoDialog({super.key, required this.staffInfo});
   final StaffInfo staffInfo;
   @override
-  ConsumerState<ConsumerStatefulWidget> createState() =>
+  ConsumerState<UpdateStaffInfoDialog> createState() =>
       _UpdateStaffInfoDialogState();
 }
 
 class _UpdateStaffInfoDialogState extends ConsumerState<UpdateStaffInfoDialog> {
-  AppLocalizations get l10n => AppLocalizations.of(context)!;
   static const _statuses = ['ACTIVE', 'INACTIVE'];
 
-  String? _currentStatus;
-  String? _currentBranchId;
+  // start from what the staff member has now
+  late String? _currentStatus = widget.staffInfo.info.status;
+  late String? _currentBranchId = widget.staffInfo.branch.id;
 
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-    Future.microtask(() {
-      ref.read(staffUpdateInfoViewModelProvider.notifier).loadBranches();
-    });
+  bool get _statusChanged =>
+      _currentStatus != null && _currentStatus != widget.staffInfo.info.status;
+
+  bool get _branchChanged =>
+      _currentBranchId != null &&
+      _currentBranchId != widget.staffInfo.branch.id;
+
+  void _submit() {
+    // only what changed is sent
+    ref
+        .read(staffUpdateInfoViewModelProvider.notifier)
+        .updateStaff(
+          id: widget.staffInfo.info.id,
+          status: _statusChanged ? _currentStatus : null,
+          branchId: _branchChanged ? _currentBranchId : null,
+        );
   }
 
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(staffUpdateInfoViewModelProvider);
-    final vm = ref.read(staffUpdateInfoViewModelProvider.notifier);
-
+    final l10n = context.l10n;
     final isSubmitting = state.updateStatus == UpdateStaffInfoStatus.submitting;
+    final canSubmit = !isSubmitting && (_statusChanged || _branchChanged);
 
     ref.listen(staffUpdateInfoViewModelProvider, (prev, next) {
       if (prev?.updateStatus != UpdateStaffInfoStatus.failure &&
           next.updateStatus == UpdateStaffInfoStatus.failure) {
         AppToast.error(
           context,
-          l10n.error_update_staff_info(next.errorMessage ?? 'Unknown error'),
+          l10n.error_update_staff_info(apiErrorText(l10n, next.errorMessage)),
         );
       }
       if (prev?.updateStatus != UpdateStaffInfoStatus.success &&
@@ -60,74 +69,42 @@ class _UpdateStaffInfoDialogState extends ConsumerState<UpdateStaffInfoDialog> {
     });
 
     return ShadDialog(
-      title: Text(l10n.manage_staffs),
-      actions: [],
+      title: Text(l10n.edit),
+      description: Text(widget.staffInfo.info.displayName),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 16,
           children: [
-            AppInputField(
-              label: l10n.name,
-              enable: false,
-              initialValue: widget.staffInfo.info.displayName,
-            ),
-            AppInputField(
-              label: l10n.branch,
-              enable: false,
-              initialValue: widget.staffInfo.branch.name,
-            ),
-            AppSingleSelect(
-              onChanged: (status) => {
-                setState(() {
-                  _currentStatus = status;
-                }),
-              },
-
+            AppSingleSelect<String>(
               label: l10n.status,
+              initialValue: _statuses.contains(widget.staffInfo.info.status)
+                  ? widget.staffInfo.info.status
+                  : null,
               options: [
-                for (final opt in _statuses)
-                  AppSelectOption(value: opt, label: opt),
+                AppSelectOption(value: _statuses[0], label: l10n.active2),
+                AppSelectOption(value: _statuses[1], label: l10n.inactive2),
               ],
+              onChanged: (status) => setState(() => _currentStatus = status),
             ),
-            AppSingleSelect(
-              onChanged: (branch) => {
-                setState(() {
-                  _currentBranchId = branch;
-                }),
-              },
+            BranchSelect(
+              scope: 'staff-edit',
               label: l10n.branch,
-              options: [
-                for (final branch in state.branches)
-                  AppSelectOption(value: branch.id, label: branch.name),
-              ],
+              initialId: widget.staffInfo.branch.id,
+              initialName: widget.staffInfo.branch.name,
+              onChanged: (id) => setState(() => _currentBranchId = id),
             ),
-            Row(
-              children: [
-                Expanded(
-                  child: AppButton(
-                    enable: !isSubmitting,
-                    variant: AppButtonVariant.primary,
-                    onPressed: () {
-                      _submit();
-                    },
-                    child: Text(l10n.submit),
-                  ),
-                ),
-              ],
+            AppButton(
+              variant: AppButtonVariant.primary,
+              enable: canSubmit,
+              onPressed: canSubmit ? _submit : null,
+              child: Text(l10n.submit),
             ),
           ],
         ),
       ),
     );
-  }
-
-  Future<void> _submit() async {
-    ref
-        .read(staffUpdateInfoViewModelProvider.notifier)
-        .updateStaff(
-          id: widget.staffInfo.info.id,
-          status: _currentStatus,
-          branchId: _currentBranchId,
-        );
   }
 }

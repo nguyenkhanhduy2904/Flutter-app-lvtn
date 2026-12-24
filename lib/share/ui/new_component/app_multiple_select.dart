@@ -18,6 +18,7 @@ class AppMultipleSelect<T> extends StatefulWidget {
     this.isLoading = false,
     this.isSearching = false,
     this.hasMore = false,
+    this.footer,
   });
 
   final String? id;
@@ -35,6 +36,9 @@ class AppMultipleSelect<T> extends StatefulWidget {
   final bool isLoading;
   final bool isSearching;
   final bool hasMore;
+
+  /// Stays below the options while they scroll.
+  final Widget? footer;
 
   @override
   State<AppMultipleSelect<T>> createState() => _AppMultipleSelectState<T>();
@@ -94,6 +98,7 @@ class _AppMultipleSelectState<T> extends State<AppMultipleSelect<T>> {
       closeOnSelect: false,
       allowDeselection: true,
       scrollController: _scrollController,
+      footer: widget.footer,
       onChanged: (values) {
         if (values != null) {
           widget.onChanged?.call(values);

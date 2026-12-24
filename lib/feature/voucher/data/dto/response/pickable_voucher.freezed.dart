@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PickableVoucher {
 
- VoucherResponse get voucher; bool get isPickable; String? get reason;
+ VoucherResponse get voucher; bool get isPickable; PickableVoucherReason? get reason;
 /// Create a copy of PickableVoucher
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $PickableVoucherCopyWith<$Res>  {
   factory $PickableVoucherCopyWith(PickableVoucher value, $Res Function(PickableVoucher) _then) = _$PickableVoucherCopyWithImpl;
 @useResult
 $Res call({
- VoucherResponse voucher, bool isPickable, String? reason
+ VoucherResponse voucher, bool isPickable, PickableVoucherReason? reason
 });
 
 
@@ -70,7 +70,7 @@ class _$PickableVoucherCopyWithImpl<$Res>
 voucher: null == voucher ? _self.voucher : voucher // ignore: cast_nullable_to_non_nullable
 as VoucherResponse,isPickable: null == isPickable ? _self.isPickable : isPickable // ignore: cast_nullable_to_non_nullable
 as bool,reason: freezed == reason ? _self.reason : reason // ignore: cast_nullable_to_non_nullable
-as String?,
+as PickableVoucherReason?,
   ));
 }
 /// Create a copy of PickableVoucher
@@ -164,7 +164,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( VoucherResponse voucher,  bool isPickable,  String? reason)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( VoucherResponse voucher,  bool isPickable,  PickableVoucherReason? reason)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PickableVoucher() when $default != null:
 return $default(_that.voucher,_that.isPickable,_that.reason);case _:
@@ -185,7 +185,7 @@ return $default(_that.voucher,_that.isPickable,_that.reason);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( VoucherResponse voucher,  bool isPickable,  String? reason)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( VoucherResponse voucher,  bool isPickable,  PickableVoucherReason? reason)  $default,) {final _that = this;
 switch (_that) {
 case _PickableVoucher():
 return $default(_that.voucher,_that.isPickable,_that.reason);case _:
@@ -205,7 +205,7 @@ return $default(_that.voucher,_that.isPickable,_that.reason);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( VoucherResponse voucher,  bool isPickable,  String? reason)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( VoucherResponse voucher,  bool isPickable,  PickableVoucherReason? reason)?  $default,) {final _that = this;
 switch (_that) {
 case _PickableVoucher() when $default != null:
 return $default(_that.voucher,_that.isPickable,_that.reason);case _:
@@ -225,7 +225,7 @@ class _PickableVoucher implements PickableVoucher {
 
 @override final  VoucherResponse voucher;
 @override final  bool isPickable;
-@override final  String? reason;
+@override final  PickableVoucherReason? reason;
 
 /// Create a copy of PickableVoucher
 /// with the given fields replaced by the non-null parameter values.
@@ -260,7 +260,7 @@ abstract mixin class _$PickableVoucherCopyWith<$Res> implements $PickableVoucher
   factory _$PickableVoucherCopyWith(_PickableVoucher value, $Res Function(_PickableVoucher) _then) = __$PickableVoucherCopyWithImpl;
 @override @useResult
 $Res call({
- VoucherResponse voucher, bool isPickable, String? reason
+ VoucherResponse voucher, bool isPickable, PickableVoucherReason? reason
 });
 
 
@@ -282,7 +282,7 @@ class __$PickableVoucherCopyWithImpl<$Res>
 voucher: null == voucher ? _self.voucher : voucher // ignore: cast_nullable_to_non_nullable
 as VoucherResponse,isPickable: null == isPickable ? _self.isPickable : isPickable // ignore: cast_nullable_to_non_nullable
 as bool,reason: freezed == reason ? _self.reason : reason // ignore: cast_nullable_to_non_nullable
-as String?,
+as PickableVoucherReason?,
   ));
 }
 

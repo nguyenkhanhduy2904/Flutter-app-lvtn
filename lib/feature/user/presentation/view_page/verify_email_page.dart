@@ -1,3 +1,4 @@
+import 'package:restaurant_app_fe/share/api_error_text.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -99,6 +100,11 @@ class _VerifyEmailPageState extends ConsumerState<VerifyEmailPage> {
     );
   }
 
+  String? _errorText() {
+    final error = ref.read(verifyEmailViewModelProvider).error;
+    return error == null ? null : apiErrorText(context.l10n, error);
+  }
+
   Future<void> _sendCode() async {
     final sent = await ref
         .read(verifyEmailViewModelProvider.notifier)
@@ -109,7 +115,7 @@ class _VerifyEmailPageState extends ConsumerState<VerifyEmailPage> {
       AppToast.error(
         context,
         title: context.l10n.verify_email_send_failed,
-        description: ref.read(verifyEmailViewModelProvider).error,
+        description: _errorText(),
       );
       return;
     }
@@ -152,7 +158,7 @@ class _VerifyEmailPageState extends ConsumerState<VerifyEmailPage> {
       AppToast.error(
         context,
         title: context.l10n.verify_email_failed,
-        description: ref.read(verifyEmailViewModelProvider).error,
+        description: _errorText(),
       );
       return;
     }

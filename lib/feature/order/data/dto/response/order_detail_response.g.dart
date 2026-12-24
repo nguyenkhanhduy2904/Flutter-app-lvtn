@@ -47,6 +47,7 @@ _OrderDetailResponse _$OrderDetailResponseFromJson(
           ?.map((e) => Order2ItemDto.fromJson(e as Map<String, dynamic>))
           .toList() ??
       const [],
+  km: (json['km'] as num?)?.toDouble() ?? 0,
 );
 
 Map<String, dynamic> _$OrderDetailResponseToJson(
@@ -76,6 +77,7 @@ Map<String, dynamic> _$OrderDetailResponseToJson(
   'finalPrice': const DecimalConverter().toJson(instance.finalPrice),
   'paymentDto': instance.paymentDto,
   'items': instance.items,
+  'km': instance.km,
 };
 
 const _$OrderStatusEnumMap = {

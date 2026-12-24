@@ -36,7 +36,10 @@ class _ChooseVoucherListViewPageState
     final state = ref.watch(chooseVoucherViewModelProvider);
     final vm = ref.read(chooseVoucherViewModelProvider.notifier);
     return Scaffold(
-      appBar: AppAppBar(title: context.l10n.chooseVoucher, leading: AppBackButton()),
+      appBar: AppAppBar(
+        title: context.l10n.chooseVoucher,
+        leading: AppBackButton(),
+      ),
       body: AppLoadingOverlay(
         isLoading: state.listStatus == ChooseVoucherListLoadStatus.loading,
         child: SafeArea(
@@ -80,10 +83,18 @@ class _ChooseVoucherListViewPageState
     final blockedByOther = slot != null && !isSelected;
     final enabled = item.isPickable && !blockedByOther;
 
+    final l10n = context.l10n;
     final note = !item.isPickable
-        ? item.reason
+        ? switch (item.reason) {
+            PickableVoucherReason.expired => l10n.preview_voucher_expired,
+            PickableVoucherReason.notStarted =>
+              l10n.preview_voucher_not_started,
+            null => null,
+          }
         : blockedByOther
-        ? "Another ${isOrder ? 'order' : 'delivery'} voucher is selected"
+        ? isOrder
+              ? l10n.voucher_other_order_selected
+              : l10n.voucher_other_delivery_selected
         : null;
 
     final media = isOrder

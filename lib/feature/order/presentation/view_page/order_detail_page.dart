@@ -1,3 +1,4 @@
+import 'package:restaurant_app_fe/share/api_error_text.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,6 +17,8 @@ import 'package:restaurant_app_fe/l10n/app_localizations.dart';
 import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 import 'package:restaurant_app_fe/share/converter/currency_formatter.dart';
 import 'package:restaurant_app_fe/share/theme/app_colors.dart';
+import 'package:restaurant_app_fe/share/ui/new_component/app_info_row.dart';
+import 'package:restaurant_app_fe/share/ui/new_component/app_label_value_row.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_app_bar.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_back_button.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_button.dart';
@@ -42,8 +45,6 @@ class OrderDetailPage extends ConsumerStatefulWidget {
 
 class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
   AppLocalizations get l10n => AppLocalizations.of(context)!;
-
-  bool _hasReviewed = false;
 
   @override
   void initState() {
@@ -78,7 +79,7 @@ class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
         AppToast.error(
           context,
           title: context.l10n.couldNotCancelOrder,
-          description: next.errorMessage,
+          description: apiErrorText(context.l10n, next.errorMessage),
         );
       }
     });
@@ -145,13 +146,16 @@ class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
     OrderDetailResponse order,
     OrderCancelState cancelState,
   ) {
+    // Each order line can be reviewed once. Lines already reviewed are left out.
+    final toReview = order.items.where((item) => !item.reviewed).toList();
+
     final Widget button;
     if (order.status == OrderStatus.PENDING) {
       button = _cancelButton(cancelState);
-    } else if (order.status == OrderStatus.COMPLETED) {
+    } else if (order.status == OrderStatus.COMPLETED && toReview.isNotEmpty) {
       button = AppButton(
         variant: AppButtonVariant.primary,
-        onPressed: () => _openReview(order.items),
+        onPressed: () => _openReview(toReview),
         child: Text(l10n.order_review),
       );
     } else {
@@ -206,21 +210,21 @@ class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 8,
         children: [
-          _PriceRow(
+          AppLabelValueRow.text(
             label: l10n.od_subtotal,
             value: CurrencyFormatter.format(order.priceBeforeDiscount),
           ),
           if (order.orderDiscount > Decimal.zero)
-            _PriceRow(
+            AppLabelValueRow.text(
               label: l10n.od_order_discount,
               value: '-${CurrencyFormatter.format(order.orderDiscount)}',
             ),
-          _PriceRow(
+          AppLabelValueRow.text(
             label: l10n.od_delivery_fee,
             value: CurrencyFormatter.format(order.deliveryFee),
           ),
           if (order.deliveryDiscount > Decimal.zero)
-            _PriceRow(
+            AppLabelValueRow.text(
               label: l10n.od_delivery_discount,
               value: '-${CurrencyFormatter.format(order.deliveryDiscount)}',
             ),
@@ -264,12 +268,12 @@ class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
         spacing: 12,
         children: [
           if (orderVoucher != null)
-            _InfoRow(
+            AppInfoRow(
               icon: LucideIcons.shoppingBag,
               value: orderVoucher.voucherName,
             ),
           if (deliveryVoucher != null)
-            _InfoRow(
+            AppInfoRow(
               icon: LucideIcons.truck,
               value: deliveryVoucher.voucherName,
             ),
@@ -288,17 +292,17 @@ class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
         spacing: 12,
         children: [
           if (address != null && address.isNotEmpty)
-            _InfoRow(
+            AppInfoRow(
               icon: LucideIcons.mapPin,
               label: l10n.od_address,
               value: address,
             ),
-          _InfoRow(
+          AppInfoRow(
             icon: LucideIcons.phone,
             label: l10n.od_phone,
             value: order.contactPhone,
           ),
-          _InfoRow(
+          AppInfoRow(
             icon: LucideIcons.user,
             label: l10n.od_contact,
             value: order.contactName,
@@ -319,6 +323,7 @@ class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
       PaymentStatus.PENDING => l10n.od_pay_pending,
       PaymentStatus.COMPLETED => l10n.od_pay_completed,
       PaymentStatus.CANCELLED => l10n.od_pay_cancelled,
+      PaymentStatus.FAILED => l10n.od_pay_failed,
     };
     final methodText = switch (payment.paymentMethod) {
       PaymentMethod.COD => 'COD',
@@ -329,7 +334,7 @@ class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: 8,
       children: [
-        _PriceRow(label: l10n.od_payment_method, value: methodText),
+        AppLabelValueRow.text(label: l10n.od_payment_method, value: methodText),
         Row(
           children: [
             Expanded(
@@ -342,9 +347,8 @@ class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
                 foregroundColor: theme.colorScheme.positiveForeground,
                 child: Text(statusText),
               ),
-              PaymentStatus.CANCELLED => ShadBadge.destructive(
-                child: Text(statusText),
-              ),
+              PaymentStatus.CANCELLED || PaymentStatus.FAILED =>
+                ShadBadge.destructive(child: Text(statusText)),
               PaymentStatus.PENDING => ShadBadge(
                 backgroundColor: theme.colorScheme.warning,
                 hoverBackgroundColor: theme.colorScheme.warning,
@@ -407,17 +411,14 @@ class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
         .cancelOrder(id: widget.orderId);
   }
 
-  Future<void> _openReview(List<Order2ItemDto> orderItems) async {
-    final reviewed = await context.push<bool>(
-      '/post-review',
-      extra: orderItems,
-    );
+  Future<void> _openReview(List<Order2ItemDto> items) async {
+    await context.push('/post-review', extra: items);
 
-    if (!mounted || reviewed != true) return;
+    if (!mounted) return;
 
-    setState(() {
-      _hasReviewed = true;
-    });
+    // Reload however the page was closed: a review may have been saved even if
+    // the user left before the answer arrived.
+    _load();
   }
 }
 
@@ -614,56 +615,6 @@ class _Thumb extends StatelessWidget {
                 errorBuilder: (_, _, _) => placeholder,
               ),
       ),
-    );
-  }
-}
-
-class _InfoRow extends StatelessWidget {
-  const _InfoRow({required this.icon, required this.value, this.label});
-
-  final IconData icon;
-  final String? label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = ShadTheme.of(context);
-
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(icon, size: 18, color: theme.colorScheme.mutedForeground),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (label != null) Text(label!, style: theme.textTheme.muted),
-              Text(value, style: theme.textTheme.p),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _PriceRow extends StatelessWidget {
-  const _PriceRow({required this.label, required this.value});
-
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = ShadTheme.of(context);
-
-    return Row(
-      children: [
-        Expanded(child: Text(label, style: theme.textTheme.muted)),
-        const SizedBox(width: 12),
-        Text(value, style: theme.textTheme.p),
-      ],
     );
   }
 }

@@ -11,7 +11,7 @@ enum CreateVoucherStatus { idle, submitting, success, failure }
 abstract class CreateVoucherState with _$CreateVoucherState {
   const factory CreateVoucherState({
     @Default(CreateVoucherStatus.idle) CreateVoucherStatus createStatus,
-    String? errorMessage,
+    Object? errorMessage,
     CreateVoucherResponse? response,
     @Default([]) List<BranchInfoResponse> branches,
     @Default(BranchListLoadStatus.initial) BranchListLoadStatus branchesStatus,

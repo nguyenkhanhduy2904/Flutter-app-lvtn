@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ProductDetailResponse {
 
- String get id; String get name; String? get description;@DecimalConverter() Decimal get unitPrice; List<ProductOptionResponse> get options; List<ProductSizeResponse> get sizes; List<TagResponse> get tags; List<ProductImageResponse> get images;
+ String get id; String get name; String? get description;@DecimalConverter() Decimal get unitPrice; List<ProductOptionResponse> get options; List<ProductSizeResponse> get sizes; List<TagResponse> get tags; List<ProductImageResponse> get images; ProductStatus get status;
 /// Create a copy of ProductDetailResponse
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $ProductDetailResponseCopyWith<ProductDetailResponse> get copyWith => _$ProductD
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductDetailResponse&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.unitPrice, unitPrice) || other.unitPrice == unitPrice)&&const DeepCollectionEquality().equals(other.options, options)&&const DeepCollectionEquality().equals(other.sizes, sizes)&&const DeepCollectionEquality().equals(other.tags, tags)&&const DeepCollectionEquality().equals(other.images, images));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductDetailResponse&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.unitPrice, unitPrice) || other.unitPrice == unitPrice)&&const DeepCollectionEquality().equals(other.options, options)&&const DeepCollectionEquality().equals(other.sizes, sizes)&&const DeepCollectionEquality().equals(other.tags, tags)&&const DeepCollectionEquality().equals(other.images, images)&&(identical(other.status, status) || other.status == status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,description,unitPrice,const DeepCollectionEquality().hash(options),const DeepCollectionEquality().hash(sizes),const DeepCollectionEquality().hash(tags),const DeepCollectionEquality().hash(images));
+int get hashCode => Object.hash(runtimeType,id,name,description,unitPrice,const DeepCollectionEquality().hash(options),const DeepCollectionEquality().hash(sizes),const DeepCollectionEquality().hash(tags),const DeepCollectionEquality().hash(images),status);
 
 @override
 String toString() {
-  return 'ProductDetailResponse(id: $id, name: $name, description: $description, unitPrice: $unitPrice, options: $options, sizes: $sizes, tags: $tags, images: $images)';
+  return 'ProductDetailResponse(id: $id, name: $name, description: $description, unitPrice: $unitPrice, options: $options, sizes: $sizes, tags: $tags, images: $images, status: $status)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $ProductDetailResponseCopyWith<$Res>  {
   factory $ProductDetailResponseCopyWith(ProductDetailResponse value, $Res Function(ProductDetailResponse) _then) = _$ProductDetailResponseCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, String? description,@DecimalConverter() Decimal unitPrice, List<ProductOptionResponse> options, List<ProductSizeResponse> sizes, List<TagResponse> tags, List<ProductImageResponse> images
+ String id, String name, String? description,@DecimalConverter() Decimal unitPrice, List<ProductOptionResponse> options, List<ProductSizeResponse> sizes, List<TagResponse> tags, List<ProductImageResponse> images, ProductStatus status
 });
 
 
@@ -65,7 +65,7 @@ class _$ProductDetailResponseCopyWithImpl<$Res>
 
 /// Create a copy of ProductDetailResponse
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? description = freezed,Object? unitPrice = null,Object? options = null,Object? sizes = null,Object? tags = null,Object? images = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? description = freezed,Object? unitPrice = null,Object? options = null,Object? sizes = null,Object? tags = null,Object? images = null,Object? status = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -75,7 +75,8 @@ as Decimal,options: null == options ? _self.options : options // ignore: cast_nu
 as List<ProductOptionResponse>,sizes: null == sizes ? _self.sizes : sizes // ignore: cast_nullable_to_non_nullable
 as List<ProductSizeResponse>,tags: null == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
 as List<TagResponse>,images: null == images ? _self.images : images // ignore: cast_nullable_to_non_nullable
-as List<ProductImageResponse>,
+as List<ProductImageResponse>,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as ProductStatus,
   ));
 }
 
@@ -160,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String? description, @DecimalConverter()  Decimal unitPrice,  List<ProductOptionResponse> options,  List<ProductSizeResponse> sizes,  List<TagResponse> tags,  List<ProductImageResponse> images)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String? description, @DecimalConverter()  Decimal unitPrice,  List<ProductOptionResponse> options,  List<ProductSizeResponse> sizes,  List<TagResponse> tags,  List<ProductImageResponse> images,  ProductStatus status)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProductDetailResponse() when $default != null:
-return $default(_that.id,_that.name,_that.description,_that.unitPrice,_that.options,_that.sizes,_that.tags,_that.images);case _:
+return $default(_that.id,_that.name,_that.description,_that.unitPrice,_that.options,_that.sizes,_that.tags,_that.images,_that.status);case _:
   return orElse();
 
 }
@@ -181,10 +182,10 @@ return $default(_that.id,_that.name,_that.description,_that.unitPrice,_that.opti
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String? description, @DecimalConverter()  Decimal unitPrice,  List<ProductOptionResponse> options,  List<ProductSizeResponse> sizes,  List<TagResponse> tags,  List<ProductImageResponse> images)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String? description, @DecimalConverter()  Decimal unitPrice,  List<ProductOptionResponse> options,  List<ProductSizeResponse> sizes,  List<TagResponse> tags,  List<ProductImageResponse> images,  ProductStatus status)  $default,) {final _that = this;
 switch (_that) {
 case _ProductDetailResponse():
-return $default(_that.id,_that.name,_that.description,_that.unitPrice,_that.options,_that.sizes,_that.tags,_that.images);case _:
+return $default(_that.id,_that.name,_that.description,_that.unitPrice,_that.options,_that.sizes,_that.tags,_that.images,_that.status);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -201,10 +202,10 @@ return $default(_that.id,_that.name,_that.description,_that.unitPrice,_that.opti
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String? description, @DecimalConverter()  Decimal unitPrice,  List<ProductOptionResponse> options,  List<ProductSizeResponse> sizes,  List<TagResponse> tags,  List<ProductImageResponse> images)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String? description, @DecimalConverter()  Decimal unitPrice,  List<ProductOptionResponse> options,  List<ProductSizeResponse> sizes,  List<TagResponse> tags,  List<ProductImageResponse> images,  ProductStatus status)?  $default,) {final _that = this;
 switch (_that) {
 case _ProductDetailResponse() when $default != null:
-return $default(_that.id,_that.name,_that.description,_that.unitPrice,_that.options,_that.sizes,_that.tags,_that.images);case _:
+return $default(_that.id,_that.name,_that.description,_that.unitPrice,_that.options,_that.sizes,_that.tags,_that.images,_that.status);case _:
   return null;
 
 }
@@ -216,7 +217,7 @@ return $default(_that.id,_that.name,_that.description,_that.unitPrice,_that.opti
 @JsonSerializable()
 
 class _ProductDetailResponse implements ProductDetailResponse {
-  const _ProductDetailResponse({required this.id, required this.name, this.description, @DecimalConverter() required this.unitPrice, required final  List<ProductOptionResponse> options, required final  List<ProductSizeResponse> sizes, required final  List<TagResponse> tags, required final  List<ProductImageResponse> images}): _options = options,_sizes = sizes,_tags = tags,_images = images;
+  const _ProductDetailResponse({required this.id, required this.name, this.description, @DecimalConverter() required this.unitPrice, required final  List<ProductOptionResponse> options, required final  List<ProductSizeResponse> sizes, required final  List<TagResponse> tags, required final  List<ProductImageResponse> images, required this.status}): _options = options,_sizes = sizes,_tags = tags,_images = images;
   factory _ProductDetailResponse.fromJson(Map<String, dynamic> json) => _$ProductDetailResponseFromJson(json);
 
 @override final  String id;
@@ -251,6 +252,7 @@ class _ProductDetailResponse implements ProductDetailResponse {
   return EqualUnmodifiableListView(_images);
 }
 
+@override final  ProductStatus status;
 
 /// Create a copy of ProductDetailResponse
 /// with the given fields replaced by the non-null parameter values.
@@ -265,16 +267,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductDetailResponse&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.unitPrice, unitPrice) || other.unitPrice == unitPrice)&&const DeepCollectionEquality().equals(other._options, _options)&&const DeepCollectionEquality().equals(other._sizes, _sizes)&&const DeepCollectionEquality().equals(other._tags, _tags)&&const DeepCollectionEquality().equals(other._images, _images));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductDetailResponse&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.unitPrice, unitPrice) || other.unitPrice == unitPrice)&&const DeepCollectionEquality().equals(other._options, _options)&&const DeepCollectionEquality().equals(other._sizes, _sizes)&&const DeepCollectionEquality().equals(other._tags, _tags)&&const DeepCollectionEquality().equals(other._images, _images)&&(identical(other.status, status) || other.status == status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,description,unitPrice,const DeepCollectionEquality().hash(_options),const DeepCollectionEquality().hash(_sizes),const DeepCollectionEquality().hash(_tags),const DeepCollectionEquality().hash(_images));
+int get hashCode => Object.hash(runtimeType,id,name,description,unitPrice,const DeepCollectionEquality().hash(_options),const DeepCollectionEquality().hash(_sizes),const DeepCollectionEquality().hash(_tags),const DeepCollectionEquality().hash(_images),status);
 
 @override
 String toString() {
-  return 'ProductDetailResponse(id: $id, name: $name, description: $description, unitPrice: $unitPrice, options: $options, sizes: $sizes, tags: $tags, images: $images)';
+  return 'ProductDetailResponse(id: $id, name: $name, description: $description, unitPrice: $unitPrice, options: $options, sizes: $sizes, tags: $tags, images: $images, status: $status)';
 }
 
 
@@ -285,7 +287,7 @@ abstract mixin class _$ProductDetailResponseCopyWith<$Res> implements $ProductDe
   factory _$ProductDetailResponseCopyWith(_ProductDetailResponse value, $Res Function(_ProductDetailResponse) _then) = __$ProductDetailResponseCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name, String? description,@DecimalConverter() Decimal unitPrice, List<ProductOptionResponse> options, List<ProductSizeResponse> sizes, List<TagResponse> tags, List<ProductImageResponse> images
+ String id, String name, String? description,@DecimalConverter() Decimal unitPrice, List<ProductOptionResponse> options, List<ProductSizeResponse> sizes, List<TagResponse> tags, List<ProductImageResponse> images, ProductStatus status
 });
 
 
@@ -302,7 +304,7 @@ class __$ProductDetailResponseCopyWithImpl<$Res>
 
 /// Create a copy of ProductDetailResponse
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? description = freezed,Object? unitPrice = null,Object? options = null,Object? sizes = null,Object? tags = null,Object? images = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? description = freezed,Object? unitPrice = null,Object? options = null,Object? sizes = null,Object? tags = null,Object? images = null,Object? status = null,}) {
   return _then(_ProductDetailResponse(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -312,7 +314,8 @@ as Decimal,options: null == options ? _self._options : options // ignore: cast_n
 as List<ProductOptionResponse>,sizes: null == sizes ? _self._sizes : sizes // ignore: cast_nullable_to_non_nullable
 as List<ProductSizeResponse>,tags: null == tags ? _self._tags : tags // ignore: cast_nullable_to_non_nullable
 as List<TagResponse>,images: null == images ? _self._images : images // ignore: cast_nullable_to_non_nullable
-as List<ProductImageResponse>,
+as List<ProductImageResponse>,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as ProductStatus,
   ));
 }
 

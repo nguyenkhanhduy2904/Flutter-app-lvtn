@@ -33,6 +33,7 @@ abstract class OrderDetailResponse with _$OrderDetailResponse {
     @DecimalConverter() required Decimal finalPrice,
     required PaymentDto paymentDto,
     @Default([]) List<Order2ItemDto> items,
+    @Default(0) double km,
   }) = _OrderDetailResponse;
 
   factory OrderDetailResponse.fromJson(Map<String, dynamic> json) =>

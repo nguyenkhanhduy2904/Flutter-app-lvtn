@@ -1,8 +1,9 @@
-import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_input_field.dart';
 import 'package:restaurant_app_fe/l10n/l10n_ext.dart';
 
+/// Extra form fields for this voucher type: the discount percentage.
+/// The error messages are translated.
 class OrderPercentageDiscountVoucher extends StatefulWidget {
   const OrderPercentageDiscountVoucher({super.key});
 
@@ -35,14 +36,14 @@ class _OrderPercentageDiscountVoucherState
           ),
           validator: (v) {
             if (v == null || v.isEmpty) {
-              return "Please enter a percentage";
+              return context.l10n.voucher_value_required;
             }
             final parsed = double.tryParse(v.trim().replaceAll(",", "."));
             if (parsed == null) {
-              return "Please enter a valid percentage";
+              return context.l10n.voucher_value_invalid;
             }
             if (parsed <= 0 || parsed > 100) {
-              return "percentage value must be between 0 and 100";
+              return context.l10n.voucher_percentage_range;
             }
             return null;
           },

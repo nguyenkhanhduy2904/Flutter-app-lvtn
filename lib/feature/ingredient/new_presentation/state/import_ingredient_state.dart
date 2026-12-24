@@ -11,7 +11,7 @@ abstract class ImportIngredientState with _$ImportIngredientState {
   const factory ImportIngredientState({
     @Default(ImportIngredientSubmitStatus.idle)
     ImportIngredientSubmitStatus importStatus,
-    String? errorMessage,
+    Object? errorMessage,
     IngredientDto? response,
   }) = _ImportIngredientState;
 

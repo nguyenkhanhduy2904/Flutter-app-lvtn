@@ -8,6 +8,6 @@ abstract class VerifyEmailState with _$VerifyEmailState {
     @Default(false) bool isSending,
     @Default(false) bool isVerifying,
     @Default(false) bool codeSent,
-    String? error,
+    Object? error,
   }) = _VerifyEmailState;
 }

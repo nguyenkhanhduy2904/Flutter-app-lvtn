@@ -9,7 +9,7 @@ enum OrderCancelStatus { idle, submitting, failure, success }
 abstract class OrderCancelState with _$OrderCancelState {
   const factory OrderCancelState({
     @Default(OrderCancelStatus.idle) OrderCancelStatus cancelStatus,
-    String? errorMessage,
+    Object? errorMessage,
     OrderDetailResponse? response,
   }) = _OrderCancelState;
 }

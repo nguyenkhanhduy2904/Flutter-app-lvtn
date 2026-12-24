@@ -32,7 +32,7 @@ class CreateNewStaffViewModel extends Notifier<CreateNewStaffState> {
     } catch (error, stackTrace) {
       state = state.copyWith(
         branchListLoadStatus: BranchListLoadStatus.failure,
-        errorMessage: "Error loading branches",
+        errorMessage: error,
       );
       debugPrint('Error: $error');
       debugPrintStack(stackTrace: stackTrace);
@@ -49,7 +49,7 @@ class CreateNewStaffViewModel extends Notifier<CreateNewStaffState> {
     );
 
     try {
-      final repo = ref.read(authRepositoryProvider);
+      final repo = ref.read(staffAccountRepositoryProvider);
       final response = await repo.registerStaff(branchId, request);
 
       state = state.copyWith(
@@ -59,7 +59,7 @@ class CreateNewStaffViewModel extends Notifier<CreateNewStaffState> {
     } catch (error, stackTrace) {
       state = state.copyWith(
         createStatus: CreateNewStaffStatus.failure,
-        errorMessage: "Error create staff",
+        errorMessage: error,
       );
       if (error is DioException) {
         debugPrint('URL: ${error.requestOptions.uri}');

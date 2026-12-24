@@ -12,8 +12,18 @@ class ImagesStep extends ConsumerWidget {
     final images = ref.watch(
       productCreateViewModelProvider.select((s) => s.draft.images),
     );
+    // empty while creating
+    final existing = ref.watch(
+      productCreateViewModelProvider.select((s) => s.draft.existingImages),
+    );
     final vm = ref.read(productCreateViewModelProvider.notifier);
 
-    return AppImagePicker(images: images, onChanged: vm.setImages, maxItems: 6);
+    return AppImagePicker(
+      images: images,
+      onChanged: vm.setImages,
+      existingUrls: [for (final i in existing) i.imageUrl],
+      onRemoveExisting: (i) => vm.removeExistingImage(existing[i].id),
+      maxItems: 6,
+    );
   }
 }

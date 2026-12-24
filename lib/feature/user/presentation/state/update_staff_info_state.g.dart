@@ -26,7 +26,7 @@ _UpdateStaffInfoState _$UpdateStaffInfoStateFromJson(
           ?.map((e) => BranchInfoResponse.fromJson(e as Map<String, dynamic>))
           .toList() ??
       const [],
-  errorMessage: json['errorMessage'] as String?,
+  errorMessage: json['errorMessage'],
   response: json['response'] == null
       ? null
       : StaffInfo.fromJson(json['response'] as Map<String, dynamic>),

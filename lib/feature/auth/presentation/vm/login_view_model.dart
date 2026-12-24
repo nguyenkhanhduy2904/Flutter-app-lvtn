@@ -30,17 +30,13 @@ class LoginViewModel extends Notifier<LoginState> {
 
       state = state.copyWith(isLoading: false);
     } on DioException catch (error, stackTrace) {
-      state = state.copyWith(
-        isLoading: false,
-        errorMessage:
-            error.response?.data?['message']?.toString() ?? error.message,
-      );
+      state = state.copyWith(isLoading: false, errorMessage: error);
 
       debugPrint('Status: ${error.response?.statusCode}');
       debugPrint('Data: ${error.response?.data}');
       debugPrintStack(stackTrace: stackTrace);
     } catch (error, stackTrace) {
-      state = state.copyWith(isLoading: false, errorMessage: error.toString());
+      state = state.copyWith(isLoading: false, errorMessage: error);
 
       debugPrint('Error type: ${error.runtimeType}');
       debugPrint('Error: $error');

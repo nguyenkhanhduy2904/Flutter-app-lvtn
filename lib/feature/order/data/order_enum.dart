@@ -22,6 +22,8 @@ extension OrderStatusGroup on OrderStatus {
   };
 }
 
-enum PaymentStatus { PENDING, COMPLETED, CANCELLED }
+enum PaymentStatus { PENDING, COMPLETED, CANCELLED, FAILED }
 
 enum PaymentMethod { COD, VN_PAY }
+
+enum RefundStatus { NOT_REQUIRED, REQUIRED }

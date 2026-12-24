@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:restaurant_app_fe/feature/order/data/dto/response/order2_item_dto.dart';
 import 'package:restaurant_app_fe/feature/review/data/dto/request/create_review_request.dart';
 import 'package:restaurant_app_fe/feature/review/data/dto/request/order_item_review_request.dart';
+import 'package:restaurant_app_fe/feature/review/presentation/state/post_review_state.dart';
 import 'package:restaurant_app_fe/feature/review/presentation/view_model/post_review_view_model.dart';
 import 'package:restaurant_app_fe/l10n/app_localizations.dart';
 import 'package:restaurant_app_fe/share/ui/new_component/app_app_bar.dart';
@@ -23,6 +24,9 @@ class PostReviewPage extends ConsumerStatefulWidget {
 }
 
 class _PostReviewPageState extends ConsumerState<PostReviewPage> {
+  /// Longest comment the server accepts.
+  static const int _maxCommentLength = 255;
+
   AppLocalizations get l10n => AppLocalizations.of(context)!;
 
   final Map<String, int> _ratings = {}; // itemId -> 1..5
@@ -47,6 +51,24 @@ class _PostReviewPageState extends ConsumerState<PostReviewPage> {
 
   @override
   Widget build(BuildContext context) {
+    // While this is true the button is off, so one review can't be sent twice.
+    final isSubmitting =
+        ref.watch(postReviewViewModelProvider).postStatus ==
+        PostReviewStatus.submitting;
+
+    // React once to the server's answer. The provider outlives this page, so
+    // only a change of status counts, not the value left by an earlier review.
+    ref.listen(postReviewViewModelProvider, (previous, next) {
+      if (previous?.postStatus == next.postStatus) return;
+
+      if (next.postStatus == PostReviewStatus.success) {
+        AppToast.success(context, title: l10n.review_submitted);
+        Navigator.of(context).pop();
+      } else if (next.postStatus == PostReviewStatus.failure) {
+        AppToast.error(context, title: l10n.review_submit_failed);
+      }
+    });
+
     return Scaffold(
       appBar: AppAppBar(title: l10n.order_review, leading: AppBackButton()),
       body: ListView.separated(
@@ -60,6 +82,7 @@ class _PostReviewPageState extends ConsumerState<PostReviewPage> {
           padding: const EdgeInsets.all(16),
           child: AppButton(
             variant: AppButtonVariant.primary,
+            enable: !isSubmitting,
             onPressed: _submit,
             child: Text(l10n.submit),
           ),
@@ -95,6 +118,7 @@ class _PostReviewPageState extends ConsumerState<PostReviewPage> {
             controller: _comments[item.id],
             placeholder: Text(l10n.review_comment_hint),
             minHeight: 72,
+            maxLength: _maxCommentLength,
           ),
         ],
       ),

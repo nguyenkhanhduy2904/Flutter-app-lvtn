@@ -25,6 +25,7 @@ _ProductDetailResponse _$ProductDetailResponseFromJson(
   images: (json['images'] as List<dynamic>)
       .map((e) => ProductImageResponse.fromJson(e as Map<String, dynamic>))
       .toList(),
+  status: $enumDecode(_$ProductStatusEnumMap, json['status']),
 );
 
 Map<String, dynamic> _$ProductDetailResponseToJson(
@@ -38,4 +39,10 @@ Map<String, dynamic> _$ProductDetailResponseToJson(
   'sizes': instance.sizes,
   'tags': instance.tags,
   'images': instance.images,
+  'status': _$ProductStatusEnumMap[instance.status]!,
+};
+
+const _$ProductStatusEnumMap = {
+  ProductStatus.ACTIVE: 'ACTIVE',
+  ProductStatus.INACTIVE: 'INACTIVE',
 };

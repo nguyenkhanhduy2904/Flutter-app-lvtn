@@ -29,6 +29,32 @@ extension OrderStatusLabel on OrderStatus {
   };
 }
 
+/// Localized text for [PaymentMethod].
+extension PaymentMethodLabel on PaymentMethod {
+  String label(AppLocalizations l10n) => switch (this) {
+    PaymentMethod.COD => l10n.staff_pay_cod,
+    PaymentMethod.VN_PAY => 'VN PAY',
+  };
+}
+
+/// Localized text for [PaymentStatus].
+extension PaymentStatusLabel on PaymentStatus {
+  String label(AppLocalizations l10n) => switch (this) {
+    PaymentStatus.PENDING => l10n.od_pay_pending,
+    PaymentStatus.COMPLETED => l10n.od_pay_completed,
+    PaymentStatus.CANCELLED => l10n.od_pay_cancelled,
+    PaymentStatus.FAILED => l10n.od_pay_failed,
+  };
+}
+
+/// Localized text for [RefundStatus].
+extension RefundStatusLabel on RefundStatus {
+  String label(AppLocalizations l10n) => switch (this) {
+    RefundStatus.NOT_REQUIRED => l10n.staff_refund_not_required,
+    RefundStatus.REQUIRED => l10n.staff_refund_required,
+  };
+}
+
 /// Badge colors for [OrderStatus], shared by every list that shows one.
 extension OrderStatusColors on OrderStatus {
   ({Color background, Color foreground}) colors(ShadColorScheme scheme) =>

@@ -15,7 +15,7 @@ abstract class CreateNewStaffState with _$CreateNewStaffState {
     @Default(BranchListLoadStatus.initial)
     BranchListLoadStatus branchListLoadStatus,
     @Default([]) List<BranchInfoResponse> branches,
-    String? errorMessage,
+    Object? errorMessage,
     UserInfoResponse? response,
   }) = _CreateNewStaffState;
 }

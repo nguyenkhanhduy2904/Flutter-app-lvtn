@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CreateVoucherState {
 
- CreateVoucherStatus get createStatus; String? get errorMessage; CreateVoucherResponse? get response; List<BranchInfoResponse> get branches; BranchListLoadStatus get branchesStatus;
+ CreateVoucherStatus get createStatus; Object? get errorMessage; CreateVoucherResponse? get response; List<BranchInfoResponse> get branches; BranchListLoadStatus get branchesStatus;
 /// Create a copy of CreateVoucherState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,12 +25,12 @@ $CreateVoucherStateCopyWith<CreateVoucherState> get copyWith => _$CreateVoucherS
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateVoucherState&&(identical(other.createStatus, createStatus) || other.createStatus == createStatus)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.response, response) || other.response == response)&&const DeepCollectionEquality().equals(other.branches, branches)&&(identical(other.branchesStatus, branchesStatus) || other.branchesStatus == branchesStatus));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateVoucherState&&(identical(other.createStatus, createStatus) || other.createStatus == createStatus)&&const DeepCollectionEquality().equals(other.errorMessage, errorMessage)&&(identical(other.response, response) || other.response == response)&&const DeepCollectionEquality().equals(other.branches, branches)&&(identical(other.branchesStatus, branchesStatus) || other.branchesStatus == branchesStatus));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,createStatus,errorMessage,response,const DeepCollectionEquality().hash(branches),branchesStatus);
+int get hashCode => Object.hash(runtimeType,createStatus,const DeepCollectionEquality().hash(errorMessage),response,const DeepCollectionEquality().hash(branches),branchesStatus);
 
 @override
 String toString() {
@@ -45,7 +45,7 @@ abstract mixin class $CreateVoucherStateCopyWith<$Res>  {
   factory $CreateVoucherStateCopyWith(CreateVoucherState value, $Res Function(CreateVoucherState) _then) = _$CreateVoucherStateCopyWithImpl;
 @useResult
 $Res call({
- CreateVoucherStatus createStatus, String? errorMessage, CreateVoucherResponse? response, List<BranchInfoResponse> branches, BranchListLoadStatus branchesStatus
+ CreateVoucherStatus createStatus, Object? errorMessage, CreateVoucherResponse? response, List<BranchInfoResponse> branches, BranchListLoadStatus branchesStatus
 });
 
 
@@ -65,8 +65,7 @@ class _$CreateVoucherStateCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') @override $Res call({Object? createStatus = null,Object? errorMessage = freezed,Object? response = freezed,Object? branches = null,Object? branchesStatus = null,}) {
   return _then(_self.copyWith(
 createStatus: null == createStatus ? _self.createStatus : createStatus // ignore: cast_nullable_to_non_nullable
-as CreateVoucherStatus,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
-as String?,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
+as CreateVoucherStatus,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage ,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
 as CreateVoucherResponse?,branches: null == branches ? _self.branches : branches // ignore: cast_nullable_to_non_nullable
 as List<BranchInfoResponse>,branchesStatus: null == branchesStatus ? _self.branchesStatus : branchesStatus // ignore: cast_nullable_to_non_nullable
 as BranchListLoadStatus,
@@ -166,7 +165,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( CreateVoucherStatus createStatus,  String? errorMessage,  CreateVoucherResponse? response,  List<BranchInfoResponse> branches,  BranchListLoadStatus branchesStatus)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( CreateVoucherStatus createStatus,  Object? errorMessage,  CreateVoucherResponse? response,  List<BranchInfoResponse> branches,  BranchListLoadStatus branchesStatus)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CreateVoucherState() when $default != null:
 return $default(_that.createStatus,_that.errorMessage,_that.response,_that.branches,_that.branchesStatus);case _:
@@ -187,7 +186,7 @@ return $default(_that.createStatus,_that.errorMessage,_that.response,_that.branc
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( CreateVoucherStatus createStatus,  String? errorMessage,  CreateVoucherResponse? response,  List<BranchInfoResponse> branches,  BranchListLoadStatus branchesStatus)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( CreateVoucherStatus createStatus,  Object? errorMessage,  CreateVoucherResponse? response,  List<BranchInfoResponse> branches,  BranchListLoadStatus branchesStatus)  $default,) {final _that = this;
 switch (_that) {
 case _CreateVoucherState():
 return $default(_that.createStatus,_that.errorMessage,_that.response,_that.branches,_that.branchesStatus);case _:
@@ -207,7 +206,7 @@ return $default(_that.createStatus,_that.errorMessage,_that.response,_that.branc
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( CreateVoucherStatus createStatus,  String? errorMessage,  CreateVoucherResponse? response,  List<BranchInfoResponse> branches,  BranchListLoadStatus branchesStatus)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( CreateVoucherStatus createStatus,  Object? errorMessage,  CreateVoucherResponse? response,  List<BranchInfoResponse> branches,  BranchListLoadStatus branchesStatus)?  $default,) {final _that = this;
 switch (_that) {
 case _CreateVoucherState() when $default != null:
 return $default(_that.createStatus,_that.errorMessage,_that.response,_that.branches,_that.branchesStatus);case _:
@@ -226,7 +225,7 @@ class _CreateVoucherState implements CreateVoucherState {
   
 
 @override@JsonKey() final  CreateVoucherStatus createStatus;
-@override final  String? errorMessage;
+@override final  Object? errorMessage;
 @override final  CreateVoucherResponse? response;
  final  List<BranchInfoResponse> _branches;
 @override@JsonKey() List<BranchInfoResponse> get branches {
@@ -247,12 +246,12 @@ _$CreateVoucherStateCopyWith<_CreateVoucherState> get copyWith => __$CreateVouch
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateVoucherState&&(identical(other.createStatus, createStatus) || other.createStatus == createStatus)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.response, response) || other.response == response)&&const DeepCollectionEquality().equals(other._branches, _branches)&&(identical(other.branchesStatus, branchesStatus) || other.branchesStatus == branchesStatus));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateVoucherState&&(identical(other.createStatus, createStatus) || other.createStatus == createStatus)&&const DeepCollectionEquality().equals(other.errorMessage, errorMessage)&&(identical(other.response, response) || other.response == response)&&const DeepCollectionEquality().equals(other._branches, _branches)&&(identical(other.branchesStatus, branchesStatus) || other.branchesStatus == branchesStatus));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,createStatus,errorMessage,response,const DeepCollectionEquality().hash(_branches),branchesStatus);
+int get hashCode => Object.hash(runtimeType,createStatus,const DeepCollectionEquality().hash(errorMessage),response,const DeepCollectionEquality().hash(_branches),branchesStatus);
 
 @override
 String toString() {
@@ -267,7 +266,7 @@ abstract mixin class _$CreateVoucherStateCopyWith<$Res> implements $CreateVouche
   factory _$CreateVoucherStateCopyWith(_CreateVoucherState value, $Res Function(_CreateVoucherState) _then) = __$CreateVoucherStateCopyWithImpl;
 @override @useResult
 $Res call({
- CreateVoucherStatus createStatus, String? errorMessage, CreateVoucherResponse? response, List<BranchInfoResponse> branches, BranchListLoadStatus branchesStatus
+ CreateVoucherStatus createStatus, Object? errorMessage, CreateVoucherResponse? response, List<BranchInfoResponse> branches, BranchListLoadStatus branchesStatus
 });
 
 
@@ -287,8 +286,7 @@ class __$CreateVoucherStateCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? createStatus = null,Object? errorMessage = freezed,Object? response = freezed,Object? branches = null,Object? branchesStatus = null,}) {
   return _then(_CreateVoucherState(
 createStatus: null == createStatus ? _self.createStatus : createStatus // ignore: cast_nullable_to_non_nullable
-as CreateVoucherStatus,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
-as String?,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
+as CreateVoucherStatus,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage ,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
 as CreateVoucherResponse?,branches: null == branches ? _self._branches : branches // ignore: cast_nullable_to_non_nullable
 as List<BranchInfoResponse>,branchesStatus: null == branchesStatus ? _self.branchesStatus : branchesStatus // ignore: cast_nullable_to_non_nullable
 as BranchListLoadStatus,

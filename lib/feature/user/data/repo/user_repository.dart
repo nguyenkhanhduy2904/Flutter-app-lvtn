@@ -66,9 +66,12 @@ class UserRepository {
   Future<ApiResponse<PageResponse<StaffInfo>>> getStaff(
     String? status,
     int page,
-    int size,
-  ) {
-    return _userApi.getStaff(status, page, size);
+    int size, {
+    // NON-UI CHANGE: optional staff list filters
+    String? branchId,
+    String? name,
+  }) {
+    return _userApi.getStaff(status, branchId, name, page, size);
   }
 
   Future<ApiResponse<StaffInfo>> updateStaff(

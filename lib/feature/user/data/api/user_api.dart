@@ -46,7 +46,11 @@ abstract class UserApi {
 
   @GET("/user/staff")
   Future<ApiResponse<PageResponse<StaffInfo>>> getStaff(
-    @QUERY("status") String? status,
+    // NON-UI CHANGE: was @QUERY, which never sent status
+    @Query("status") String? status,
+    // NON-UI CHANGE: new staff list filters
+    @Query("branchId") String? branchId,
+    @Query("name") String? name,
     @Query("page") int page,
     @Query("size") int size,
   );

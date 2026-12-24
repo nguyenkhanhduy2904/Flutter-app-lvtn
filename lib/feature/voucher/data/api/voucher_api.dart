@@ -24,6 +24,13 @@ abstract class VoucherApi {
     @Body() ClaimVoucherRequest request,
   );
 
+  // Switches a voucher on or off. The body is {"status": "ACTIVE" or "INACTIVE"}.
+  @PATCH("/voucher2/{voucherId}/status")
+  Future<ApiResponse<VoucherResponse>> updateStatus(
+    @Path("voucherId") String voucherId,
+    @Body() Map<String, dynamic> body,
+  );
+
   @GET("/voucher2/my-vouchers")
   Future<ApiResponse<PageResponse<VoucherResponse>>> getMyVouchers(
     @Query("status") String? status,

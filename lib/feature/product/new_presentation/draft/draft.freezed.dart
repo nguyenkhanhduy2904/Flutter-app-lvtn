@@ -15,7 +15,10 @@ T _$identity<T>(T value) => value;
 mixin _$ProductDraft {
 
  String get name; String get desc; String get unitPrice;// text, parsed at the end
- List<String> get tagIds; List<XFile> get images; List<OptionDraft> get options; List<SizeDraft> get sizes;
+ Map<String, String> get tags;// id to name, only ids are sent
+ List<XFile> get images;// picked on this device
+// edit only: images the product already has, and whether it is on sale
+ List<ProductImageResponse> get existingImages; ProductStatus get status; List<OptionDraft> get options; List<SizeDraft> get sizes;
 /// Create a copy of ProductDraft
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -26,16 +29,16 @@ $ProductDraftCopyWith<ProductDraft> get copyWith => _$ProductDraftCopyWithImpl<P
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductDraft&&(identical(other.name, name) || other.name == name)&&(identical(other.desc, desc) || other.desc == desc)&&(identical(other.unitPrice, unitPrice) || other.unitPrice == unitPrice)&&const DeepCollectionEquality().equals(other.tagIds, tagIds)&&const DeepCollectionEquality().equals(other.images, images)&&const DeepCollectionEquality().equals(other.options, options)&&const DeepCollectionEquality().equals(other.sizes, sizes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductDraft&&(identical(other.name, name) || other.name == name)&&(identical(other.desc, desc) || other.desc == desc)&&(identical(other.unitPrice, unitPrice) || other.unitPrice == unitPrice)&&const DeepCollectionEquality().equals(other.tags, tags)&&const DeepCollectionEquality().equals(other.images, images)&&const DeepCollectionEquality().equals(other.existingImages, existingImages)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.options, options)&&const DeepCollectionEquality().equals(other.sizes, sizes));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,name,desc,unitPrice,const DeepCollectionEquality().hash(tagIds),const DeepCollectionEquality().hash(images),const DeepCollectionEquality().hash(options),const DeepCollectionEquality().hash(sizes));
+int get hashCode => Object.hash(runtimeType,name,desc,unitPrice,const DeepCollectionEquality().hash(tags),const DeepCollectionEquality().hash(images),const DeepCollectionEquality().hash(existingImages),status,const DeepCollectionEquality().hash(options),const DeepCollectionEquality().hash(sizes));
 
 @override
 String toString() {
-  return 'ProductDraft(name: $name, desc: $desc, unitPrice: $unitPrice, tagIds: $tagIds, images: $images, options: $options, sizes: $sizes)';
+  return 'ProductDraft(name: $name, desc: $desc, unitPrice: $unitPrice, tags: $tags, images: $images, existingImages: $existingImages, status: $status, options: $options, sizes: $sizes)';
 }
 
 
@@ -46,7 +49,7 @@ abstract mixin class $ProductDraftCopyWith<$Res>  {
   factory $ProductDraftCopyWith(ProductDraft value, $Res Function(ProductDraft) _then) = _$ProductDraftCopyWithImpl;
 @useResult
 $Res call({
- String name, String desc, String unitPrice, List<String> tagIds, List<XFile> images, List<OptionDraft> options, List<SizeDraft> sizes
+ String name, String desc, String unitPrice, Map<String, String> tags, List<XFile> images, List<ProductImageResponse> existingImages, ProductStatus status, List<OptionDraft> options, List<SizeDraft> sizes
 });
 
 
@@ -63,14 +66,16 @@ class _$ProductDraftCopyWithImpl<$Res>
 
 /// Create a copy of ProductDraft
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? desc = null,Object? unitPrice = null,Object? tagIds = null,Object? images = null,Object? options = null,Object? sizes = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? desc = null,Object? unitPrice = null,Object? tags = null,Object? images = null,Object? existingImages = null,Object? status = null,Object? options = null,Object? sizes = null,}) {
   return _then(_self.copyWith(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,desc: null == desc ? _self.desc : desc // ignore: cast_nullable_to_non_nullable
 as String,unitPrice: null == unitPrice ? _self.unitPrice : unitPrice // ignore: cast_nullable_to_non_nullable
-as String,tagIds: null == tagIds ? _self.tagIds : tagIds // ignore: cast_nullable_to_non_nullable
-as List<String>,images: null == images ? _self.images : images // ignore: cast_nullable_to_non_nullable
-as List<XFile>,options: null == options ? _self.options : options // ignore: cast_nullable_to_non_nullable
+as String,tags: null == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
+as Map<String, String>,images: null == images ? _self.images : images // ignore: cast_nullable_to_non_nullable
+as List<XFile>,existingImages: null == existingImages ? _self.existingImages : existingImages // ignore: cast_nullable_to_non_nullable
+as List<ProductImageResponse>,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as ProductStatus,options: null == options ? _self.options : options // ignore: cast_nullable_to_non_nullable
 as List<OptionDraft>,sizes: null == sizes ? _self.sizes : sizes // ignore: cast_nullable_to_non_nullable
 as List<SizeDraft>,
   ));
@@ -157,10 +162,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String desc,  String unitPrice,  List<String> tagIds,  List<XFile> images,  List<OptionDraft> options,  List<SizeDraft> sizes)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String desc,  String unitPrice,  Map<String, String> tags,  List<XFile> images,  List<ProductImageResponse> existingImages,  ProductStatus status,  List<OptionDraft> options,  List<SizeDraft> sizes)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProductDraft() when $default != null:
-return $default(_that.name,_that.desc,_that.unitPrice,_that.tagIds,_that.images,_that.options,_that.sizes);case _:
+return $default(_that.name,_that.desc,_that.unitPrice,_that.tags,_that.images,_that.existingImages,_that.status,_that.options,_that.sizes);case _:
   return orElse();
 
 }
@@ -178,10 +183,10 @@ return $default(_that.name,_that.desc,_that.unitPrice,_that.tagIds,_that.images,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String desc,  String unitPrice,  List<String> tagIds,  List<XFile> images,  List<OptionDraft> options,  List<SizeDraft> sizes)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String desc,  String unitPrice,  Map<String, String> tags,  List<XFile> images,  List<ProductImageResponse> existingImages,  ProductStatus status,  List<OptionDraft> options,  List<SizeDraft> sizes)  $default,) {final _that = this;
 switch (_that) {
 case _ProductDraft():
-return $default(_that.name,_that.desc,_that.unitPrice,_that.tagIds,_that.images,_that.options,_that.sizes);case _:
+return $default(_that.name,_that.desc,_that.unitPrice,_that.tags,_that.images,_that.existingImages,_that.status,_that.options,_that.sizes);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -198,10 +203,10 @@ return $default(_that.name,_that.desc,_that.unitPrice,_that.tagIds,_that.images,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String desc,  String unitPrice,  List<String> tagIds,  List<XFile> images,  List<OptionDraft> options,  List<SizeDraft> sizes)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String desc,  String unitPrice,  Map<String, String> tags,  List<XFile> images,  List<ProductImageResponse> existingImages,  ProductStatus status,  List<OptionDraft> options,  List<SizeDraft> sizes)?  $default,) {final _that = this;
 switch (_that) {
 case _ProductDraft() when $default != null:
-return $default(_that.name,_that.desc,_that.unitPrice,_that.tagIds,_that.images,_that.options,_that.sizes);case _:
+return $default(_that.name,_that.desc,_that.unitPrice,_that.tags,_that.images,_that.existingImages,_that.status,_that.options,_that.sizes);case _:
   return null;
 
 }
@@ -213,28 +218,42 @@ return $default(_that.name,_that.desc,_that.unitPrice,_that.tagIds,_that.images,
 
 
 class _ProductDraft implements ProductDraft {
-  const _ProductDraft({this.name = '', this.desc = '', this.unitPrice = '', final  List<String> tagIds = const [], final  List<XFile> images = const [], final  List<OptionDraft> options = const [], final  List<SizeDraft> sizes = const []}): _tagIds = tagIds,_images = images,_options = options,_sizes = sizes;
+  const _ProductDraft({this.name = '', this.desc = '', this.unitPrice = '', final  Map<String, String> tags = const {}, final  List<XFile> images = const [], final  List<ProductImageResponse> existingImages = const [], this.status = ProductStatus.ACTIVE, final  List<OptionDraft> options = const [], final  List<SizeDraft> sizes = const []}): _tags = tags,_images = images,_existingImages = existingImages,_options = options,_sizes = sizes;
   
 
 @override@JsonKey() final  String name;
 @override@JsonKey() final  String desc;
 @override@JsonKey() final  String unitPrice;
 // text, parsed at the end
- final  List<String> _tagIds;
+ final  Map<String, String> _tags;
 // text, parsed at the end
-@override@JsonKey() List<String> get tagIds {
-  if (_tagIds is EqualUnmodifiableListView) return _tagIds;
+@override@JsonKey() Map<String, String> get tags {
+  if (_tags is EqualUnmodifiableMapView) return _tags;
   // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_tagIds);
+  return EqualUnmodifiableMapView(_tags);
 }
 
+// id to name, only ids are sent
  final  List<XFile> _images;
+// id to name, only ids are sent
 @override@JsonKey() List<XFile> get images {
   if (_images is EqualUnmodifiableListView) return _images;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_images);
 }
 
+// picked on this device
+// edit only: images the product already has, and whether it is on sale
+ final  List<ProductImageResponse> _existingImages;
+// picked on this device
+// edit only: images the product already has, and whether it is on sale
+@override@JsonKey() List<ProductImageResponse> get existingImages {
+  if (_existingImages is EqualUnmodifiableListView) return _existingImages;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_existingImages);
+}
+
+@override@JsonKey() final  ProductStatus status;
  final  List<OptionDraft> _options;
 @override@JsonKey() List<OptionDraft> get options {
   if (_options is EqualUnmodifiableListView) return _options;
@@ -260,16 +279,16 @@ _$ProductDraftCopyWith<_ProductDraft> get copyWith => __$ProductDraftCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductDraft&&(identical(other.name, name) || other.name == name)&&(identical(other.desc, desc) || other.desc == desc)&&(identical(other.unitPrice, unitPrice) || other.unitPrice == unitPrice)&&const DeepCollectionEquality().equals(other._tagIds, _tagIds)&&const DeepCollectionEquality().equals(other._images, _images)&&const DeepCollectionEquality().equals(other._options, _options)&&const DeepCollectionEquality().equals(other._sizes, _sizes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductDraft&&(identical(other.name, name) || other.name == name)&&(identical(other.desc, desc) || other.desc == desc)&&(identical(other.unitPrice, unitPrice) || other.unitPrice == unitPrice)&&const DeepCollectionEquality().equals(other._tags, _tags)&&const DeepCollectionEquality().equals(other._images, _images)&&const DeepCollectionEquality().equals(other._existingImages, _existingImages)&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other._options, _options)&&const DeepCollectionEquality().equals(other._sizes, _sizes));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,name,desc,unitPrice,const DeepCollectionEquality().hash(_tagIds),const DeepCollectionEquality().hash(_images),const DeepCollectionEquality().hash(_options),const DeepCollectionEquality().hash(_sizes));
+int get hashCode => Object.hash(runtimeType,name,desc,unitPrice,const DeepCollectionEquality().hash(_tags),const DeepCollectionEquality().hash(_images),const DeepCollectionEquality().hash(_existingImages),status,const DeepCollectionEquality().hash(_options),const DeepCollectionEquality().hash(_sizes));
 
 @override
 String toString() {
-  return 'ProductDraft(name: $name, desc: $desc, unitPrice: $unitPrice, tagIds: $tagIds, images: $images, options: $options, sizes: $sizes)';
+  return 'ProductDraft(name: $name, desc: $desc, unitPrice: $unitPrice, tags: $tags, images: $images, existingImages: $existingImages, status: $status, options: $options, sizes: $sizes)';
 }
 
 
@@ -280,7 +299,7 @@ abstract mixin class _$ProductDraftCopyWith<$Res> implements $ProductDraftCopyWi
   factory _$ProductDraftCopyWith(_ProductDraft value, $Res Function(_ProductDraft) _then) = __$ProductDraftCopyWithImpl;
 @override @useResult
 $Res call({
- String name, String desc, String unitPrice, List<String> tagIds, List<XFile> images, List<OptionDraft> options, List<SizeDraft> sizes
+ String name, String desc, String unitPrice, Map<String, String> tags, List<XFile> images, List<ProductImageResponse> existingImages, ProductStatus status, List<OptionDraft> options, List<SizeDraft> sizes
 });
 
 
@@ -297,14 +316,16 @@ class __$ProductDraftCopyWithImpl<$Res>
 
 /// Create a copy of ProductDraft
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? desc = null,Object? unitPrice = null,Object? tagIds = null,Object? images = null,Object? options = null,Object? sizes = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? desc = null,Object? unitPrice = null,Object? tags = null,Object? images = null,Object? existingImages = null,Object? status = null,Object? options = null,Object? sizes = null,}) {
   return _then(_ProductDraft(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,desc: null == desc ? _self.desc : desc // ignore: cast_nullable_to_non_nullable
 as String,unitPrice: null == unitPrice ? _self.unitPrice : unitPrice // ignore: cast_nullable_to_non_nullable
-as String,tagIds: null == tagIds ? _self._tagIds : tagIds // ignore: cast_nullable_to_non_nullable
-as List<String>,images: null == images ? _self._images : images // ignore: cast_nullable_to_non_nullable
-as List<XFile>,options: null == options ? _self._options : options // ignore: cast_nullable_to_non_nullable
+as String,tags: null == tags ? _self._tags : tags // ignore: cast_nullable_to_non_nullable
+as Map<String, String>,images: null == images ? _self._images : images // ignore: cast_nullable_to_non_nullable
+as List<XFile>,existingImages: null == existingImages ? _self._existingImages : existingImages // ignore: cast_nullable_to_non_nullable
+as List<ProductImageResponse>,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as ProductStatus,options: null == options ? _self._options : options // ignore: cast_nullable_to_non_nullable
 as List<OptionDraft>,sizes: null == sizes ? _self._sizes : sizes // ignore: cast_nullable_to_non_nullable
 as List<SizeDraft>,
   ));
@@ -1125,6 +1146,8 @@ as List<SizeIngredientDraft>,
 mixin _$SizeIngredientDraft {
 
  String get id; String get ingredientId;// '' = not chosen yet
+ String get ingredientName;// for display, not sent
+ String get unit;// for display, not sent
  String get quantity;
 /// Create a copy of SizeIngredientDraft
 /// with the given fields replaced by the non-null parameter values.
@@ -1136,16 +1159,16 @@ $SizeIngredientDraftCopyWith<SizeIngredientDraft> get copyWith => _$SizeIngredie
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SizeIngredientDraft&&(identical(other.id, id) || other.id == id)&&(identical(other.ingredientId, ingredientId) || other.ingredientId == ingredientId)&&(identical(other.quantity, quantity) || other.quantity == quantity));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SizeIngredientDraft&&(identical(other.id, id) || other.id == id)&&(identical(other.ingredientId, ingredientId) || other.ingredientId == ingredientId)&&(identical(other.ingredientName, ingredientName) || other.ingredientName == ingredientName)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.quantity, quantity) || other.quantity == quantity));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,ingredientId,quantity);
+int get hashCode => Object.hash(runtimeType,id,ingredientId,ingredientName,unit,quantity);
 
 @override
 String toString() {
-  return 'SizeIngredientDraft(id: $id, ingredientId: $ingredientId, quantity: $quantity)';
+  return 'SizeIngredientDraft(id: $id, ingredientId: $ingredientId, ingredientName: $ingredientName, unit: $unit, quantity: $quantity)';
 }
 
 
@@ -1156,7 +1179,7 @@ abstract mixin class $SizeIngredientDraftCopyWith<$Res>  {
   factory $SizeIngredientDraftCopyWith(SizeIngredientDraft value, $Res Function(SizeIngredientDraft) _then) = _$SizeIngredientDraftCopyWithImpl;
 @useResult
 $Res call({
- String id, String ingredientId, String quantity
+ String id, String ingredientId, String ingredientName, String unit, String quantity
 });
 
 
@@ -1173,10 +1196,12 @@ class _$SizeIngredientDraftCopyWithImpl<$Res>
 
 /// Create a copy of SizeIngredientDraft
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? ingredientId = null,Object? quantity = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? ingredientId = null,Object? ingredientName = null,Object? unit = null,Object? quantity = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,ingredientId: null == ingredientId ? _self.ingredientId : ingredientId // ignore: cast_nullable_to_non_nullable
+as String,ingredientName: null == ingredientName ? _self.ingredientName : ingredientName // ignore: cast_nullable_to_non_nullable
+as String,unit: null == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
 as String,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -1263,10 +1288,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String ingredientId,  String quantity)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String ingredientId,  String ingredientName,  String unit,  String quantity)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SizeIngredientDraft() when $default != null:
-return $default(_that.id,_that.ingredientId,_that.quantity);case _:
+return $default(_that.id,_that.ingredientId,_that.ingredientName,_that.unit,_that.quantity);case _:
   return orElse();
 
 }
@@ -1284,10 +1309,10 @@ return $default(_that.id,_that.ingredientId,_that.quantity);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String ingredientId,  String quantity)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String ingredientId,  String ingredientName,  String unit,  String quantity)  $default,) {final _that = this;
 switch (_that) {
 case _SizeIngredientDraft():
-return $default(_that.id,_that.ingredientId,_that.quantity);case _:
+return $default(_that.id,_that.ingredientId,_that.ingredientName,_that.unit,_that.quantity);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1304,10 +1329,10 @@ return $default(_that.id,_that.ingredientId,_that.quantity);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String ingredientId,  String quantity)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String ingredientId,  String ingredientName,  String unit,  String quantity)?  $default,) {final _that = this;
 switch (_that) {
 case _SizeIngredientDraft() when $default != null:
-return $default(_that.id,_that.ingredientId,_that.quantity);case _:
+return $default(_that.id,_that.ingredientId,_that.ingredientName,_that.unit,_that.quantity);case _:
   return null;
 
 }
@@ -1319,12 +1344,16 @@ return $default(_that.id,_that.ingredientId,_that.quantity);case _:
 
 
 class _SizeIngredientDraft implements SizeIngredientDraft {
-  const _SizeIngredientDraft({required this.id, this.ingredientId = '', this.quantity = ''});
+  const _SizeIngredientDraft({required this.id, this.ingredientId = '', this.ingredientName = '', this.unit = '', this.quantity = ''});
   
 
 @override final  String id;
 @override@JsonKey() final  String ingredientId;
 // '' = not chosen yet
+@override@JsonKey() final  String ingredientName;
+// for display, not sent
+@override@JsonKey() final  String unit;
+// for display, not sent
 @override@JsonKey() final  String quantity;
 
 /// Create a copy of SizeIngredientDraft
@@ -1337,16 +1366,16 @@ _$SizeIngredientDraftCopyWith<_SizeIngredientDraft> get copyWith => __$SizeIngre
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SizeIngredientDraft&&(identical(other.id, id) || other.id == id)&&(identical(other.ingredientId, ingredientId) || other.ingredientId == ingredientId)&&(identical(other.quantity, quantity) || other.quantity == quantity));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SizeIngredientDraft&&(identical(other.id, id) || other.id == id)&&(identical(other.ingredientId, ingredientId) || other.ingredientId == ingredientId)&&(identical(other.ingredientName, ingredientName) || other.ingredientName == ingredientName)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.quantity, quantity) || other.quantity == quantity));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,ingredientId,quantity);
+int get hashCode => Object.hash(runtimeType,id,ingredientId,ingredientName,unit,quantity);
 
 @override
 String toString() {
-  return 'SizeIngredientDraft(id: $id, ingredientId: $ingredientId, quantity: $quantity)';
+  return 'SizeIngredientDraft(id: $id, ingredientId: $ingredientId, ingredientName: $ingredientName, unit: $unit, quantity: $quantity)';
 }
 
 
@@ -1357,7 +1386,7 @@ abstract mixin class _$SizeIngredientDraftCopyWith<$Res> implements $SizeIngredi
   factory _$SizeIngredientDraftCopyWith(_SizeIngredientDraft value, $Res Function(_SizeIngredientDraft) _then) = __$SizeIngredientDraftCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String ingredientId, String quantity
+ String id, String ingredientId, String ingredientName, String unit, String quantity
 });
 
 
@@ -1374,10 +1403,12 @@ class __$SizeIngredientDraftCopyWithImpl<$Res>
 
 /// Create a copy of SizeIngredientDraft
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? ingredientId = null,Object? quantity = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? ingredientId = null,Object? ingredientName = null,Object? unit = null,Object? quantity = null,}) {
   return _then(_SizeIngredientDraft(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,ingredientId: null == ingredientId ? _self.ingredientId : ingredientId // ignore: cast_nullable_to_non_nullable
+as String,ingredientName: null == ingredientName ? _self.ingredientName : ingredientName // ignore: cast_nullable_to_non_nullable
+as String,unit: null == unit ? _self.unit : unit // ignore: cast_nullable_to_non_nullable
 as String,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
 as String,
   ));

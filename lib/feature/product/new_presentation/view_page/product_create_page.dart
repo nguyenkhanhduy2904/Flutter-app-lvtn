@@ -1,10 +1,12 @@
+import 'package:restaurant_app_fe/share/api_error_text.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:restaurant_app_fe/feature/product/enum/product_enum.dart';
+import 'package:restaurant_app_fe/feature/product/new_presentation/draft/draft.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/state/product_create_state.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_model/product_create_view_model.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/basic_step.dart';
+import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/confirm_dialog.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/image_step.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/option_step.dart';
 import 'package:restaurant_app_fe/feature/product/new_presentation/view_page/review_step.dart';
@@ -28,28 +30,32 @@ class _ProductCreatePageState extends ConsumerState<ProductCreatePage> {
     for (final s in ProductCreateStep.values) s: GlobalKey<ShadFormState>(),
   };
 
-  static const _titles = {
-    ProductCreateStep.basics: 'Basics',
-    ProductCreateStep.images: 'Images',
-    ProductCreateStep.options: 'Options',
-    ProductCreateStep.sizes: 'Sizes',
-    ProductCreateStep.review: 'Review',
-  };
-
-  @override
-  void initState() {
-    super.initState();
-    Future.microtask(
-      () => ref.read(productCreateViewModelProvider.notifier).loadLookup(),
-    );
-  }
-
   void _onNext() {
     final step = ref.read(productCreateViewModelProvider).step;
     // currentState is null for steps without a ShadForm (images, review)
     final form = _formKeys[step]!.currentState;
     if (form != null && !form.saveAndValidate()) return;
     ref.read(productCreateViewModelProvider.notifier).next();
+  }
+
+  String _title(ProductCreateStep step) => switch (step) {
+    ProductCreateStep.basics => context.l10n.basics,
+    ProductCreateStep.images => context.l10n.create_step_images,
+    ProductCreateStep.options => context.l10n.create_step_options,
+    ProductCreateStep.sizes => context.l10n.create_step_sizes,
+    ProductCreateStep.review => context.l10n.create_step_review,
+  };
+
+  Future<void> _confirmDiscard() async {
+    final discard = await confirmDestructive(
+      context,
+      title: context.l10n.create_discard_title,
+      description: context.l10n.create_discard_body,
+      keepLabel: context.l10n.create_keep_editing,
+      confirmLabel: context.l10n.create_discard,
+    );
+    // pop() skips PopScope, so this doesn't ask again
+    if (discard && mounted) context.pop();
   }
 
   @override
@@ -65,11 +71,13 @@ class _ProductCreatePageState extends ConsumerState<ProductCreatePage> {
         AppToast.success(context, title: context.l10n.productCreated);
         context.pop(true);
       } else if (next == ProductSubmitStatus.failure) {
+        final error = ref.read(productCreateViewModelProvider).error;
         AppToast.error(
           context,
-          title:
-              ref.read(productCreateViewModelProvider).error ??
-              'Could not create the product',
+          title: context.l10n.create_failed,
+          description: error is ImageUploadFailed
+              ? context.l10n.uploadError
+              : apiErrorText(context.l10n, error),
         );
       }
     });
@@ -78,24 +86,30 @@ class _ProductCreatePageState extends ConsumerState<ProductCreatePage> {
     final step = state.step;
     final isFirst = step == ProductCreateStep.values.first;
     final isLast = step == ProductCreateStep.review;
+    final hasInput = state.draft != const ProductDraft();
 
     return PopScope(
-      canPop: !submitting, // don't leave mid-upload
+      canPop: !submitting && !hasInput,
+      onPopInvokedWithResult: (didPop, _) {
+        // never leave mid-upload
+        if (!didPop && !submitting) _confirmDiscard();
+      },
       child: Scaffold(
         appBar: AppAppBar(
-          title: context.l10n.newProduct('${_titles[step]}'),
-          leading: AppBackButton(),
+          title: context.l10n.newProduct(_title(step)),
+          leading: AppBackButton(
+            onPressed: () => Navigator.of(context).maybePop(),
+          ),
         ),
         body: AppLoadingOverlay(
-          isLoading:
-              submitting || state.formStatus == ProductFormLoadStatus.loading,
+          isLoading: submitting,
           child: Column(
             children: [
               _StepHeader(
                 current: step.index,
-                total: ProductCreateStep.values.length,
+                labels: ProductCreateStep.values.map(_title).toList(),
               ),
-              Expanded(child: _buildBody(state, step)),
+              Expanded(child: _buildBody(step)),
             ],
           ),
         ),
@@ -118,7 +132,11 @@ class _ProductCreatePageState extends ConsumerState<ProductCreatePage> {
                     onPressed: submitting
                         ? null
                         : (isLast ? vm.submit : _onNext),
-                    child: Text(isLast ? 'Create product' : 'Next'),
+                    child: Text(
+                      isLast
+                          ? context.l10n.create_submit
+                          : context.l10n.create_next,
+                    ),
                   ),
                 ),
               ],
@@ -129,26 +147,9 @@ class _ProductCreatePageState extends ConsumerState<ProductCreatePage> {
     );
   }
 
-  Widget _buildBody(ProductCreateState state, ProductCreateStep step) {
-    if (state.formStatus == ProductFormLoadStatus.failure) {
-      return Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(context.l10n.couldNotLoadTags),
-            const SizedBox(height: 12),
-            ShadButton.outline(
-              onPressed: () => ref
-                  .read(productCreateViewModelProvider.notifier)
-                  .loadLookup(),
-              child: Text(context.l10n.retry),
-            ),
-          ],
-        ),
-      );
-    }
-
+  Widget _buildBody(ProductCreateStep step) {
     return SingleChildScrollView(
+      key: ValueKey(step), // each step starts at the top
       padding: const EdgeInsets.all(16),
       child: switch (step) {
         ProductCreateStep.basics => BasicsStep(formKey: _formKeys[step]!),
@@ -162,8 +163,9 @@ class _ProductCreatePageState extends ConsumerState<ProductCreatePage> {
 }
 
 class _StepHeader extends StatelessWidget {
-  const _StepHeader({required this.current, required this.total});
-  final int current, total;
+  const _StepHeader({required this.current, required this.labels});
+  final int current;
+  final List<String> labels;
 
   @override
   Widget build(BuildContext context) {
@@ -172,19 +174,35 @@ class _StepHeader extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
       child: Row(
         children: [
-          for (var i = 0; i < total; i++) ...[
+          for (var i = 0; i < labels.length; i++) ...[
             Expanded(
-              child: Container(
-                height: 4,
-                decoration: BoxDecoration(
-                  color: i <= current
-                      ? theme.colorScheme.primary
-                      : theme.colorScheme.muted,
-                  borderRadius: BorderRadius.circular(2),
-                ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Container(
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: i <= current
+                          ? theme.colorScheme.primary
+                          : theme.colorScheme.muted,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    labels[i],
+                    maxLines: 1,
+                    softWrap: false,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: i == current
+                        ? theme.textTheme.small
+                        : theme.textTheme.muted,
+                  ),
+                ],
               ),
             ),
-            if (i < total - 1) const SizedBox(width: 6),
+            if (i < labels.length - 1) const SizedBox(width: 6),
           ],
         ],
       ),

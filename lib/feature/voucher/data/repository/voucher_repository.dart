@@ -30,6 +30,14 @@ class VoucherRepository {
     return _voucherApi.claimVoucher(request);
   }
 
+  // Sends the new status of one voucher to the server.
+  Future<ApiResponse<VoucherResponse>> updateStatus(
+    String voucherId,
+    String status,
+  ) {
+    return _voucherApi.updateStatus(voucherId, {'status': status});
+  }
+
   Future<ApiResponse<PageResponse<VoucherResponse>>> getMyVouchers(
     String? status,
     int page,

@@ -29,6 +29,7 @@ _Order2ItemDto _$Order2ItemDtoFromJson(Map<String, dynamic> json) =>
       itemStock: json['itemStock'] == null
           ? null
           : ItemStock.fromJson(json['itemStock'] as Map<String, dynamic>),
+      reviewed: json['reviewed'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$Order2ItemDtoToJson(_Order2ItemDto instance) =>
@@ -46,4 +47,5 @@ Map<String, dynamic> _$Order2ItemDtoToJson(_Order2ItemDto instance) =>
       'optionItemNames': instance.optionItemNames,
       'thumbnailUrl': instance.thumbnailUrl,
       'itemStock': instance.itemStock,
+      'reviewed': instance.reviewed,
     };

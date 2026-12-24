@@ -2,7 +2,7 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:restaurant_app_fe/feature/ingredient/data/repo/ingredient_repository.dart';
+import 'package:restaurant_app_fe/feature/ingredient/data/dto/response/ingredient_dto.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/request/create_product_request.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/request/product_ingredient_request.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/request/product_option_item_request.dart';
@@ -46,14 +46,14 @@ class ProductCreateViewModel extends Notifier<ProductCreateState> {
     String? name,
     String? desc,
     String? unitPrice,
-    List<String>? tagIds,
+    Map<String, String>? tags,
   }) {
     state = state.copyWith(
       draft: state.draft.copyWith(
         name: name ?? state.draft.name,
         desc: desc ?? state.draft.desc,
         unitPrice: unitPrice ?? state.draft.unitPrice,
-        tagIds: tagIds ?? state.draft.tagIds,
+        tags: tags ?? state.draft.tags,
       ),
     );
   }
@@ -167,7 +167,7 @@ class ProductCreateViewModel extends Notifier<ProductCreateState> {
   void updateSizeIngredient(
     String sizeId,
     String rowId, {
-    String? ingredientId,
+    IngredientDto? ingredient,
     String? quantity,
   }) => _editSize(
     sizeId,
@@ -176,7 +176,9 @@ class ProductCreateViewModel extends Notifier<ProductCreateState> {
         for (final i in s.ingredients)
           i.id == rowId
               ? i.copyWith(
-                  ingredientId: ingredientId ?? i.ingredientId,
+                  ingredientId: ingredient?.id ?? i.ingredientId,
+                  ingredientName: ingredient?.name ?? i.ingredientName,
+                  unit: ingredient?.unit ?? i.unit,
                   quantity: quantity ?? i.quantity,
                 )
               : i,
@@ -187,6 +189,15 @@ class ProductCreateViewModel extends Notifier<ProductCreateState> {
   //img
   void setImages(List<XFile> files) =>
       state = state.copyWith(draft: state.draft.copyWith(images: files));
+
+  void removeExistingImage(String imageId) => state = state.copyWith(
+    draft: state.draft.copyWith(
+      existingImages: [
+        for (final i in state.draft.existingImages)
+          if (i.id != imageId) i,
+      ],
+    ),
+  );
 
   Future<void> submit() async {
     state = state.copyWith(
@@ -202,7 +213,7 @@ class ProductCreateViewModel extends Notifier<ProductCreateState> {
       if (uploadIds == null) {
         state = state.copyWith(
           submitStatus: ProductSubmitStatus.failure,
-          error: 'Image upload failed',
+          error: const ImageUploadFailed(),
         );
         return;
       }
@@ -218,7 +229,7 @@ class ProductCreateViewModel extends Notifier<ProductCreateState> {
     } catch (error, stackTrace) {
       state = state.copyWith(
         submitStatus: ProductSubmitStatus.failure,
-        error: 'Could not create the product. Please try again.',
+        error: error,
       );
       debugPrint('Error: $error');
       debugPrintStack(stackTrace: stackTrace);
@@ -231,7 +242,7 @@ class ProductCreateViewModel extends Notifier<ProductCreateState> {
       name: draft.name.trim(),
       desc: draft.desc.trim(),
       unitPrice: Decimal.parse(draft.unitPrice.trim()),
-      tagIds: draft.tagIds.toSet(),
+      tagIds: draft.tags.keys.toSet(),
       options: [
         for (final o in draft.options)
           ProductOptionRequest(
@@ -258,39 +269,6 @@ class ProductCreateViewModel extends Notifier<ProductCreateState> {
           ),
       ],
     );
-  }
-
-  Future<void> loadLookup() async {
-    state = state.copyWith(
-      formStatus: ProductFormLoadStatus.loading,
-      error: null,
-    );
-
-    try {
-      final tagRepo = ref.read(productRepositoryProvider);
-      final ingredientRepo = ref.read(ingredientRepositoryProvider);
-
-      final tagResponse = await tagRepo.getTagList(null, 0, 20);
-
-      final ingredientReponse = await ingredientRepo.getIngredientList(
-        null,
-        0,
-        20,
-      );
-
-      state = state.copyWith(
-        tags: tagResponse.data?.content ?? [],
-        ingredients: ingredientReponse.data?.content ?? [],
-        formStatus: ProductFormLoadStatus.success,
-      );
-    } catch (error, stackTrace) {
-      state = state.copyWith(
-        formStatus: ProductFormLoadStatus.failure,
-        error: error.toString(),
-      );
-      debugPrint('Error: $error');
-      debugPrintStack(stackTrace: stackTrace);
-    }
   }
 
   void goTo(ProductCreateStep step) => state = state.copyWith(step: step);

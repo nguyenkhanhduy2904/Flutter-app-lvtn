@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$OrderCancelState {
 
- OrderCancelStatus get cancelStatus; String? get errorMessage; OrderDetailResponse? get response;
+ OrderCancelStatus get cancelStatus; Object? get errorMessage; OrderDetailResponse? get response;
 /// Create a copy of OrderCancelState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,12 +25,12 @@ $OrderCancelStateCopyWith<OrderCancelState> get copyWith => _$OrderCancelStateCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderCancelState&&(identical(other.cancelStatus, cancelStatus) || other.cancelStatus == cancelStatus)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.response, response) || other.response == response));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderCancelState&&(identical(other.cancelStatus, cancelStatus) || other.cancelStatus == cancelStatus)&&const DeepCollectionEquality().equals(other.errorMessage, errorMessage)&&(identical(other.response, response) || other.response == response));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,cancelStatus,errorMessage,response);
+int get hashCode => Object.hash(runtimeType,cancelStatus,const DeepCollectionEquality().hash(errorMessage),response);
 
 @override
 String toString() {
@@ -45,7 +45,7 @@ abstract mixin class $OrderCancelStateCopyWith<$Res>  {
   factory $OrderCancelStateCopyWith(OrderCancelState value, $Res Function(OrderCancelState) _then) = _$OrderCancelStateCopyWithImpl;
 @useResult
 $Res call({
- OrderCancelStatus cancelStatus, String? errorMessage, OrderDetailResponse? response
+ OrderCancelStatus cancelStatus, Object? errorMessage, OrderDetailResponse? response
 });
 
 
@@ -65,8 +65,7 @@ class _$OrderCancelStateCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') @override $Res call({Object? cancelStatus = null,Object? errorMessage = freezed,Object? response = freezed,}) {
   return _then(_self.copyWith(
 cancelStatus: null == cancelStatus ? _self.cancelStatus : cancelStatus // ignore: cast_nullable_to_non_nullable
-as OrderCancelStatus,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
-as String?,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
+as OrderCancelStatus,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage ,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
 as OrderDetailResponse?,
   ));
 }
@@ -164,7 +163,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( OrderCancelStatus cancelStatus,  String? errorMessage,  OrderDetailResponse? response)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( OrderCancelStatus cancelStatus,  Object? errorMessage,  OrderDetailResponse? response)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OrderCancelState() when $default != null:
 return $default(_that.cancelStatus,_that.errorMessage,_that.response);case _:
@@ -185,7 +184,7 @@ return $default(_that.cancelStatus,_that.errorMessage,_that.response);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( OrderCancelStatus cancelStatus,  String? errorMessage,  OrderDetailResponse? response)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( OrderCancelStatus cancelStatus,  Object? errorMessage,  OrderDetailResponse? response)  $default,) {final _that = this;
 switch (_that) {
 case _OrderCancelState():
 return $default(_that.cancelStatus,_that.errorMessage,_that.response);case _:
@@ -205,7 +204,7 @@ return $default(_that.cancelStatus,_that.errorMessage,_that.response);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( OrderCancelStatus cancelStatus,  String? errorMessage,  OrderDetailResponse? response)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( OrderCancelStatus cancelStatus,  Object? errorMessage,  OrderDetailResponse? response)?  $default,) {final _that = this;
 switch (_that) {
 case _OrderCancelState() when $default != null:
 return $default(_that.cancelStatus,_that.errorMessage,_that.response);case _:
@@ -224,7 +223,7 @@ class _OrderCancelState implements OrderCancelState {
   
 
 @override@JsonKey() final  OrderCancelStatus cancelStatus;
-@override final  String? errorMessage;
+@override final  Object? errorMessage;
 @override final  OrderDetailResponse? response;
 
 /// Create a copy of OrderCancelState
@@ -237,12 +236,12 @@ _$OrderCancelStateCopyWith<_OrderCancelState> get copyWith => __$OrderCancelStat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderCancelState&&(identical(other.cancelStatus, cancelStatus) || other.cancelStatus == cancelStatus)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.response, response) || other.response == response));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderCancelState&&(identical(other.cancelStatus, cancelStatus) || other.cancelStatus == cancelStatus)&&const DeepCollectionEquality().equals(other.errorMessage, errorMessage)&&(identical(other.response, response) || other.response == response));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,cancelStatus,errorMessage,response);
+int get hashCode => Object.hash(runtimeType,cancelStatus,const DeepCollectionEquality().hash(errorMessage),response);
 
 @override
 String toString() {
@@ -257,7 +256,7 @@ abstract mixin class _$OrderCancelStateCopyWith<$Res> implements $OrderCancelSta
   factory _$OrderCancelStateCopyWith(_OrderCancelState value, $Res Function(_OrderCancelState) _then) = __$OrderCancelStateCopyWithImpl;
 @override @useResult
 $Res call({
- OrderCancelStatus cancelStatus, String? errorMessage, OrderDetailResponse? response
+ OrderCancelStatus cancelStatus, Object? errorMessage, OrderDetailResponse? response
 });
 
 
@@ -277,8 +276,7 @@ class __$OrderCancelStateCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? cancelStatus = null,Object? errorMessage = freezed,Object? response = freezed,}) {
   return _then(_OrderCancelState(
 cancelStatus: null == cancelStatus ? _self.cancelStatus : cancelStatus // ignore: cast_nullable_to_non_nullable
-as OrderCancelStatus,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
-as String?,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
+as OrderCancelStatus,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage ,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
 as OrderDetailResponse?,
   ));
 }

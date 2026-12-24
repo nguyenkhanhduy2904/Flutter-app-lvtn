@@ -14,7 +14,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ProductCreateState {
 
- ProductCreateStep get step; List<TagResponse> get tags; List<IngredientDto> get ingredients; ProductFormLoadStatus get formStatus; String? get error; ProductSubmitStatus get submitStatus; ProductDraft get draft; CreateProductResponse? get response;
+ ProductCreateStep get step; Object? get error; ProductSubmitStatus get submitStatus; ProductDraft get draft; CreateProductResponse? get response;// edit only
+ ProductInfoLoadStatus get loadStatus; ProductDraft? get original;
 /// Create a copy of ProductCreateState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +26,16 @@ $ProductCreateStateCopyWith<ProductCreateState> get copyWith => _$ProductCreateS
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductCreateState&&(identical(other.step, step) || other.step == step)&&const DeepCollectionEquality().equals(other.tags, tags)&&const DeepCollectionEquality().equals(other.ingredients, ingredients)&&(identical(other.formStatus, formStatus) || other.formStatus == formStatus)&&(identical(other.error, error) || other.error == error)&&(identical(other.submitStatus, submitStatus) || other.submitStatus == submitStatus)&&(identical(other.draft, draft) || other.draft == draft)&&(identical(other.response, response) || other.response == response));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductCreateState&&(identical(other.step, step) || other.step == step)&&const DeepCollectionEquality().equals(other.error, error)&&(identical(other.submitStatus, submitStatus) || other.submitStatus == submitStatus)&&(identical(other.draft, draft) || other.draft == draft)&&(identical(other.response, response) || other.response == response)&&(identical(other.loadStatus, loadStatus) || other.loadStatus == loadStatus)&&(identical(other.original, original) || other.original == original));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,step,const DeepCollectionEquality().hash(tags),const DeepCollectionEquality().hash(ingredients),formStatus,error,submitStatus,draft,response);
+int get hashCode => Object.hash(runtimeType,step,const DeepCollectionEquality().hash(error),submitStatus,draft,response,loadStatus,original);
 
 @override
 String toString() {
-  return 'ProductCreateState(step: $step, tags: $tags, ingredients: $ingredients, formStatus: $formStatus, error: $error, submitStatus: $submitStatus, draft: $draft, response: $response)';
+  return 'ProductCreateState(step: $step, error: $error, submitStatus: $submitStatus, draft: $draft, response: $response, loadStatus: $loadStatus, original: $original)';
 }
 
 
@@ -45,11 +46,11 @@ abstract mixin class $ProductCreateStateCopyWith<$Res>  {
   factory $ProductCreateStateCopyWith(ProductCreateState value, $Res Function(ProductCreateState) _then) = _$ProductCreateStateCopyWithImpl;
 @useResult
 $Res call({
- ProductCreateStep step, List<TagResponse> tags, List<IngredientDto> ingredients, ProductFormLoadStatus formStatus, String? error, ProductSubmitStatus submitStatus, ProductDraft draft, CreateProductResponse? response
+ ProductCreateStep step, Object? error, ProductSubmitStatus submitStatus, ProductDraft draft, CreateProductResponse? response, ProductInfoLoadStatus loadStatus, ProductDraft? original
 });
 
 
-$ProductDraftCopyWith<$Res> get draft;$CreateProductResponseCopyWith<$Res>? get response;
+$ProductDraftCopyWith<$Res> get draft;$CreateProductResponseCopyWith<$Res>? get response;$ProductDraftCopyWith<$Res>? get original;
 
 }
 /// @nodoc
@@ -62,17 +63,15 @@ class _$ProductCreateStateCopyWithImpl<$Res>
 
 /// Create a copy of ProductCreateState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? step = null,Object? tags = null,Object? ingredients = null,Object? formStatus = null,Object? error = freezed,Object? submitStatus = null,Object? draft = null,Object? response = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? step = null,Object? error = freezed,Object? submitStatus = null,Object? draft = null,Object? response = freezed,Object? loadStatus = null,Object? original = freezed,}) {
   return _then(_self.copyWith(
 step: null == step ? _self.step : step // ignore: cast_nullable_to_non_nullable
-as ProductCreateStep,tags: null == tags ? _self.tags : tags // ignore: cast_nullable_to_non_nullable
-as List<TagResponse>,ingredients: null == ingredients ? _self.ingredients : ingredients // ignore: cast_nullable_to_non_nullable
-as List<IngredientDto>,formStatus: null == formStatus ? _self.formStatus : formStatus // ignore: cast_nullable_to_non_nullable
-as ProductFormLoadStatus,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
-as String?,submitStatus: null == submitStatus ? _self.submitStatus : submitStatus // ignore: cast_nullable_to_non_nullable
+as ProductCreateStep,error: freezed == error ? _self.error : error ,submitStatus: null == submitStatus ? _self.submitStatus : submitStatus // ignore: cast_nullable_to_non_nullable
 as ProductSubmitStatus,draft: null == draft ? _self.draft : draft // ignore: cast_nullable_to_non_nullable
 as ProductDraft,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
-as CreateProductResponse?,
+as CreateProductResponse?,loadStatus: null == loadStatus ? _self.loadStatus : loadStatus // ignore: cast_nullable_to_non_nullable
+as ProductInfoLoadStatus,original: freezed == original ? _self.original : original // ignore: cast_nullable_to_non_nullable
+as ProductDraft?,
   ));
 }
 /// Create a copy of ProductCreateState
@@ -95,6 +94,18 @@ $CreateProductResponseCopyWith<$Res>? get response {
 
   return $CreateProductResponseCopyWith<$Res>(_self.response!, (value) {
     return _then(_self.copyWith(response: value));
+  });
+}/// Create a copy of ProductCreateState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ProductDraftCopyWith<$Res>? get original {
+    if (_self.original == null) {
+    return null;
+  }
+
+  return $ProductDraftCopyWith<$Res>(_self.original!, (value) {
+    return _then(_self.copyWith(original: value));
   });
 }
 }
@@ -178,10 +189,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ProductCreateStep step,  List<TagResponse> tags,  List<IngredientDto> ingredients,  ProductFormLoadStatus formStatus,  String? error,  ProductSubmitStatus submitStatus,  ProductDraft draft,  CreateProductResponse? response)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ProductCreateStep step,  Object? error,  ProductSubmitStatus submitStatus,  ProductDraft draft,  CreateProductResponse? response,  ProductInfoLoadStatus loadStatus,  ProductDraft? original)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProductCreateState() when $default != null:
-return $default(_that.step,_that.tags,_that.ingredients,_that.formStatus,_that.error,_that.submitStatus,_that.draft,_that.response);case _:
+return $default(_that.step,_that.error,_that.submitStatus,_that.draft,_that.response,_that.loadStatus,_that.original);case _:
   return orElse();
 
 }
@@ -199,10 +210,10 @@ return $default(_that.step,_that.tags,_that.ingredients,_that.formStatus,_that.e
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ProductCreateStep step,  List<TagResponse> tags,  List<IngredientDto> ingredients,  ProductFormLoadStatus formStatus,  String? error,  ProductSubmitStatus submitStatus,  ProductDraft draft,  CreateProductResponse? response)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ProductCreateStep step,  Object? error,  ProductSubmitStatus submitStatus,  ProductDraft draft,  CreateProductResponse? response,  ProductInfoLoadStatus loadStatus,  ProductDraft? original)  $default,) {final _that = this;
 switch (_that) {
 case _ProductCreateState():
-return $default(_that.step,_that.tags,_that.ingredients,_that.formStatus,_that.error,_that.submitStatus,_that.draft,_that.response);case _:
+return $default(_that.step,_that.error,_that.submitStatus,_that.draft,_that.response,_that.loadStatus,_that.original);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -219,10 +230,10 @@ return $default(_that.step,_that.tags,_that.ingredients,_that.formStatus,_that.e
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ProductCreateStep step,  List<TagResponse> tags,  List<IngredientDto> ingredients,  ProductFormLoadStatus formStatus,  String? error,  ProductSubmitStatus submitStatus,  ProductDraft draft,  CreateProductResponse? response)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ProductCreateStep step,  Object? error,  ProductSubmitStatus submitStatus,  ProductDraft draft,  CreateProductResponse? response,  ProductInfoLoadStatus loadStatus,  ProductDraft? original)?  $default,) {final _that = this;
 switch (_that) {
 case _ProductCreateState() when $default != null:
-return $default(_that.step,_that.tags,_that.ingredients,_that.formStatus,_that.error,_that.submitStatus,_that.draft,_that.response);case _:
+return $default(_that.step,_that.error,_that.submitStatus,_that.draft,_that.response,_that.loadStatus,_that.original);case _:
   return null;
 
 }
@@ -234,29 +245,17 @@ return $default(_that.step,_that.tags,_that.ingredients,_that.formStatus,_that.e
 
 
 class _ProductCreateState implements ProductCreateState {
-  const _ProductCreateState({this.step = ProductCreateStep.basics, final  List<TagResponse> tags = const [], final  List<IngredientDto> ingredients = const [], this.formStatus = ProductFormLoadStatus.initial, this.error, this.submitStatus = ProductSubmitStatus.idle, this.draft = const ProductDraft(), this.response}): _tags = tags,_ingredients = ingredients;
+  const _ProductCreateState({this.step = ProductCreateStep.basics, this.error, this.submitStatus = ProductSubmitStatus.idle, this.draft = const ProductDraft(), this.response, this.loadStatus = ProductInfoLoadStatus.initial, this.original});
   
 
 @override@JsonKey() final  ProductCreateStep step;
- final  List<TagResponse> _tags;
-@override@JsonKey() List<TagResponse> get tags {
-  if (_tags is EqualUnmodifiableListView) return _tags;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_tags);
-}
-
- final  List<IngredientDto> _ingredients;
-@override@JsonKey() List<IngredientDto> get ingredients {
-  if (_ingredients is EqualUnmodifiableListView) return _ingredients;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_ingredients);
-}
-
-@override@JsonKey() final  ProductFormLoadStatus formStatus;
-@override final  String? error;
+@override final  Object? error;
 @override@JsonKey() final  ProductSubmitStatus submitStatus;
 @override@JsonKey() final  ProductDraft draft;
 @override final  CreateProductResponse? response;
+// edit only
+@override@JsonKey() final  ProductInfoLoadStatus loadStatus;
+@override final  ProductDraft? original;
 
 /// Create a copy of ProductCreateState
 /// with the given fields replaced by the non-null parameter values.
@@ -268,16 +267,16 @@ _$ProductCreateStateCopyWith<_ProductCreateState> get copyWith => __$ProductCrea
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductCreateState&&(identical(other.step, step) || other.step == step)&&const DeepCollectionEquality().equals(other._tags, _tags)&&const DeepCollectionEquality().equals(other._ingredients, _ingredients)&&(identical(other.formStatus, formStatus) || other.formStatus == formStatus)&&(identical(other.error, error) || other.error == error)&&(identical(other.submitStatus, submitStatus) || other.submitStatus == submitStatus)&&(identical(other.draft, draft) || other.draft == draft)&&(identical(other.response, response) || other.response == response));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductCreateState&&(identical(other.step, step) || other.step == step)&&const DeepCollectionEquality().equals(other.error, error)&&(identical(other.submitStatus, submitStatus) || other.submitStatus == submitStatus)&&(identical(other.draft, draft) || other.draft == draft)&&(identical(other.response, response) || other.response == response)&&(identical(other.loadStatus, loadStatus) || other.loadStatus == loadStatus)&&(identical(other.original, original) || other.original == original));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,step,const DeepCollectionEquality().hash(_tags),const DeepCollectionEquality().hash(_ingredients),formStatus,error,submitStatus,draft,response);
+int get hashCode => Object.hash(runtimeType,step,const DeepCollectionEquality().hash(error),submitStatus,draft,response,loadStatus,original);
 
 @override
 String toString() {
-  return 'ProductCreateState(step: $step, tags: $tags, ingredients: $ingredients, formStatus: $formStatus, error: $error, submitStatus: $submitStatus, draft: $draft, response: $response)';
+  return 'ProductCreateState(step: $step, error: $error, submitStatus: $submitStatus, draft: $draft, response: $response, loadStatus: $loadStatus, original: $original)';
 }
 
 
@@ -288,11 +287,11 @@ abstract mixin class _$ProductCreateStateCopyWith<$Res> implements $ProductCreat
   factory _$ProductCreateStateCopyWith(_ProductCreateState value, $Res Function(_ProductCreateState) _then) = __$ProductCreateStateCopyWithImpl;
 @override @useResult
 $Res call({
- ProductCreateStep step, List<TagResponse> tags, List<IngredientDto> ingredients, ProductFormLoadStatus formStatus, String? error, ProductSubmitStatus submitStatus, ProductDraft draft, CreateProductResponse? response
+ ProductCreateStep step, Object? error, ProductSubmitStatus submitStatus, ProductDraft draft, CreateProductResponse? response, ProductInfoLoadStatus loadStatus, ProductDraft? original
 });
 
 
-@override $ProductDraftCopyWith<$Res> get draft;@override $CreateProductResponseCopyWith<$Res>? get response;
+@override $ProductDraftCopyWith<$Res> get draft;@override $CreateProductResponseCopyWith<$Res>? get response;@override $ProductDraftCopyWith<$Res>? get original;
 
 }
 /// @nodoc
@@ -305,17 +304,15 @@ class __$ProductCreateStateCopyWithImpl<$Res>
 
 /// Create a copy of ProductCreateState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? step = null,Object? tags = null,Object? ingredients = null,Object? formStatus = null,Object? error = freezed,Object? submitStatus = null,Object? draft = null,Object? response = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? step = null,Object? error = freezed,Object? submitStatus = null,Object? draft = null,Object? response = freezed,Object? loadStatus = null,Object? original = freezed,}) {
   return _then(_ProductCreateState(
 step: null == step ? _self.step : step // ignore: cast_nullable_to_non_nullable
-as ProductCreateStep,tags: null == tags ? _self._tags : tags // ignore: cast_nullable_to_non_nullable
-as List<TagResponse>,ingredients: null == ingredients ? _self._ingredients : ingredients // ignore: cast_nullable_to_non_nullable
-as List<IngredientDto>,formStatus: null == formStatus ? _self.formStatus : formStatus // ignore: cast_nullable_to_non_nullable
-as ProductFormLoadStatus,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
-as String?,submitStatus: null == submitStatus ? _self.submitStatus : submitStatus // ignore: cast_nullable_to_non_nullable
+as ProductCreateStep,error: freezed == error ? _self.error : error ,submitStatus: null == submitStatus ? _self.submitStatus : submitStatus // ignore: cast_nullable_to_non_nullable
 as ProductSubmitStatus,draft: null == draft ? _self.draft : draft // ignore: cast_nullable_to_non_nullable
 as ProductDraft,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
-as CreateProductResponse?,
+as CreateProductResponse?,loadStatus: null == loadStatus ? _self.loadStatus : loadStatus // ignore: cast_nullable_to_non_nullable
+as ProductInfoLoadStatus,original: freezed == original ? _self.original : original // ignore: cast_nullable_to_non_nullable
+as ProductDraft?,
   ));
 }
 
@@ -339,6 +336,18 @@ $CreateProductResponseCopyWith<$Res>? get response {
 
   return $CreateProductResponseCopyWith<$Res>(_self.response!, (value) {
     return _then(_self.copyWith(response: value));
+  });
+}/// Create a copy of ProductCreateState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ProductDraftCopyWith<$Res>? get original {
+    if (_self.original == null) {
+    return null;
+  }
+
+  return $ProductDraftCopyWith<$Res>(_self.original!, (value) {
+    return _then(_self.copyWith(original: value));
   });
 }
 }

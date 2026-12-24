@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 mixin _$ForgotPasswordState {
 
  bool get isSending; bool get isResetting;/// The address the code was emailed to; null while asking for it.
- String? get sentTo; String? get error;
+ String? get sentTo; Object? get error;
 /// Create a copy of ForgotPasswordState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -26,12 +26,12 @@ $ForgotPasswordStateCopyWith<ForgotPasswordState> get copyWith => _$ForgotPasswo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ForgotPasswordState&&(identical(other.isSending, isSending) || other.isSending == isSending)&&(identical(other.isResetting, isResetting) || other.isResetting == isResetting)&&(identical(other.sentTo, sentTo) || other.sentTo == sentTo)&&(identical(other.error, error) || other.error == error));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ForgotPasswordState&&(identical(other.isSending, isSending) || other.isSending == isSending)&&(identical(other.isResetting, isResetting) || other.isResetting == isResetting)&&(identical(other.sentTo, sentTo) || other.sentTo == sentTo)&&const DeepCollectionEquality().equals(other.error, error));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isSending,isResetting,sentTo,error);
+int get hashCode => Object.hash(runtimeType,isSending,isResetting,sentTo,const DeepCollectionEquality().hash(error));
 
 @override
 String toString() {
@@ -46,7 +46,7 @@ abstract mixin class $ForgotPasswordStateCopyWith<$Res>  {
   factory $ForgotPasswordStateCopyWith(ForgotPasswordState value, $Res Function(ForgotPasswordState) _then) = _$ForgotPasswordStateCopyWithImpl;
 @useResult
 $Res call({
- bool isSending, bool isResetting, String? sentTo, String? error
+ bool isSending, bool isResetting, String? sentTo, Object? error
 });
 
 
@@ -68,8 +68,7 @@ class _$ForgotPasswordStateCopyWithImpl<$Res>
 isSending: null == isSending ? _self.isSending : isSending // ignore: cast_nullable_to_non_nullable
 as bool,isResetting: null == isResetting ? _self.isResetting : isResetting // ignore: cast_nullable_to_non_nullable
 as bool,sentTo: freezed == sentTo ? _self.sentTo : sentTo // ignore: cast_nullable_to_non_nullable
-as String?,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,error: freezed == error ? _self.error : error ,
   ));
 }
 
@@ -154,7 +153,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isSending,  bool isResetting,  String? sentTo,  String? error)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isSending,  bool isResetting,  String? sentTo,  Object? error)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ForgotPasswordState() when $default != null:
 return $default(_that.isSending,_that.isResetting,_that.sentTo,_that.error);case _:
@@ -175,7 +174,7 @@ return $default(_that.isSending,_that.isResetting,_that.sentTo,_that.error);case
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isSending,  bool isResetting,  String? sentTo,  String? error)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isSending,  bool isResetting,  String? sentTo,  Object? error)  $default,) {final _that = this;
 switch (_that) {
 case _ForgotPasswordState():
 return $default(_that.isSending,_that.isResetting,_that.sentTo,_that.error);case _:
@@ -195,7 +194,7 @@ return $default(_that.isSending,_that.isResetting,_that.sentTo,_that.error);case
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isSending,  bool isResetting,  String? sentTo,  String? error)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isSending,  bool isResetting,  String? sentTo,  Object? error)?  $default,) {final _that = this;
 switch (_that) {
 case _ForgotPasswordState() when $default != null:
 return $default(_that.isSending,_that.isResetting,_that.sentTo,_that.error);case _:
@@ -217,7 +216,7 @@ class _ForgotPasswordState implements ForgotPasswordState {
 @override@JsonKey() final  bool isResetting;
 /// The address the code was emailed to; null while asking for it.
 @override final  String? sentTo;
-@override final  String? error;
+@override final  Object? error;
 
 /// Create a copy of ForgotPasswordState
 /// with the given fields replaced by the non-null parameter values.
@@ -229,12 +228,12 @@ _$ForgotPasswordStateCopyWith<_ForgotPasswordState> get copyWith => __$ForgotPas
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ForgotPasswordState&&(identical(other.isSending, isSending) || other.isSending == isSending)&&(identical(other.isResetting, isResetting) || other.isResetting == isResetting)&&(identical(other.sentTo, sentTo) || other.sentTo == sentTo)&&(identical(other.error, error) || other.error == error));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ForgotPasswordState&&(identical(other.isSending, isSending) || other.isSending == isSending)&&(identical(other.isResetting, isResetting) || other.isResetting == isResetting)&&(identical(other.sentTo, sentTo) || other.sentTo == sentTo)&&const DeepCollectionEquality().equals(other.error, error));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,isSending,isResetting,sentTo,error);
+int get hashCode => Object.hash(runtimeType,isSending,isResetting,sentTo,const DeepCollectionEquality().hash(error));
 
 @override
 String toString() {
@@ -249,7 +248,7 @@ abstract mixin class _$ForgotPasswordStateCopyWith<$Res> implements $ForgotPassw
   factory _$ForgotPasswordStateCopyWith(_ForgotPasswordState value, $Res Function(_ForgotPasswordState) _then) = __$ForgotPasswordStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool isSending, bool isResetting, String? sentTo, String? error
+ bool isSending, bool isResetting, String? sentTo, Object? error
 });
 
 
@@ -271,8 +270,7 @@ class __$ForgotPasswordStateCopyWithImpl<$Res>
 isSending: null == isSending ? _self.isSending : isSending // ignore: cast_nullable_to_non_nullable
 as bool,isResetting: null == isResetting ? _self.isResetting : isResetting // ignore: cast_nullable_to_non_nullable
 as bool,sentTo: freezed == sentTo ? _self.sentTo : sentTo // ignore: cast_nullable_to_non_nullable
-as String?,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,error: freezed == error ? _self.error : error ,
   ));
 }
 

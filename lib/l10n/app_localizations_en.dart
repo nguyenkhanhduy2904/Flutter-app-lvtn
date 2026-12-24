@@ -123,6 +123,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get review_rate_at_least_one => 'Review at least 1 item';
 
   @override
+  String get review_submitted => 'Review submitted';
+
+  @override
+  String get review_submit_failed => 'Couldn\'t submit your review';
+
+  @override
   String get submit => 'Submit';
 
   @override
@@ -251,7 +257,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invalid_quantity => 'Enter a quantity greater than 0';
 
   @override
+  String get quantity_not_a_number => 'Quantity must be a number';
+
+  @override
   String get import_ingredient_success => 'Stock updated';
+
+  @override
+  String get stock_status_in_stock => 'In stock';
+
+  @override
+  String get stock_status_out_of_stock => 'Out of stock';
 
   @override
   String error_import_ingredient(String message) {
@@ -506,9 +521,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get back => 'Back';
-
-  @override
-  String get couldNotLoadTags => 'Could not load tags and ingredients';
 
   @override
   String get basics => 'Basics';
@@ -832,6 +844,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get od_pay_cancelled => 'Cancelled';
+
+  @override
+  String get od_pay_failed => 'Payment failed';
 
   @override
   String get order_status_pending => 'Pending';
@@ -1292,4 +1307,817 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get delete_address => 'Delete address';
+
+  @override
+  String get staff_tab_new => 'New';
+
+  @override
+  String get staff_tab_in_progress => 'In progress';
+
+  @override
+  String get staff_tab_done => 'Done';
+
+  @override
+  String get staff_tab_closed => 'Closed';
+
+  @override
+  String staff_refresh_in(int seconds) {
+    return 'Refreshing in ${seconds}s';
+  }
+
+  @override
+  String get staff_refreshing => 'Refreshing...';
+
+  @override
+  String get staff_default_name => 'Staff';
+
+  @override
+  String get staff_action_reject => 'Reject';
+
+  @override
+  String get staff_action_prepare => 'Prepare';
+
+  @override
+  String get staff_action_deliver => 'Delivery';
+
+  @override
+  String get staff_action_delivery_failed => 'Delivery failed';
+
+  @override
+  String get staff_action_delivery_success => 'Delivery success';
+
+  @override
+  String get staff_confirm_reject_title => 'Reject this order?';
+
+  @override
+  String get staff_confirm_delivery_failed_title => 'Mark delivery as failed?';
+
+  @override
+  String get staff_confirm_delivery_success_title => 'Mark order as delivered?';
+
+  @override
+  String get staff_confirm_description => 'This cannot be undone.';
+
+  @override
+  String get staff_status_update_failed => 'Couldn\'t update the order status';
+
+  @override
+  String get staff_shortage_warning =>
+      'Can\'t prepare: some items are short of ingredients.';
+
+  @override
+  String staff_missing_ingredients(String ingredients) {
+    return 'Missing: $ingredients';
+  }
+
+  @override
+  String get staff_not_enough_ingredients => 'Not enough ingredients';
+
+  @override
+  String staff_item_note(String note) {
+    return 'Note: $note';
+  }
+
+  @override
+  String get staff_no_order_voucher => 'No order voucher';
+
+  @override
+  String get staff_no_delivery_voucher => 'No delivery voucher';
+
+  @override
+  String get staff_failure_cancelled => 'The customer cancelled this order.';
+
+  @override
+  String get staff_failure_rejected => 'This order was rejected.';
+
+  @override
+  String get staff_failure_delivery_failed => 'Delivery of this order failed.';
+
+  @override
+  String get staff_total_discount => 'Total discount';
+
+  @override
+  String get staff_refund => 'Refund';
+
+  @override
+  String get staff_refund_required => 'Refund required';
+
+  @override
+  String get staff_refund_not_required => 'Not required';
+
+  @override
+  String get staff_pay_cod => 'Cash on delivery';
+
+  @override
+  String get staff_payment_updated => 'Updated';
+
+  @override
+  String get staff_copy => 'Copy';
+
+  @override
+  String get staff_copied => 'Copied';
+
+  @override
+  String get stats_pick_range => 'Pick a date range';
+
+  @override
+  String get stats_revenue => 'Revenue';
+
+  @override
+  String get stats_completed_orders => 'Completed orders';
+
+  @override
+  String get stats_cancelled_orders => 'Cancelled orders';
+
+  @override
+  String stats_cancel_rate(int percent) {
+    return '$percent% of finished orders';
+  }
+
+  @override
+  String get stats_items_sold => 'Items sold';
+
+  @override
+  String get stats_average_order => 'Average order';
+
+  @override
+  String get stats_top_products => 'Top products';
+
+  @override
+  String get stats_best_branch => 'Best branch';
+
+  @override
+  String get stats_no_orders =>
+      'No completed or cancelled orders in this period';
+
+  @override
+  String get stats_load_failed => 'Could not load statistics';
+
+  @override
+  String get filter_search => 'Search';
+
+  @override
+  String get filter_search_name => 'Search by name';
+
+  @override
+  String get filter_all_tags => 'All tags';
+
+  @override
+  String get filter_all_branches => 'All branches';
+
+  @override
+  String get branch_load_more_failed => 'Couldn\'t load more branches';
+
+  @override
+  String get filter_load_more => 'Load more';
+
+  @override
+  String get inactive2 => 'Inactive';
+
+  @override
+  String get create_step_images => 'Images';
+
+  @override
+  String get create_step_options => 'Options';
+
+  @override
+  String get create_step_sizes => 'Sizes';
+
+  @override
+  String get create_step_review => 'Review';
+
+  @override
+  String get create_submit => 'Create product';
+
+  @override
+  String get create_failed => 'Could not create the product';
+
+  @override
+  String get create_name_required => 'Name is required';
+
+  @override
+  String get create_price_invalid => 'Enter a valid price';
+
+  @override
+  String get create_price_digits_only => 'Use digits only, without . or ,';
+
+  @override
+  String get create_additional_invalid => 'Enter 0 or a positive number';
+
+  @override
+  String get create_option_name_required => 'Option name is required';
+
+  @override
+  String get create_item_name_required => 'Item name is required';
+
+  @override
+  String get create_size_name_required => 'Size name is required';
+
+  @override
+  String get create_pick_ingredient => 'Pick an ingredient';
+
+  @override
+  String get create_quantity_invalid => 'Must be > 0';
+
+  @override
+  String get create_no_options_hint =>
+      'No options yet. Options are optional, e.g. \"Spice level\" or \"Extra sauce\".';
+
+  @override
+  String get create_no_sizes_hint =>
+      'No sizes yet. Add sizes like Small, Medium, Large with an extra price and the ingredients each one uses.';
+
+  @override
+  String get create_no_tags => 'No tags yet';
+
+  @override
+  String get create_no_ingredients => 'No ingredients to choose from yet.';
+
+  @override
+  String get create_thumbnail => 'Thumbnail';
+
+  @override
+  String get create_discard_title => 'Discard this product?';
+
+  @override
+  String get create_discard_body => 'What you\'ve entered will be lost.';
+
+  @override
+  String get create_keep_editing => 'Keep editing';
+
+  @override
+  String get create_discard => 'Discard';
+
+  @override
+  String get create_remove_option_title => 'Remove this option?';
+
+  @override
+  String get create_remove_option_body =>
+      'The option and its items will be removed.';
+
+  @override
+  String get create_remove_size_title => 'Remove this size?';
+
+  @override
+  String get create_remove_size_body =>
+      'The size and its ingredients will be removed.';
+
+  @override
+  String get create_remove => 'Remove';
+
+  @override
+  String get create_next => 'Next';
+
+  @override
+  String get create_pick_tags => 'Select tags';
+
+  @override
+  String get create_option_items => 'Items';
+
+  @override
+  String image_limit_skipped(int max, int skipped) {
+    return 'Image limit is $max. Skipped: $skipped.';
+  }
+
+  @override
+  String get create_more_ingredients_failed =>
+      'Could not load more ingredients';
+
+  @override
+  String get productUpdated => 'Product updated';
+
+  @override
+  String get tag_create_title => 'Create tag';
+
+  @override
+  String get tag_update_title => 'Update tag';
+
+  @override
+  String get tag_name_hint => 'Enter tag name...';
+
+  @override
+  String get tag_name_required => 'Tag name can not be empty';
+
+  @override
+  String get tag_create_submit => 'Create';
+
+  @override
+  String get tag_update_submit => 'Update';
+
+  @override
+  String get tag_created => 'Tag created';
+
+  @override
+  String get tag_updated => 'Tag updated';
+
+  @override
+  String get tag_create_failed => 'Could not create the tag';
+
+  @override
+  String get tag_update_failed => 'Could not update the tag';
+
+  @override
+  String get edit_failed => 'Could not save the changes';
+
+  @override
+  String get edit_discard_title => 'Discard your changes?';
+
+  @override
+  String get edit_discard_body => 'Your changes have not been saved.';
+
+  @override
+  String editProductSection(String value) {
+    return 'Edit · $value';
+  }
+
+  @override
+  String get branch_create_title => 'New branch';
+
+  @override
+  String get branch_update_title => 'Edit branch';
+
+  @override
+  String get branch_created => 'Branch created';
+
+  @override
+  String get branch_updated => 'Branch updated';
+
+  @override
+  String get branch_save_failed => 'Couldn\'t save the branch';
+
+  @override
+  String get branch_address_too_long => 'Address is over 255 characters';
+
+  @override
+  String get ingredient_create_title => 'Create ingredient';
+
+  @override
+  String get ingredient_update_title => 'Edit ingredient';
+
+  @override
+  String get ingredient_create_submit => 'Create';
+
+  @override
+  String get ingredient_update_submit => 'Save';
+
+  @override
+  String get ingredient_created => 'Ingredient created';
+
+  @override
+  String get ingredient_updated => 'Ingredient updated';
+
+  @override
+  String get ingredient_create_failed => 'Couldn\'t create the ingredient';
+
+  @override
+  String get ingredient_update_failed => 'Couldn\'t update the ingredient';
+
+  @override
+  String get ingredient_name_required => 'Ingredient name can not be empty';
+
+  @override
+  String get ingredient_name_too_long => 'Name is over 255 characters';
+
+  @override
+  String get ingredient_description_too_long =>
+      'Description is over 255 characters';
+
+  @override
+  String get ingredient_unit_required => 'Unit can not be empty';
+
+  @override
+  String get ingredient_unit_too_long => 'Unit is over 50 characters';
+
+  @override
+  String get voucher_status_scheduled => 'Scheduled';
+
+  @override
+  String get voucher_type_fixed_off_order => 'Fixed amount off order';
+
+  @override
+  String get voucher_type_percentage_off_order => 'Percentage off order';
+
+  @override
+  String get voucher_type_delivery_flat_under_km =>
+      'Delivery discount by distance';
+
+  @override
+  String get voucher_target_order => 'Order';
+
+  @override
+  String get voucher_target_delivery => 'Delivery';
+
+  @override
+  String get voucher_name_required => 'Enter a voucher name';
+
+  @override
+  String get voucher_text_too_long => 'Use 255 characters or fewer';
+
+  @override
+  String get voucher_max_claim_required => 'Enter the max claim';
+
+  @override
+  String get voucher_max_claim_invalid => 'Enter a whole number greater than 0';
+
+  @override
+  String get voucher_dates_required => 'Select both a start and an end date';
+
+  @override
+  String get voucher_type_required => 'Select a voucher type';
+
+  @override
+  String get voucher_value_required => 'Enter a value';
+
+  @override
+  String get voucher_value_invalid => 'Enter a valid number';
+
+  @override
+  String get voucher_distance_range =>
+      'Distance must be above 0 and at most 20';
+
+  @override
+  String get voucher_discount_positive => 'Discount must be greater than 0';
+
+  @override
+  String get voucher_percentage_range =>
+      'Percentage must be above 0 and at most 100';
+
+  @override
+  String get voucher_switch_tooltip => 'Turn voucher on or off';
+
+  @override
+  String get voucher_switched_on => 'Voucher switched on';
+
+  @override
+  String get voucher_switched_off => 'Voucher switched off';
+
+  @override
+  String get voucher_switch_failed => 'Couldn\'t change the voucher status';
+
+  @override
+  String get api_error_validation_failed =>
+      'Please check the information you entered';
+
+  @override
+  String get api_error_malformed_request => 'The request couldn\'t be read';
+
+  @override
+  String get api_error_sign_in_required => 'Please sign in to continue';
+
+  @override
+  String get api_error_access_denied => 'You don\'t have permission to do this';
+
+  @override
+  String get api_error_endpoint_not_found =>
+      'This feature isn\'t available right now';
+
+  @override
+  String get api_error_method_not_allowed =>
+      'This feature isn\'t available right now';
+
+  @override
+  String get api_error_internal_error => 'Something went wrong';
+
+  @override
+  String api_error_field_required(Object field) {
+    return '$field is required';
+  }
+
+  @override
+  String api_error_field_too_long(Object field, Object max) {
+    return '$field must be at most $max characters';
+  }
+
+  @override
+  String api_error_value_must_be_positive(Object field) {
+    return '$field must be greater than 0';
+  }
+
+  @override
+  String get api_error_invalid_date_range =>
+      'The start date must be before the end date';
+
+  @override
+  String api_error_date_in_past(Object field) {
+    return '$field must be in the future';
+  }
+
+  @override
+  String get api_error_invalid_credentials => 'Wrong email or password';
+
+  @override
+  String get api_error_account_disabled => 'This account has been disabled';
+
+  @override
+  String get api_error_invalid_refresh_token =>
+      'Your session has ended. Please sign in again';
+
+  @override
+  String get api_error_refresh_token_expired =>
+      'Your session has expired. Please sign in again';
+
+  @override
+  String get api_error_email_already_exists =>
+      'This email is already registered';
+
+  @override
+  String get api_error_email_not_found => 'No account uses this email';
+
+  @override
+  String get api_error_email_not_verified => 'This email hasn\'t been verified';
+
+  @override
+  String get api_error_local_credential_not_found =>
+      'This account has no password sign-in';
+
+  @override
+  String get api_error_incorrect_old_password =>
+      'The current password is wrong';
+
+  @override
+  String get api_error_otp_invalid => 'The code is not valid';
+
+  @override
+  String get api_error_otp_expired => 'The code has expired';
+
+  @override
+  String get api_error_user_not_found => 'Account not found';
+
+  @override
+  String get api_error_staff_not_found => 'Staff member not found';
+
+  @override
+  String get api_error_address_not_found => 'Address not found';
+
+  @override
+  String get api_error_branch_not_found => 'Branch not found';
+
+  @override
+  String get api_error_ingredient_not_found => 'Ingredient not found';
+
+  @override
+  String get api_error_product_not_found => 'Product not found';
+
+  @override
+  String get api_error_tag_not_found => 'Tag not found';
+
+  @override
+  String get api_error_order_not_found => 'Order not found';
+
+  @override
+  String get api_error_order_item_not_found =>
+      'Some items in this order weren\'t found';
+
+  @override
+  String get api_error_complaint_not_found => 'Complaint not found';
+
+  @override
+  String get api_error_upload_not_found => 'The uploaded file wasn\'t found';
+
+  @override
+  String get api_error_voucher_not_found => 'Voucher not found';
+
+  @override
+  String get api_error_ingredient_already_exists =>
+      'This ingredient already exists';
+
+  @override
+  String get api_error_insufficient_stock => 'Not enough ingredient in stock';
+
+  @override
+  String get api_error_tag_already_exists => 'This tag already exists';
+
+  @override
+  String get api_error_excluded_branches_required =>
+      'Choose the branches that don\'t have this item';
+
+  @override
+  String get api_error_date_range_required =>
+      'Choose both a start and an end date';
+
+  @override
+  String get api_error_order_not_ready =>
+      'This order can\'t be placed yet. Please check it again';
+
+  @override
+  String get api_error_order_cannot_be_cancelled =>
+      'This order can no longer be cancelled';
+
+  @override
+  String get api_error_order_status_change_not_allowed =>
+      'The order can\'t be moved to this status';
+
+  @override
+  String get api_error_order_not_paid => 'This order hasn\'t been paid yet';
+
+  @override
+  String get api_error_complaint_window_closed =>
+      'Complaints can only be made within 24 hours of ordering';
+
+  @override
+  String get api_error_review_empty => 'There is no review to post';
+
+  @override
+  String get api_error_review_duplicate_item =>
+      'An item was reviewed more than once';
+
+  @override
+  String api_error_review_rating_out_of_range(Object max, Object min) {
+    return 'Rating must be from $min to $max';
+  }
+
+  @override
+  String get api_error_review_order_not_completed =>
+      'Only completed orders can be reviewed';
+
+  @override
+  String get api_error_review_already_posted =>
+      'You have already reviewed some of these items';
+
+  @override
+  String api_error_unsupported_image_type(Object fileName) {
+    return '$fileName isn\'t a supported image type';
+  }
+
+  @override
+  String api_error_file_too_large(Object fileName, Object maxMb) {
+    return '$fileName is larger than $maxMb MB';
+  }
+
+  @override
+  String get api_error_upload_not_owned =>
+      'This upload belongs to someone else';
+
+  @override
+  String get api_error_nothing_to_update => 'There is nothing to update';
+
+  @override
+  String get api_error_invalid_status => 'This status isn\'t valid';
+
+  @override
+  String get api_error_voucher_code_already_exists =>
+      'This voucher code already exists';
+
+  @override
+  String get api_error_voucher_already_claimed =>
+      'You already have this voucher';
+
+  @override
+  String get api_error_voucher_claim_limit_reached =>
+      'This voucher has been fully claimed';
+
+  @override
+  String get api_error_voucher_expired => 'This voucher has expired';
+
+  @override
+  String get api_error_voucher_inactive => 'This voucher isn\'t active';
+
+  @override
+  String get api_error_voucher_not_owned => 'This voucher isn\'t yours';
+
+  @override
+  String get api_error_voucher_not_usable => 'This voucher can\'t be used';
+
+  @override
+  String get api_error_unsupported_voucher_type =>
+      'This voucher type isn\'t supported';
+
+  @override
+  String get api_error_voucher_target_mismatch =>
+      'The target doesn\'t match the voucher type';
+
+  @override
+  String get api_error_invalid_voucher_params =>
+      'The voucher settings aren\'t valid';
+
+  @override
+  String get api_field_email => 'Email';
+
+  @override
+  String get api_field_password => 'Password';
+
+  @override
+  String get api_field_oldPass => 'Current password';
+
+  @override
+  String get api_field_newPass => 'New password';
+
+  @override
+  String get api_field_displayName => 'Name';
+
+  @override
+  String get api_field_phone => 'Phone number';
+
+  @override
+  String get api_field_gender => 'Gender';
+
+  @override
+  String get api_field_name => 'Name';
+
+  @override
+  String get api_field_description => 'Description';
+
+  @override
+  String get api_field_address => 'Address';
+
+  @override
+  String get api_field_longitude => 'Longitude';
+
+  @override
+  String get api_field_latitude => 'Latitude';
+
+  @override
+  String get api_field_unit => 'Unit';
+
+  @override
+  String get api_field_quantity => 'Quantity';
+
+  @override
+  String get api_field_amount => 'Amount';
+
+  @override
+  String get api_field_unitPrice => 'Price';
+
+  @override
+  String get api_field_tagIds => 'Tags';
+
+  @override
+  String get api_field_images => 'Images';
+
+  @override
+  String get api_field_code => 'Voucher code';
+
+  @override
+  String get api_field_voucherName => 'Voucher name';
+
+  @override
+  String get api_field_maxClaim => 'Max claim';
+
+  @override
+  String get api_field_startAt => 'Start date';
+
+  @override
+  String get api_field_endAt => 'End date';
+
+  @override
+  String get api_field_comment => 'Comment';
+
+  @override
+  String get api_field_orderItemId => 'Order item';
+
+  @override
+  String get api_field_fromLastDays => 'Number of days';
+
+  @override
+  String get api_error_network =>
+      'Can\'t reach the server. Check your connection';
+
+  @override
+  String get api_field_unknown => 'This field';
+
+  @override
+  String api_rule_required(Object field) {
+    return '$field is required';
+  }
+
+  @override
+  String get api_rule_email => 'Enter a valid email address';
+
+  @override
+  String api_rule_size(Object field, Object max, Object min) {
+    return '$field must be $min to $max characters';
+  }
+
+  @override
+  String api_rule_max_length(Object field, Object max) {
+    return '$field must be at most $max characters';
+  }
+
+  @override
+  String api_rule_min(Object field, Object value) {
+    return '$field must be at least $value';
+  }
+
+  @override
+  String api_rule_max(Object field, Object value) {
+    return '$field must be at most $value';
+  }
+
+  @override
+  String api_rule_positive(Object field) {
+    return '$field must be greater than 0';
+  }
+
+  @override
+  String api_rule_invalid(Object field) {
+    return '$field isn\'t valid';
+  }
+
+  @override
+  String get voucher_other_order_selected =>
+      'Another order voucher is selected';
+
+  @override
+  String get voucher_other_delivery_selected =>
+      'Another delivery voucher is selected';
 }

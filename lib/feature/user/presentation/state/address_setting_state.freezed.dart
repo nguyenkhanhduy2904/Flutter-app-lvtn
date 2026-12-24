@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AddressSettingState {
 
- AddressSettingStatus get status; String? get errorMessage; UserInfoResponse? get response;
+ AddressSettingStatus get status; Object? get errorMessage; UserInfoResponse? get response;
 /// Create a copy of AddressSettingState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,12 +25,12 @@ $AddressSettingStateCopyWith<AddressSettingState> get copyWith => _$AddressSetti
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AddressSettingState&&(identical(other.status, status) || other.status == status)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.response, response) || other.response == response));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AddressSettingState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.errorMessage, errorMessage)&&(identical(other.response, response) || other.response == response));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,errorMessage,response);
+int get hashCode => Object.hash(runtimeType,status,const DeepCollectionEquality().hash(errorMessage),response);
 
 @override
 String toString() {
@@ -45,7 +45,7 @@ abstract mixin class $AddressSettingStateCopyWith<$Res>  {
   factory $AddressSettingStateCopyWith(AddressSettingState value, $Res Function(AddressSettingState) _then) = _$AddressSettingStateCopyWithImpl;
 @useResult
 $Res call({
- AddressSettingStatus status, String? errorMessage, UserInfoResponse? response
+ AddressSettingStatus status, Object? errorMessage, UserInfoResponse? response
 });
 
 
@@ -65,8 +65,7 @@ class _$AddressSettingStateCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? errorMessage = freezed,Object? response = freezed,}) {
   return _then(_self.copyWith(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as AddressSettingStatus,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
-as String?,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
+as AddressSettingStatus,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage ,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
 as UserInfoResponse?,
   ));
 }
@@ -164,7 +163,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AddressSettingStatus status,  String? errorMessage,  UserInfoResponse? response)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AddressSettingStatus status,  Object? errorMessage,  UserInfoResponse? response)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AddressSettingState() when $default != null:
 return $default(_that.status,_that.errorMessage,_that.response);case _:
@@ -185,7 +184,7 @@ return $default(_that.status,_that.errorMessage,_that.response);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AddressSettingStatus status,  String? errorMessage,  UserInfoResponse? response)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AddressSettingStatus status,  Object? errorMessage,  UserInfoResponse? response)  $default,) {final _that = this;
 switch (_that) {
 case _AddressSettingState():
 return $default(_that.status,_that.errorMessage,_that.response);case _:
@@ -205,7 +204,7 @@ return $default(_that.status,_that.errorMessage,_that.response);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AddressSettingStatus status,  String? errorMessage,  UserInfoResponse? response)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AddressSettingStatus status,  Object? errorMessage,  UserInfoResponse? response)?  $default,) {final _that = this;
 switch (_that) {
 case _AddressSettingState() when $default != null:
 return $default(_that.status,_that.errorMessage,_that.response);case _:
@@ -224,7 +223,7 @@ class _AddressSettingState implements AddressSettingState {
   
 
 @override@JsonKey() final  AddressSettingStatus status;
-@override final  String? errorMessage;
+@override final  Object? errorMessage;
 @override final  UserInfoResponse? response;
 
 /// Create a copy of AddressSettingState
@@ -237,12 +236,12 @@ _$AddressSettingStateCopyWith<_AddressSettingState> get copyWith => __$AddressSe
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AddressSettingState&&(identical(other.status, status) || other.status == status)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.response, response) || other.response == response));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AddressSettingState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.errorMessage, errorMessage)&&(identical(other.response, response) || other.response == response));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,errorMessage,response);
+int get hashCode => Object.hash(runtimeType,status,const DeepCollectionEquality().hash(errorMessage),response);
 
 @override
 String toString() {
@@ -257,7 +256,7 @@ abstract mixin class _$AddressSettingStateCopyWith<$Res> implements $AddressSett
   factory _$AddressSettingStateCopyWith(_AddressSettingState value, $Res Function(_AddressSettingState) _then) = __$AddressSettingStateCopyWithImpl;
 @override @useResult
 $Res call({
- AddressSettingStatus status, String? errorMessage, UserInfoResponse? response
+ AddressSettingStatus status, Object? errorMessage, UserInfoResponse? response
 });
 
 
@@ -277,8 +276,7 @@ class __$AddressSettingStateCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? errorMessage = freezed,Object? response = freezed,}) {
   return _then(_AddressSettingState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as AddressSettingStatus,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
-as String?,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
+as AddressSettingStatus,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage ,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
 as UserInfoResponse?,
   ));
 }

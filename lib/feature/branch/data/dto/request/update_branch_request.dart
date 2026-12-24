@@ -13,8 +13,6 @@ abstract class UpdateBranchRequest with _$UpdateBranchRequest {
     String? address,
     double? longitude,
     double? latitude,
-    bool? haveEveryProduct,
-    Set<String>? excludedProductIds,
     BranchStatus? status,
   }) = _UpdateBranchRequest;
 

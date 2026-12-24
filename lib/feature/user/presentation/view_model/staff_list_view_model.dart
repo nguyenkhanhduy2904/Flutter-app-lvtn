@@ -14,7 +14,14 @@ class StaffListViewModel extends Notifier<StaffListState> {
     return StaffListState();
   }
 
-  Future<void> getStaffList({String? status, int page = 1, int? size}) async {
+  Future<void> getStaffList({
+    String? status,
+    // NON-UI CHANGE: branch and name filters, passed on to the repository
+    String? branchId,
+    String? name,
+    int page = 1,
+    int? size,
+  }) async {
     state = state.copyWith(
       status: StaffListLoadStatus.loading,
       errorMessage: null,
@@ -22,7 +29,13 @@ class StaffListViewModel extends Notifier<StaffListState> {
 
     try {
       final repo = ref.read(userRepositoryProvider);
-      final reponse = await repo.getStaff(status, page-1, size = 20);
+      final reponse = await repo.getStaff(
+        status,
+        page - 1,
+        size = 20,
+        branchId: branchId, // NON-UI CHANGE
+        name: name, // NON-UI CHANGE
+      );
       state = state.copyWith(
         status: StaffListLoadStatus.success,
         page: page,

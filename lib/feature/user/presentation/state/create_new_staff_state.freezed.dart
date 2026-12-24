@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CreateNewStaffState {
 
- CreateNewStaffStatus get createStatus; BranchListLoadStatus get branchListLoadStatus; List<BranchInfoResponse> get branches; String? get errorMessage; UserInfoResponse? get response;
+ CreateNewStaffStatus get createStatus; BranchListLoadStatus get branchListLoadStatus; List<BranchInfoResponse> get branches; Object? get errorMessage; UserInfoResponse? get response;
 /// Create a copy of CreateNewStaffState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,12 +25,12 @@ $CreateNewStaffStateCopyWith<CreateNewStaffState> get copyWith => _$CreateNewSta
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateNewStaffState&&(identical(other.createStatus, createStatus) || other.createStatus == createStatus)&&(identical(other.branchListLoadStatus, branchListLoadStatus) || other.branchListLoadStatus == branchListLoadStatus)&&const DeepCollectionEquality().equals(other.branches, branches)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.response, response) || other.response == response));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateNewStaffState&&(identical(other.createStatus, createStatus) || other.createStatus == createStatus)&&(identical(other.branchListLoadStatus, branchListLoadStatus) || other.branchListLoadStatus == branchListLoadStatus)&&const DeepCollectionEquality().equals(other.branches, branches)&&const DeepCollectionEquality().equals(other.errorMessage, errorMessage)&&(identical(other.response, response) || other.response == response));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,createStatus,branchListLoadStatus,const DeepCollectionEquality().hash(branches),errorMessage,response);
+int get hashCode => Object.hash(runtimeType,createStatus,branchListLoadStatus,const DeepCollectionEquality().hash(branches),const DeepCollectionEquality().hash(errorMessage),response);
 
 @override
 String toString() {
@@ -45,7 +45,7 @@ abstract mixin class $CreateNewStaffStateCopyWith<$Res>  {
   factory $CreateNewStaffStateCopyWith(CreateNewStaffState value, $Res Function(CreateNewStaffState) _then) = _$CreateNewStaffStateCopyWithImpl;
 @useResult
 $Res call({
- CreateNewStaffStatus createStatus, BranchListLoadStatus branchListLoadStatus, List<BranchInfoResponse> branches, String? errorMessage, UserInfoResponse? response
+ CreateNewStaffStatus createStatus, BranchListLoadStatus branchListLoadStatus, List<BranchInfoResponse> branches, Object? errorMessage, UserInfoResponse? response
 });
 
 
@@ -67,8 +67,7 @@ class _$CreateNewStaffStateCopyWithImpl<$Res>
 createStatus: null == createStatus ? _self.createStatus : createStatus // ignore: cast_nullable_to_non_nullable
 as CreateNewStaffStatus,branchListLoadStatus: null == branchListLoadStatus ? _self.branchListLoadStatus : branchListLoadStatus // ignore: cast_nullable_to_non_nullable
 as BranchListLoadStatus,branches: null == branches ? _self.branches : branches // ignore: cast_nullable_to_non_nullable
-as List<BranchInfoResponse>,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
-as String?,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
+as List<BranchInfoResponse>,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage ,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
 as UserInfoResponse?,
   ));
 }
@@ -166,7 +165,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( CreateNewStaffStatus createStatus,  BranchListLoadStatus branchListLoadStatus,  List<BranchInfoResponse> branches,  String? errorMessage,  UserInfoResponse? response)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( CreateNewStaffStatus createStatus,  BranchListLoadStatus branchListLoadStatus,  List<BranchInfoResponse> branches,  Object? errorMessage,  UserInfoResponse? response)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CreateNewStaffState() when $default != null:
 return $default(_that.createStatus,_that.branchListLoadStatus,_that.branches,_that.errorMessage,_that.response);case _:
@@ -187,7 +186,7 @@ return $default(_that.createStatus,_that.branchListLoadStatus,_that.branches,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( CreateNewStaffStatus createStatus,  BranchListLoadStatus branchListLoadStatus,  List<BranchInfoResponse> branches,  String? errorMessage,  UserInfoResponse? response)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( CreateNewStaffStatus createStatus,  BranchListLoadStatus branchListLoadStatus,  List<BranchInfoResponse> branches,  Object? errorMessage,  UserInfoResponse? response)  $default,) {final _that = this;
 switch (_that) {
 case _CreateNewStaffState():
 return $default(_that.createStatus,_that.branchListLoadStatus,_that.branches,_that.errorMessage,_that.response);case _:
@@ -207,7 +206,7 @@ return $default(_that.createStatus,_that.branchListLoadStatus,_that.branches,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( CreateNewStaffStatus createStatus,  BranchListLoadStatus branchListLoadStatus,  List<BranchInfoResponse> branches,  String? errorMessage,  UserInfoResponse? response)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( CreateNewStaffStatus createStatus,  BranchListLoadStatus branchListLoadStatus,  List<BranchInfoResponse> branches,  Object? errorMessage,  UserInfoResponse? response)?  $default,) {final _that = this;
 switch (_that) {
 case _CreateNewStaffState() when $default != null:
 return $default(_that.createStatus,_that.branchListLoadStatus,_that.branches,_that.errorMessage,_that.response);case _:
@@ -234,7 +233,7 @@ class _CreateNewStaffState implements CreateNewStaffState {
   return EqualUnmodifiableListView(_branches);
 }
 
-@override final  String? errorMessage;
+@override final  Object? errorMessage;
 @override final  UserInfoResponse? response;
 
 /// Create a copy of CreateNewStaffState
@@ -247,12 +246,12 @@ _$CreateNewStaffStateCopyWith<_CreateNewStaffState> get copyWith => __$CreateNew
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateNewStaffState&&(identical(other.createStatus, createStatus) || other.createStatus == createStatus)&&(identical(other.branchListLoadStatus, branchListLoadStatus) || other.branchListLoadStatus == branchListLoadStatus)&&const DeepCollectionEquality().equals(other._branches, _branches)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.response, response) || other.response == response));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateNewStaffState&&(identical(other.createStatus, createStatus) || other.createStatus == createStatus)&&(identical(other.branchListLoadStatus, branchListLoadStatus) || other.branchListLoadStatus == branchListLoadStatus)&&const DeepCollectionEquality().equals(other._branches, _branches)&&const DeepCollectionEquality().equals(other.errorMessage, errorMessage)&&(identical(other.response, response) || other.response == response));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,createStatus,branchListLoadStatus,const DeepCollectionEquality().hash(_branches),errorMessage,response);
+int get hashCode => Object.hash(runtimeType,createStatus,branchListLoadStatus,const DeepCollectionEquality().hash(_branches),const DeepCollectionEquality().hash(errorMessage),response);
 
 @override
 String toString() {
@@ -267,7 +266,7 @@ abstract mixin class _$CreateNewStaffStateCopyWith<$Res> implements $CreateNewSt
   factory _$CreateNewStaffStateCopyWith(_CreateNewStaffState value, $Res Function(_CreateNewStaffState) _then) = __$CreateNewStaffStateCopyWithImpl;
 @override @useResult
 $Res call({
- CreateNewStaffStatus createStatus, BranchListLoadStatus branchListLoadStatus, List<BranchInfoResponse> branches, String? errorMessage, UserInfoResponse? response
+ CreateNewStaffStatus createStatus, BranchListLoadStatus branchListLoadStatus, List<BranchInfoResponse> branches, Object? errorMessage, UserInfoResponse? response
 });
 
 
@@ -289,8 +288,7 @@ class __$CreateNewStaffStateCopyWithImpl<$Res>
 createStatus: null == createStatus ? _self.createStatus : createStatus // ignore: cast_nullable_to_non_nullable
 as CreateNewStaffStatus,branchListLoadStatus: null == branchListLoadStatus ? _self.branchListLoadStatus : branchListLoadStatus // ignore: cast_nullable_to_non_nullable
 as BranchListLoadStatus,branches: null == branches ? _self._branches : branches // ignore: cast_nullable_to_non_nullable
-as List<BranchInfoResponse>,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
-as String?,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
+as List<BranchInfoResponse>,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage ,response: freezed == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
 as UserInfoResponse?,
   ));
 }

@@ -1,5 +1,6 @@
 import 'package:decimal/decimal.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:restaurant_app_fe/feature/product/data/dto/product_status.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/response/product_image_response.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/response/product_option_response.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/response/product_size_response.dart';
@@ -20,6 +21,7 @@ abstract class ProductDetailResponse with _$ProductDetailResponse {
     required List<ProductSizeResponse> sizes,
     required List<TagResponse> tags,
     required List<ProductImageResponse> images,
+    required ProductStatus status,
   }) = _ProductDetailResponse;
 
   factory ProductDetailResponse.fromJson(Map<String, dynamic> json) =>

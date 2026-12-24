@@ -9,7 +9,7 @@ enum AddressSettingStatus { initial, submitting, failure, success }
 abstract class AddressSettingState with _$AddressSettingState {
   const factory AddressSettingState({
     @Default(AddressSettingStatus.initial) AddressSettingStatus status,
-    String? errorMessage,
+    Object? errorMessage,
     UserInfoResponse? response,
   }) = _AddressSettingState;
 }

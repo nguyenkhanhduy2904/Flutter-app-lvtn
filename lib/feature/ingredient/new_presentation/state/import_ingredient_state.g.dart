@@ -15,7 +15,7 @@ _ImportIngredientState _$ImportIngredientStateFromJson(
         json['importStatus'],
       ) ??
       ImportIngredientSubmitStatus.idle,
-  errorMessage: json['errorMessage'] as String?,
+  errorMessage: json['errorMessage'],
   response: json['response'] == null
       ? null
       : IngredientDto.fromJson(json['response'] as Map<String, dynamic>),

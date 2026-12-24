@@ -21,7 +21,9 @@ abstract class Order2ItemDto with _$Order2ItemDto {
     @DecimalConverter() required Decimal additionPrice,
     @Default([]) List<String> optionItemNames,
     String? thumbnailUrl,
-    ItemStock? itemStock
+    ItemStock? itemStock,
+    // True once this order line has a review; it can't be reviewed again.
+    @Default(false) bool reviewed,
   }) = _Order2ItemDto;
 
   factory Order2ItemDto.fromJson(Map<String, dynamic> json) =>

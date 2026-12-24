@@ -3,6 +3,7 @@ import 'package:restaurant_app_fe/feature/product/data/dto/request/create_produc
 import 'package:restaurant_app_fe/feature/product/data/dto/request/create_tag_request.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/request/tag_list_request.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/request/update_product_request.dart';
+import 'package:restaurant_app_fe/feature/product/data/dto/request/update_product_section_requests.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/request/update_tag_request.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/response/create_product_response.dart';
 import 'package:restaurant_app_fe/feature/product/data/dto/response/product_detail_response.dart';
@@ -61,6 +62,30 @@ abstract class ProductApi {
   Future<ApiResponse<TagResponse>> updateTag(
     @Path("id") String id,
     @Body() UpdateTagRequest request,
+  );
+
+  @PUT("/product/product/{id}/meta-data")
+  Future<ApiResponse<ProductDetailResponse>> updateProductMetaData(
+    @Path("id") String id,
+    @Body() UpdateProductMetaRequest request,
+  );
+
+  @PUT("/product/product/{id}/images")
+  Future<ApiResponse<ProductDetailResponse>> updateProductImages(
+    @Path("id") String id,
+    @Body() UpdateProductImagesRequest request,
+  );
+
+  @PUT("/product/product/{id}/options")
+  Future<ApiResponse<ProductDetailResponse>> updateProductOptions(
+    @Path("id") String id,
+    @Body() UpdateProductOptionsRequest request,
+  );
+
+  @PUT("/product/product/{id}/sizes")
+  Future<ApiResponse<ProductDetailResponse>> updateProductSizes(
+    @Path("id") String id,
+    @Body() UpdateProductSizesRequest request,
   );
 
   @PATCH("/product/{id}")

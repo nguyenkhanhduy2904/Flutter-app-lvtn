@@ -1,3 +1,4 @@
+import 'package:restaurant_app_fe/share/api_error_text.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -84,7 +85,9 @@ class _BranchIngredientImportDialogState
           next.importStatus == ImportIngredientSubmitStatus.failure) {
         AppToast.error(
           context,
-          title: l10n.error_import_ingredient(next.errorMessage ?? ''),
+          title: l10n.error_import_ingredient(
+            apiErrorText(l10n, next.errorMessage),
+          ),
         );
       }
     });
@@ -137,9 +140,8 @@ class _BranchIngredientImportDialogState
                   final v = (value ?? '').trim();
                   if (v.isEmpty) return l10n.field_required;
                   final quantity = _parse(v);
-                  if (quantity == null || quantity <= Decimal.zero) {
-                    return l10n.invalid_quantity;
-                  }
+                  if (quantity == null) return l10n.quantity_not_a_number;
+                  if (quantity <= Decimal.zero) return l10n.invalid_quantity;
                   return null;
                 },
               ),

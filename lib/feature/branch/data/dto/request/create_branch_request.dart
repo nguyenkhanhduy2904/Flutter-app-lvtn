@@ -11,8 +11,6 @@ abstract class CreateBranchRequest with _$CreateBranchRequest {
     required String address,
     required double longitude,
     required double latitude,
-    required bool haveEveryProduct,
-    Set<String>? excludedProductIds,
   }) = _CreateBranchRequest;
 
   factory CreateBranchRequest.fromJson(Map<String, dynamic> json) =>

@@ -8,7 +8,7 @@ part of 'login_state.dart';
 
 _LoginState _$LoginStateFromJson(Map<String, dynamic> json) => _LoginState(
   isLoading: json['isLoading'] as bool? ?? false,
-  errorMessage: json['errorMessage'] as String?,
+  errorMessage: json['errorMessage'],
 );
 
 Map<String, dynamic> _$LoginStateToJson(_LoginState instance) =>

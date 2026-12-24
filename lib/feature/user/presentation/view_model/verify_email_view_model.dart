@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:restaurant_app_fe/feature/auth/presentation/vm/auth_view_model.dart';
 import 'package:restaurant_app_fe/feature/user/data/repo/user_repository.dart';
 import 'package:restaurant_app_fe/feature/user/presentation/state/verify_email_state.dart';
-import 'package:restaurant_app_fe/share/api_error_message.dart';
 
 final verifyEmailViewModelProvider =
     NotifierProvider.autoDispose<VerifyEmailViewModel, VerifyEmailState>(
@@ -34,7 +33,7 @@ class VerifyEmailViewModel extends Notifier<VerifyEmailState> {
       debugPrint('Send verification code failed: $error');
       if (!ref.mounted) return false;
 
-      state = state.copyWith(isSending: false, error: apiErrorMessage(error));
+      state = state.copyWith(isSending: false, error: error);
       return false;
     }
   }
@@ -62,7 +61,7 @@ class VerifyEmailViewModel extends Notifier<VerifyEmailState> {
       debugPrint('Verify email failed: $error');
       if (!ref.mounted) return false;
 
-      state = state.copyWith(isVerifying: false, error: apiErrorMessage(error));
+      state = state.copyWith(isVerifying: false, error: error);
       return false;
     }
   }

@@ -30,7 +30,7 @@ class StaffUpdateInfoViewModel extends Notifier<UpdateStaffInfoState> {
     } catch (error, stackTrace) {
       state = state.copyWith(
         branchListLoadStatus: BranchListLoadStatus.failure,
-        errorMessage: "Error loading branches",
+        errorMessage: error,
       );
       debugPrint('Error: $error');
       debugPrintStack(stackTrace: stackTrace);
@@ -61,7 +61,7 @@ class StaffUpdateInfoViewModel extends Notifier<UpdateStaffInfoState> {
     } catch (error, stackTrace) {
       state = state.copyWith(
         updateStatus: UpdateStaffInfoStatus.failure,
-        errorMessage: "Error update staff",
+        errorMessage: error,
       );
       debugPrint('Error: $error');
       debugPrintStack(stackTrace: stackTrace);

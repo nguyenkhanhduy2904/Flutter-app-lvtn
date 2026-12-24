@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$OrderDetailResponse {
 
- String get orderId; String get userId; String get branchId;@DecimalConverter() Decimal get priceBeforeDiscount; int get totalItemCount; OrderStatus get status; String? get address; double get longitude; double get latitude;@UtcDateTimeConverter() DateTime get createdAt; String get contactPhone; String get contactName;@DecimalConverter() Decimal get deliveryFee;@DecimalConverter() Decimal get deliveryDiscount;@DecimalConverter() Decimal get orderDiscount; VoucherResponse? get userOrderVoucher; VoucherResponse? get deliveryVoucher;@DecimalConverter() Decimal get finalPrice; PaymentDto get paymentDto; List<Order2ItemDto> get items;
+ String get orderId; String get userId; String get branchId;@DecimalConverter() Decimal get priceBeforeDiscount; int get totalItemCount; OrderStatus get status; String? get address; double get longitude; double get latitude;@UtcDateTimeConverter() DateTime get createdAt; String get contactPhone; String get contactName;@DecimalConverter() Decimal get deliveryFee;@DecimalConverter() Decimal get deliveryDiscount;@DecimalConverter() Decimal get orderDiscount; VoucherResponse? get userOrderVoucher; VoucherResponse? get deliveryVoucher;@DecimalConverter() Decimal get finalPrice; PaymentDto get paymentDto; List<Order2ItemDto> get items; double get km;
 /// Create a copy of OrderDetailResponse
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $OrderDetailResponseCopyWith<OrderDetailResponse> get copyWith => _$OrderDetailR
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderDetailResponse&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.branchId, branchId) || other.branchId == branchId)&&(identical(other.priceBeforeDiscount, priceBeforeDiscount) || other.priceBeforeDiscount == priceBeforeDiscount)&&(identical(other.totalItemCount, totalItemCount) || other.totalItemCount == totalItemCount)&&(identical(other.status, status) || other.status == status)&&(identical(other.address, address) || other.address == address)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.contactPhone, contactPhone) || other.contactPhone == contactPhone)&&(identical(other.contactName, contactName) || other.contactName == contactName)&&(identical(other.deliveryFee, deliveryFee) || other.deliveryFee == deliveryFee)&&(identical(other.deliveryDiscount, deliveryDiscount) || other.deliveryDiscount == deliveryDiscount)&&(identical(other.orderDiscount, orderDiscount) || other.orderDiscount == orderDiscount)&&(identical(other.userOrderVoucher, userOrderVoucher) || other.userOrderVoucher == userOrderVoucher)&&(identical(other.deliveryVoucher, deliveryVoucher) || other.deliveryVoucher == deliveryVoucher)&&(identical(other.finalPrice, finalPrice) || other.finalPrice == finalPrice)&&(identical(other.paymentDto, paymentDto) || other.paymentDto == paymentDto)&&const DeepCollectionEquality().equals(other.items, items));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderDetailResponse&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.branchId, branchId) || other.branchId == branchId)&&(identical(other.priceBeforeDiscount, priceBeforeDiscount) || other.priceBeforeDiscount == priceBeforeDiscount)&&(identical(other.totalItemCount, totalItemCount) || other.totalItemCount == totalItemCount)&&(identical(other.status, status) || other.status == status)&&(identical(other.address, address) || other.address == address)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.contactPhone, contactPhone) || other.contactPhone == contactPhone)&&(identical(other.contactName, contactName) || other.contactName == contactName)&&(identical(other.deliveryFee, deliveryFee) || other.deliveryFee == deliveryFee)&&(identical(other.deliveryDiscount, deliveryDiscount) || other.deliveryDiscount == deliveryDiscount)&&(identical(other.orderDiscount, orderDiscount) || other.orderDiscount == orderDiscount)&&(identical(other.userOrderVoucher, userOrderVoucher) || other.userOrderVoucher == userOrderVoucher)&&(identical(other.deliveryVoucher, deliveryVoucher) || other.deliveryVoucher == deliveryVoucher)&&(identical(other.finalPrice, finalPrice) || other.finalPrice == finalPrice)&&(identical(other.paymentDto, paymentDto) || other.paymentDto == paymentDto)&&const DeepCollectionEquality().equals(other.items, items)&&(identical(other.km, km) || other.km == km));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,orderId,userId,branchId,priceBeforeDiscount,totalItemCount,status,address,longitude,latitude,createdAt,contactPhone,contactName,deliveryFee,deliveryDiscount,orderDiscount,userOrderVoucher,deliveryVoucher,finalPrice,paymentDto,const DeepCollectionEquality().hash(items)]);
+int get hashCode => Object.hashAll([runtimeType,orderId,userId,branchId,priceBeforeDiscount,totalItemCount,status,address,longitude,latitude,createdAt,contactPhone,contactName,deliveryFee,deliveryDiscount,orderDiscount,userOrderVoucher,deliveryVoucher,finalPrice,paymentDto,const DeepCollectionEquality().hash(items),km]);
 
 @override
 String toString() {
-  return 'OrderDetailResponse(orderId: $orderId, userId: $userId, branchId: $branchId, priceBeforeDiscount: $priceBeforeDiscount, totalItemCount: $totalItemCount, status: $status, address: $address, longitude: $longitude, latitude: $latitude, createdAt: $createdAt, contactPhone: $contactPhone, contactName: $contactName, deliveryFee: $deliveryFee, deliveryDiscount: $deliveryDiscount, orderDiscount: $orderDiscount, userOrderVoucher: $userOrderVoucher, deliveryVoucher: $deliveryVoucher, finalPrice: $finalPrice, paymentDto: $paymentDto, items: $items)';
+  return 'OrderDetailResponse(orderId: $orderId, userId: $userId, branchId: $branchId, priceBeforeDiscount: $priceBeforeDiscount, totalItemCount: $totalItemCount, status: $status, address: $address, longitude: $longitude, latitude: $latitude, createdAt: $createdAt, contactPhone: $contactPhone, contactName: $contactName, deliveryFee: $deliveryFee, deliveryDiscount: $deliveryDiscount, orderDiscount: $orderDiscount, userOrderVoucher: $userOrderVoucher, deliveryVoucher: $deliveryVoucher, finalPrice: $finalPrice, paymentDto: $paymentDto, items: $items, km: $km)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $OrderDetailResponseCopyWith<$Res>  {
   factory $OrderDetailResponseCopyWith(OrderDetailResponse value, $Res Function(OrderDetailResponse) _then) = _$OrderDetailResponseCopyWithImpl;
 @useResult
 $Res call({
- String orderId, String userId, String branchId,@DecimalConverter() Decimal priceBeforeDiscount, int totalItemCount, OrderStatus status, String? address, double longitude, double latitude,@UtcDateTimeConverter() DateTime createdAt, String contactPhone, String contactName,@DecimalConverter() Decimal deliveryFee,@DecimalConverter() Decimal deliveryDiscount,@DecimalConverter() Decimal orderDiscount, VoucherResponse? userOrderVoucher, VoucherResponse? deliveryVoucher,@DecimalConverter() Decimal finalPrice, PaymentDto paymentDto, List<Order2ItemDto> items
+ String orderId, String userId, String branchId,@DecimalConverter() Decimal priceBeforeDiscount, int totalItemCount, OrderStatus status, String? address, double longitude, double latitude,@UtcDateTimeConverter() DateTime createdAt, String contactPhone, String contactName,@DecimalConverter() Decimal deliveryFee,@DecimalConverter() Decimal deliveryDiscount,@DecimalConverter() Decimal orderDiscount, VoucherResponse? userOrderVoucher, VoucherResponse? deliveryVoucher,@DecimalConverter() Decimal finalPrice, PaymentDto paymentDto, List<Order2ItemDto> items, double km
 });
 
 
@@ -65,7 +65,7 @@ class _$OrderDetailResponseCopyWithImpl<$Res>
 
 /// Create a copy of OrderDetailResponse
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? orderId = null,Object? userId = null,Object? branchId = null,Object? priceBeforeDiscount = null,Object? totalItemCount = null,Object? status = null,Object? address = freezed,Object? longitude = null,Object? latitude = null,Object? createdAt = null,Object? contactPhone = null,Object? contactName = null,Object? deliveryFee = null,Object? deliveryDiscount = null,Object? orderDiscount = null,Object? userOrderVoucher = freezed,Object? deliveryVoucher = freezed,Object? finalPrice = null,Object? paymentDto = null,Object? items = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? orderId = null,Object? userId = null,Object? branchId = null,Object? priceBeforeDiscount = null,Object? totalItemCount = null,Object? status = null,Object? address = freezed,Object? longitude = null,Object? latitude = null,Object? createdAt = null,Object? contactPhone = null,Object? contactName = null,Object? deliveryFee = null,Object? deliveryDiscount = null,Object? orderDiscount = null,Object? userOrderVoucher = freezed,Object? deliveryVoucher = freezed,Object? finalPrice = null,Object? paymentDto = null,Object? items = null,Object? km = null,}) {
   return _then(_self.copyWith(
 orderId: null == orderId ? _self.orderId : orderId // ignore: cast_nullable_to_non_nullable
 as String,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
@@ -87,7 +87,8 @@ as VoucherResponse?,deliveryVoucher: freezed == deliveryVoucher ? _self.delivery
 as VoucherResponse?,finalPrice: null == finalPrice ? _self.finalPrice : finalPrice // ignore: cast_nullable_to_non_nullable
 as Decimal,paymentDto: null == paymentDto ? _self.paymentDto : paymentDto // ignore: cast_nullable_to_non_nullable
 as PaymentDto,items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
-as List<Order2ItemDto>,
+as List<Order2ItemDto>,km: null == km ? _self.km : km // ignore: cast_nullable_to_non_nullable
+as double,
   ));
 }
 /// Create a copy of OrderDetailResponse
@@ -205,10 +206,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String orderId,  String userId,  String branchId, @DecimalConverter()  Decimal priceBeforeDiscount,  int totalItemCount,  OrderStatus status,  String? address,  double longitude,  double latitude, @UtcDateTimeConverter()  DateTime createdAt,  String contactPhone,  String contactName, @DecimalConverter()  Decimal deliveryFee, @DecimalConverter()  Decimal deliveryDiscount, @DecimalConverter()  Decimal orderDiscount,  VoucherResponse? userOrderVoucher,  VoucherResponse? deliveryVoucher, @DecimalConverter()  Decimal finalPrice,  PaymentDto paymentDto,  List<Order2ItemDto> items)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String orderId,  String userId,  String branchId, @DecimalConverter()  Decimal priceBeforeDiscount,  int totalItemCount,  OrderStatus status,  String? address,  double longitude,  double latitude, @UtcDateTimeConverter()  DateTime createdAt,  String contactPhone,  String contactName, @DecimalConverter()  Decimal deliveryFee, @DecimalConverter()  Decimal deliveryDiscount, @DecimalConverter()  Decimal orderDiscount,  VoucherResponse? userOrderVoucher,  VoucherResponse? deliveryVoucher, @DecimalConverter()  Decimal finalPrice,  PaymentDto paymentDto,  List<Order2ItemDto> items,  double km)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OrderDetailResponse() when $default != null:
-return $default(_that.orderId,_that.userId,_that.branchId,_that.priceBeforeDiscount,_that.totalItemCount,_that.status,_that.address,_that.longitude,_that.latitude,_that.createdAt,_that.contactPhone,_that.contactName,_that.deliveryFee,_that.deliveryDiscount,_that.orderDiscount,_that.userOrderVoucher,_that.deliveryVoucher,_that.finalPrice,_that.paymentDto,_that.items);case _:
+return $default(_that.orderId,_that.userId,_that.branchId,_that.priceBeforeDiscount,_that.totalItemCount,_that.status,_that.address,_that.longitude,_that.latitude,_that.createdAt,_that.contactPhone,_that.contactName,_that.deliveryFee,_that.deliveryDiscount,_that.orderDiscount,_that.userOrderVoucher,_that.deliveryVoucher,_that.finalPrice,_that.paymentDto,_that.items,_that.km);case _:
   return orElse();
 
 }
@@ -226,10 +227,10 @@ return $default(_that.orderId,_that.userId,_that.branchId,_that.priceBeforeDisco
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String orderId,  String userId,  String branchId, @DecimalConverter()  Decimal priceBeforeDiscount,  int totalItemCount,  OrderStatus status,  String? address,  double longitude,  double latitude, @UtcDateTimeConverter()  DateTime createdAt,  String contactPhone,  String contactName, @DecimalConverter()  Decimal deliveryFee, @DecimalConverter()  Decimal deliveryDiscount, @DecimalConverter()  Decimal orderDiscount,  VoucherResponse? userOrderVoucher,  VoucherResponse? deliveryVoucher, @DecimalConverter()  Decimal finalPrice,  PaymentDto paymentDto,  List<Order2ItemDto> items)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String orderId,  String userId,  String branchId, @DecimalConverter()  Decimal priceBeforeDiscount,  int totalItemCount,  OrderStatus status,  String? address,  double longitude,  double latitude, @UtcDateTimeConverter()  DateTime createdAt,  String contactPhone,  String contactName, @DecimalConverter()  Decimal deliveryFee, @DecimalConverter()  Decimal deliveryDiscount, @DecimalConverter()  Decimal orderDiscount,  VoucherResponse? userOrderVoucher,  VoucherResponse? deliveryVoucher, @DecimalConverter()  Decimal finalPrice,  PaymentDto paymentDto,  List<Order2ItemDto> items,  double km)  $default,) {final _that = this;
 switch (_that) {
 case _OrderDetailResponse():
-return $default(_that.orderId,_that.userId,_that.branchId,_that.priceBeforeDiscount,_that.totalItemCount,_that.status,_that.address,_that.longitude,_that.latitude,_that.createdAt,_that.contactPhone,_that.contactName,_that.deliveryFee,_that.deliveryDiscount,_that.orderDiscount,_that.userOrderVoucher,_that.deliveryVoucher,_that.finalPrice,_that.paymentDto,_that.items);case _:
+return $default(_that.orderId,_that.userId,_that.branchId,_that.priceBeforeDiscount,_that.totalItemCount,_that.status,_that.address,_that.longitude,_that.latitude,_that.createdAt,_that.contactPhone,_that.contactName,_that.deliveryFee,_that.deliveryDiscount,_that.orderDiscount,_that.userOrderVoucher,_that.deliveryVoucher,_that.finalPrice,_that.paymentDto,_that.items,_that.km);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -246,10 +247,10 @@ return $default(_that.orderId,_that.userId,_that.branchId,_that.priceBeforeDisco
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String orderId,  String userId,  String branchId, @DecimalConverter()  Decimal priceBeforeDiscount,  int totalItemCount,  OrderStatus status,  String? address,  double longitude,  double latitude, @UtcDateTimeConverter()  DateTime createdAt,  String contactPhone,  String contactName, @DecimalConverter()  Decimal deliveryFee, @DecimalConverter()  Decimal deliveryDiscount, @DecimalConverter()  Decimal orderDiscount,  VoucherResponse? userOrderVoucher,  VoucherResponse? deliveryVoucher, @DecimalConverter()  Decimal finalPrice,  PaymentDto paymentDto,  List<Order2ItemDto> items)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String orderId,  String userId,  String branchId, @DecimalConverter()  Decimal priceBeforeDiscount,  int totalItemCount,  OrderStatus status,  String? address,  double longitude,  double latitude, @UtcDateTimeConverter()  DateTime createdAt,  String contactPhone,  String contactName, @DecimalConverter()  Decimal deliveryFee, @DecimalConverter()  Decimal deliveryDiscount, @DecimalConverter()  Decimal orderDiscount,  VoucherResponse? userOrderVoucher,  VoucherResponse? deliveryVoucher, @DecimalConverter()  Decimal finalPrice,  PaymentDto paymentDto,  List<Order2ItemDto> items,  double km)?  $default,) {final _that = this;
 switch (_that) {
 case _OrderDetailResponse() when $default != null:
-return $default(_that.orderId,_that.userId,_that.branchId,_that.priceBeforeDiscount,_that.totalItemCount,_that.status,_that.address,_that.longitude,_that.latitude,_that.createdAt,_that.contactPhone,_that.contactName,_that.deliveryFee,_that.deliveryDiscount,_that.orderDiscount,_that.userOrderVoucher,_that.deliveryVoucher,_that.finalPrice,_that.paymentDto,_that.items);case _:
+return $default(_that.orderId,_that.userId,_that.branchId,_that.priceBeforeDiscount,_that.totalItemCount,_that.status,_that.address,_that.longitude,_that.latitude,_that.createdAt,_that.contactPhone,_that.contactName,_that.deliveryFee,_that.deliveryDiscount,_that.orderDiscount,_that.userOrderVoucher,_that.deliveryVoucher,_that.finalPrice,_that.paymentDto,_that.items,_that.km);case _:
   return null;
 
 }
@@ -261,7 +262,7 @@ return $default(_that.orderId,_that.userId,_that.branchId,_that.priceBeforeDisco
 @JsonSerializable()
 
 class _OrderDetailResponse implements OrderDetailResponse {
-  const _OrderDetailResponse({required this.orderId, required this.userId, required this.branchId, @DecimalConverter() required this.priceBeforeDiscount, required this.totalItemCount, required this.status, required this.address, required this.longitude, required this.latitude, @UtcDateTimeConverter() required this.createdAt, required this.contactPhone, required this.contactName, @DecimalConverter() required this.deliveryFee, @DecimalConverter() required this.deliveryDiscount, @DecimalConverter() required this.orderDiscount, this.userOrderVoucher, this.deliveryVoucher, @DecimalConverter() required this.finalPrice, required this.paymentDto, final  List<Order2ItemDto> items = const []}): _items = items;
+  const _OrderDetailResponse({required this.orderId, required this.userId, required this.branchId, @DecimalConverter() required this.priceBeforeDiscount, required this.totalItemCount, required this.status, required this.address, required this.longitude, required this.latitude, @UtcDateTimeConverter() required this.createdAt, required this.contactPhone, required this.contactName, @DecimalConverter() required this.deliveryFee, @DecimalConverter() required this.deliveryDiscount, @DecimalConverter() required this.orderDiscount, this.userOrderVoucher, this.deliveryVoucher, @DecimalConverter() required this.finalPrice, required this.paymentDto, final  List<Order2ItemDto> items = const [], this.km = 0}): _items = items;
   factory _OrderDetailResponse.fromJson(Map<String, dynamic> json) => _$OrderDetailResponseFromJson(json);
 
 @override final  String orderId;
@@ -290,6 +291,7 @@ class _OrderDetailResponse implements OrderDetailResponse {
   return EqualUnmodifiableListView(_items);
 }
 
+@override@JsonKey() final  double km;
 
 /// Create a copy of OrderDetailResponse
 /// with the given fields replaced by the non-null parameter values.
@@ -304,16 +306,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderDetailResponse&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.branchId, branchId) || other.branchId == branchId)&&(identical(other.priceBeforeDiscount, priceBeforeDiscount) || other.priceBeforeDiscount == priceBeforeDiscount)&&(identical(other.totalItemCount, totalItemCount) || other.totalItemCount == totalItemCount)&&(identical(other.status, status) || other.status == status)&&(identical(other.address, address) || other.address == address)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.contactPhone, contactPhone) || other.contactPhone == contactPhone)&&(identical(other.contactName, contactName) || other.contactName == contactName)&&(identical(other.deliveryFee, deliveryFee) || other.deliveryFee == deliveryFee)&&(identical(other.deliveryDiscount, deliveryDiscount) || other.deliveryDiscount == deliveryDiscount)&&(identical(other.orderDiscount, orderDiscount) || other.orderDiscount == orderDiscount)&&(identical(other.userOrderVoucher, userOrderVoucher) || other.userOrderVoucher == userOrderVoucher)&&(identical(other.deliveryVoucher, deliveryVoucher) || other.deliveryVoucher == deliveryVoucher)&&(identical(other.finalPrice, finalPrice) || other.finalPrice == finalPrice)&&(identical(other.paymentDto, paymentDto) || other.paymentDto == paymentDto)&&const DeepCollectionEquality().equals(other._items, _items));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderDetailResponse&&(identical(other.orderId, orderId) || other.orderId == orderId)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.branchId, branchId) || other.branchId == branchId)&&(identical(other.priceBeforeDiscount, priceBeforeDiscount) || other.priceBeforeDiscount == priceBeforeDiscount)&&(identical(other.totalItemCount, totalItemCount) || other.totalItemCount == totalItemCount)&&(identical(other.status, status) || other.status == status)&&(identical(other.address, address) || other.address == address)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.contactPhone, contactPhone) || other.contactPhone == contactPhone)&&(identical(other.contactName, contactName) || other.contactName == contactName)&&(identical(other.deliveryFee, deliveryFee) || other.deliveryFee == deliveryFee)&&(identical(other.deliveryDiscount, deliveryDiscount) || other.deliveryDiscount == deliveryDiscount)&&(identical(other.orderDiscount, orderDiscount) || other.orderDiscount == orderDiscount)&&(identical(other.userOrderVoucher, userOrderVoucher) || other.userOrderVoucher == userOrderVoucher)&&(identical(other.deliveryVoucher, deliveryVoucher) || other.deliveryVoucher == deliveryVoucher)&&(identical(other.finalPrice, finalPrice) || other.finalPrice == finalPrice)&&(identical(other.paymentDto, paymentDto) || other.paymentDto == paymentDto)&&const DeepCollectionEquality().equals(other._items, _items)&&(identical(other.km, km) || other.km == km));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,orderId,userId,branchId,priceBeforeDiscount,totalItemCount,status,address,longitude,latitude,createdAt,contactPhone,contactName,deliveryFee,deliveryDiscount,orderDiscount,userOrderVoucher,deliveryVoucher,finalPrice,paymentDto,const DeepCollectionEquality().hash(_items)]);
+int get hashCode => Object.hashAll([runtimeType,orderId,userId,branchId,priceBeforeDiscount,totalItemCount,status,address,longitude,latitude,createdAt,contactPhone,contactName,deliveryFee,deliveryDiscount,orderDiscount,userOrderVoucher,deliveryVoucher,finalPrice,paymentDto,const DeepCollectionEquality().hash(_items),km]);
 
 @override
 String toString() {
-  return 'OrderDetailResponse(orderId: $orderId, userId: $userId, branchId: $branchId, priceBeforeDiscount: $priceBeforeDiscount, totalItemCount: $totalItemCount, status: $status, address: $address, longitude: $longitude, latitude: $latitude, createdAt: $createdAt, contactPhone: $contactPhone, contactName: $contactName, deliveryFee: $deliveryFee, deliveryDiscount: $deliveryDiscount, orderDiscount: $orderDiscount, userOrderVoucher: $userOrderVoucher, deliveryVoucher: $deliveryVoucher, finalPrice: $finalPrice, paymentDto: $paymentDto, items: $items)';
+  return 'OrderDetailResponse(orderId: $orderId, userId: $userId, branchId: $branchId, priceBeforeDiscount: $priceBeforeDiscount, totalItemCount: $totalItemCount, status: $status, address: $address, longitude: $longitude, latitude: $latitude, createdAt: $createdAt, contactPhone: $contactPhone, contactName: $contactName, deliveryFee: $deliveryFee, deliveryDiscount: $deliveryDiscount, orderDiscount: $orderDiscount, userOrderVoucher: $userOrderVoucher, deliveryVoucher: $deliveryVoucher, finalPrice: $finalPrice, paymentDto: $paymentDto, items: $items, km: $km)';
 }
 
 
@@ -324,7 +326,7 @@ abstract mixin class _$OrderDetailResponseCopyWith<$Res> implements $OrderDetail
   factory _$OrderDetailResponseCopyWith(_OrderDetailResponse value, $Res Function(_OrderDetailResponse) _then) = __$OrderDetailResponseCopyWithImpl;
 @override @useResult
 $Res call({
- String orderId, String userId, String branchId,@DecimalConverter() Decimal priceBeforeDiscount, int totalItemCount, OrderStatus status, String? address, double longitude, double latitude,@UtcDateTimeConverter() DateTime createdAt, String contactPhone, String contactName,@DecimalConverter() Decimal deliveryFee,@DecimalConverter() Decimal deliveryDiscount,@DecimalConverter() Decimal orderDiscount, VoucherResponse? userOrderVoucher, VoucherResponse? deliveryVoucher,@DecimalConverter() Decimal finalPrice, PaymentDto paymentDto, List<Order2ItemDto> items
+ String orderId, String userId, String branchId,@DecimalConverter() Decimal priceBeforeDiscount, int totalItemCount, OrderStatus status, String? address, double longitude, double latitude,@UtcDateTimeConverter() DateTime createdAt, String contactPhone, String contactName,@DecimalConverter() Decimal deliveryFee,@DecimalConverter() Decimal deliveryDiscount,@DecimalConverter() Decimal orderDiscount, VoucherResponse? userOrderVoucher, VoucherResponse? deliveryVoucher,@DecimalConverter() Decimal finalPrice, PaymentDto paymentDto, List<Order2ItemDto> items, double km
 });
 
 
@@ -341,7 +343,7 @@ class __$OrderDetailResponseCopyWithImpl<$Res>
 
 /// Create a copy of OrderDetailResponse
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? orderId = null,Object? userId = null,Object? branchId = null,Object? priceBeforeDiscount = null,Object? totalItemCount = null,Object? status = null,Object? address = freezed,Object? longitude = null,Object? latitude = null,Object? createdAt = null,Object? contactPhone = null,Object? contactName = null,Object? deliveryFee = null,Object? deliveryDiscount = null,Object? orderDiscount = null,Object? userOrderVoucher = freezed,Object? deliveryVoucher = freezed,Object? finalPrice = null,Object? paymentDto = null,Object? items = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? orderId = null,Object? userId = null,Object? branchId = null,Object? priceBeforeDiscount = null,Object? totalItemCount = null,Object? status = null,Object? address = freezed,Object? longitude = null,Object? latitude = null,Object? createdAt = null,Object? contactPhone = null,Object? contactName = null,Object? deliveryFee = null,Object? deliveryDiscount = null,Object? orderDiscount = null,Object? userOrderVoucher = freezed,Object? deliveryVoucher = freezed,Object? finalPrice = null,Object? paymentDto = null,Object? items = null,Object? km = null,}) {
   return _then(_OrderDetailResponse(
 orderId: null == orderId ? _self.orderId : orderId // ignore: cast_nullable_to_non_nullable
 as String,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
@@ -363,7 +365,8 @@ as VoucherResponse?,deliveryVoucher: freezed == deliveryVoucher ? _self.delivery
 as VoucherResponse?,finalPrice: null == finalPrice ? _self.finalPrice : finalPrice // ignore: cast_nullable_to_non_nullable
 as Decimal,paymentDto: null == paymentDto ? _self.paymentDto : paymentDto // ignore: cast_nullable_to_non_nullable
 as PaymentDto,items: null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
-as List<Order2ItemDto>,
+as List<Order2ItemDto>,km: null == km ? _self.km : km // ignore: cast_nullable_to_non_nullable
+as double,
   ));
 }
 
